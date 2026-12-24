@@ -74,7 +74,7 @@ Moldura: **"Mito, verdade, o que fazer"**, sempre nessa ordem.
 
 **Falas:**
 1. "Já é tarde pra aprender IA." Pelo contrário: a maioria das empresas ainda está tentando descobrir como usar.
-2. A verdade: quem domina IA no dia a dia ainda é minoria em quase todo time. [checar fonte: pesquisa recente de adoção de IA no trabalho no Brasil]
+2. A verdade: em quase todo time, quem usa IA bem no dia a dia ainda é minoria. (dá pra reforçar com um dado de pesquisa de adoção de IA no Brasil, se aparecer um com fonte boa)
 3. E as ferramentas mudam tão rápido que quem começou cedo também precisa reaprender. A largada é mais justa do que parece.
 4. O atraso real é de quem espera o curso perfeito pra começar.
 5. O que fazer: quinze minutos por dia, numa tarefa real do seu trabalho, por um mês.

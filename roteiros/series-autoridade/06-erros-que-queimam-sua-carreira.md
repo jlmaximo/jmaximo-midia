@@ -75,9 +75,9 @@ Moldura: **"O erro, o estrago, a regra"**.
 **Falas:**
 1. Toda semana sai uma ferramenta de IA nova. Tentar acompanhar todas é o jeito mais rápido de não dominar nenhuma.
 2. O estrago: muito tempo testando, pouco resultado no trabalho de verdade.
-3. A regra: escolha um assistente principal e aprofunde. Noventa por cento das tarefas cabem nele.
-4. Só troque ou adicione outra ferramenta quando tiver uma tarefa que a atual não resolve.
-5. Autoridade vem de profundidade, não de lista de ferramentas.
+3. Enquanto isso, quem aprofundou numa ferramenta só entrega mais e melhor.
+4. A regra: escolha um assistente principal e aprofunde. Noventa por cento das tarefas cabem nele.
+5. Só troque ou adicione outra ferramenta quando tiver uma tarefa que a atual não resolve. Autoridade vem de profundidade, não de lista.
 6. Comente ERRO e eu te mando como escolher o seu assistente principal.
 
 **Legenda:** Uma ferramenta bem usada vale mais que vinte testadas. #IA #foco

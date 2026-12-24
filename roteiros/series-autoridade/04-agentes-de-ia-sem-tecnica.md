@@ -76,7 +76,7 @@ Moldura: **"Chat responde. Agente faz."**
 1. Toda tecnologia nova cria cargo novo. Com os agentes de IA, alguns já estão aparecendo.
 2. Um: quem desenha o processo que o agente vai seguir. Muito parecido com analista de processos.
 3. Dois: quem treina e testa o agente com casos reais da empresa, pra ver onde ele erra.
-4. Três: quem cuida da regra e do risco, a governança. Esse cargo é cada vez mais pedido. [checar fonte: dado recente de vagas de governança de IA]
+4. Três: quem cuida da regra e do risco, a governança. Um caminho que já aparece em vagas.
 5. Repare: nenhum dos três exige programar. Exige conhecer bem o trabalho.
 6. Comente AGENTE e eu te mando o que estudar pra cada um desses caminhos.
 
