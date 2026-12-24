@@ -12,8 +12,8 @@ import render as R
 from cenas import VIDEOS
 from playwright.sync_api import sync_playwright
 FPS, SR = 30, R.SR
-out = sys.argv[1]; NC = int(sys.argv[2]) if len(sys.argv) > 2 else 7
-slug = "02-forward-deployed-engineer"; adir = BASE / f"audio-{slug}"
+out = sys.argv[1]; slug = os.environ.get("SLUG", "02-fde-g3")
+NC = int(sys.argv[2]) if len(sys.argv) > 2 else len(VIDEOS[slug]["scenes"]); adir = BASE / f"audio-{slug}"
 sc = VIDEOS[slug]["scenes"][:NC]
 pal = json.load(open(adir / "palavras.json", encoding="utf-8"))[:NC]
 auds = [R.load_mono_tempo(str(adir / f"{i:02d}.wav")) for i in range(NC)]

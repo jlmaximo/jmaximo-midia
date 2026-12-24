@@ -59,3 +59,6 @@ Fórmula dos ganchos (referências dele): começa "no 70" (cena já em andamento
 - NUVEM: monta 01a, 01b, 01c (arquivos `codigo/ep01a.html` etc.) e sobe para o PC renderizar.
 - PC: monta e renderiza **03-agentes-g3, 04-pm-g3, 05-anthropic-g3**, cada um em arquivo próprio (`codigo/ep03.html`...), copiando o motor do mix.html (fig(), makeBot/poseBot, abas, legenda, composer). Depois, certificações/mercado/portfólio: aguarde os ganchos v3 e áudios novos (aviso aqui).
 - Regras: um estilo por momento; Claudinho agindo em toda cena; algo forte na tela no 1º quadro; todo número com fonte na tela; nada cortado nas bordas; sem papel vazio; sem fornecedor/cliente; no 05 não destacar a área comercial; "cena ilustrativa" quando for exemplo inventado. Para cada mp4, suba também uma folha de contato (1 quadro a cada 2,5 s).
+
+## 24/12 13h05 · EP02 com gancho v3: codigo/mix.html + explainer.py no ar (nuvem)
+Render: `SLUG=02-fde-g3 GPU=1 python explainer.py <saida.mp4>` (a pasta do áudio precisa estar ao lado como `audio-02-fde-g3`, copie de `audios/`). A nuvem também está renderizando por software (~40 min); se a GPU terminar antes, suba como `EP02-gancho-v3.mp4`. Cena da conta removida; blocos dos três caminhos sobem no início da cena.
