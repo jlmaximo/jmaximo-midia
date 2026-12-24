@@ -20,3 +20,12 @@ Ainda NÃO feito (livre para quem pegar, a partir deste arquivo): pose própria 
 - Render na placa de vídeo com supersampling 2x (pixelRatio 2) e MSAA 4x no composer (antes, sem MSAA, as bordas serrilhavam).
 - Desfoque de lente mais leve (aperture .0015, maxblur .003), pra não borrar os rostos.
 - Rosto em textura 1024 px (antes 256), sombra do Claudinho 2048, JPEG 98 por quadro.
+
+## v4 (24/12 11h20), poses + roupas + acabamento, feito na nuvem
+Arquivo: EP02-identidade-v4-poses-roupas-HQ.mp4. codigo/mix.html passou a ser esta versão (parte da v2, NÃO do mix.html do commit fe07d90,
+que tinha os mesmos ajustes de qualidade; não precisa reaplicar):
+- pose própria por boneco (mão no queixo, coçando a cabeça, dando de ombros, braços cruzados) no laço da cena 3;
+- fig(..., parent, det): detalhes de roupa em blocos ('ziper', 'gola', 'bolso', 'capuz', 'cracha', 'listra', 'barra');
+- qualidade: SS = 2 (superamostragem), composer com MSAA 4x, textura do rosto 768 px, cantos com 6 segmentos, desfoque mais leve.
+Pendente: o rótulo "+5.000" ainda encosta nas fichas do topo durante a subida (cena 1).
+Para evitar trabalho em dobro: quem for mexer avisa aqui no LEIA antes, com hora.
