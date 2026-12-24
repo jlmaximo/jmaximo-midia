@@ -1,8 +1,8 @@
-# Série "Certificações da IA": uma por profissão (rascunho v1, 24/12/2026)
+﻿# Série "Certificações da IA": uma por profissão (rascunho v1, 24/12/2026)
 
 Pedido do Jorge: "agora uma série de vídeos também sobre certificações, para as profissões que falamos".
-Visual: voxel, papercraft e plano-sequência (escolha do Jorge para os próximos vídeos). Sugestão: alternar
-voxel (EP técnicos) e papel (EP de negócio), sempre em plano-sequência.
+Visual (escolha do Jorge para os próximos vídeos, no sentido de edição): edição estilo Vox (recortes de papel,
+marca-texto, grão) + papercraft + plano-sequência. O estilo voxel fica como opção.
 Gancho: abre com o fato que surpreende, fala com "você", sem contexto antes.
 Palavra do CTA: **CERTIFICAÇÃO** (proposta; trocar por CARREIRA se preferir manter uma só).
 
