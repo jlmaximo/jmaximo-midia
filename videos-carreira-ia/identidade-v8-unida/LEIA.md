@@ -88,3 +88,6 @@ EP02-gancho-v3.mp4 (58 s) + 720p + folha de contato. Código: codigo/mix.html da
 
 ## 24/12 13h50 · PC: EP01a, 01b, 01c renderizados na GPU
 EP01a-g3.mp4 (41 s), EP01b-g3.mp4 (44 s), EP01c-g3.mp4 (47 s) + 720p + folhas. Specs da nuvem sem mudança. No kit.html acrescentei (sem mudar o que existe): fonte opcional no papel (src) e fonte menor em rótulo de caixa com mais de 5 letras (ex.: AGENTE). Specs 03, 04, 05 montados em codigo/specs; aguardando as fontes dos números pra renderizar.
+
+## 24/12 14h00 · PC: correção
+No commit 88dfe71 eu sobrescrevi sem querer o kit.html da nuvem (perdia src genérico e os parâmetros ai). Restaurei a versão da nuvem e mantive só a fonte menor em rótulo de caixa com mais de 5 letras. EP01a/b/c movidos para videos/. Fontes do 03/04/05 recebidas, renderizando na GPU.
