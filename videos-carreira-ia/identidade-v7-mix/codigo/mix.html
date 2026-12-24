@@ -150,33 +150,48 @@ function faceTex(skin, happy) {
 const torsoGeo = new RoundedBoxGeometry(1.0, .9, .5, 4, .05); { const p = torsoGeo.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 - .13 * (1 + y / .45))); } torsoGeo.computeVertexNormals(); }
 const legGeo = new RoundedBoxGeometry(.4, .72, .46, 3, .045), hipGeo = new RoundedBoxGeometry(.86, .16, .46, 3, .03), footGeo = new RoundedBoxGeometry(.4, .14, .56, 3, .04);
 const P = (c) => new T.MeshPhysicalMaterial({color: c, roughness: .32, metalness: 0, clearcoat: .8, clearcoatRoughness: .14});
+function faceDecal(happy) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = 'rgba(225,95,80,.22)'; x.beginPath(); x.ellipse(140, 318, 38, 20, 0, 0, 7); x.ellipse(372, 318, 38, 20, 0, 0, 7); x.fill();
+  x.fillStyle = '#1a1410'; x.strokeStyle = '#1a1410'; x.lineCap = 'round';
+  x.beginPath(); x.ellipse(196, 248, 22, 29, 0, 0, 7); x.ellipse(316, 248, 22, 29, 0, 0, 7); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(204, 236, 8, 0, 7); x.arc(324, 236, 8, 0, 7); x.fill();
+  x.lineWidth = 13; x.beginPath();
+  if (happy) { x.moveTo(160, 186); x.quadraticCurveTo(196, 162, 230, 182); x.moveTo(282, 182); x.quadraticCurveTo(316, 162, 352, 186); }
+  else { x.moveTo(160, 178); x.lineTo(230, 196); x.moveTo(282, 196); x.lineTo(352, 178); }
+  x.stroke();
+  if (happy) { x.fillStyle = '#1a1410'; x.beginPath(); x.moveTo(204, 330); x.quadraticCurveTo(256, 400, 308, 330); x.closePath(); x.fill(); x.fillStyle = '#fff'; x.fillRect(220, 331, 72, 12); x.fillStyle = '#d9776f'; x.beginPath(); x.ellipse(256, 372, 22, 10, 0, 0, 7); x.fill(); }
+  else { x.lineWidth = 12; x.beginPath(); x.moveTo(218, 352); x.quadraticCurveTo(237, 336, 256, 352); x.quadraticCurveTo(275, 368, 294, 350); x.stroke(); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const RB = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 5, r);
 function fig(x, z, skin, shirt, pants, hair, hairCol, happy) {
-  const g = new T.Group(), sk = P(new T.Color(skin)), cast = m => { m.castShadow = m.receiveShadow = true; return m; }, pm = P(pants), shm = P(shirt);
-  const legs = [-.21, .21].map(lx => { const l = cast(new T.Mesh(legGeo, pm)); l.position.set(lx, .43, 0); const ft = cast(new T.Mesh(footGeo, pm)); ft.position.set(lx, .07, .05); g.add(l, ft); return l; });
-  const hip = cast(new T.Mesh(hipGeo, pm)); hip.position.y = .86; g.add(hip);
-  const tor = cast(new T.Mesh(torsoGeo, shm)); tor.position.y = 1.39; g.add(tor);
-  const col = cast(new T.Mesh(new T.CylinderGeometry(.22, .25, .06, 24), P(new T.Color(shirt).multiplyScalar(.75)))); col.position.y = 1.85; g.add(col);
-  const arms = [-1, 1].map(sd => { const a = new T.Group(); a.position.set(sd * .46, 1.74, 0);
-    const sh = cast(new T.Mesh(new T.SphereGeometry(.14, 20, 14), shm)); const m = cast(new T.Mesh(new T.CylinderGeometry(.12, .135, .62, 20), shm)); m.position.y = -.3;
-    const h = cast(new T.Mesh(new T.TorusGeometry(.085, .045, 12, 24, Math.PI * 1.55), sk)); h.position.set(0, -.7, .03); h.rotation.set(Math.PI / 2, 0, Math.PI * .72); const wr = cast(new T.Mesh(new T.CylinderGeometry(.06, .06, .1, 12), sk)); wr.position.y = -.63;
-    a.add(sh, m, wr, h); a.rotation.z = sd * .18; g.add(a); return a; });
-  const neck = cast(new T.Mesh(new T.CylinderGeometry(.15, .15, .08, 20), sk)); neck.position.y = 1.9; g.add(neck);
-  const head = new T.Group(); head.position.y = 1.94; g.add(head);
-  const hm = cast(new T.Mesh(new T.CylinderGeometry(.33, .33, .56, 48, 1, false, Math.PI), [new T.MeshPhysicalMaterial({map: faceTex(skin, happy), roughness: .32, clearcoat: .8, clearcoatRoughness: .14}), sk, sk])); hm.position.y = .28; head.add(hm);
-  const stud = cast(new T.Mesh(new T.CylinderGeometry(.17, .17, .1, 28), sk)); stud.position.y = .61; head.add(stud);
-  const hc = P(hairCol);
-  if (hair === 'cap') { const h = cast(new T.Mesh(new T.SphereGeometry(.37, 40, 20, 0, 7, 0, 1.5), hc)); h.position.y = .38; h.scale.y = 1.05; const fr = cast(new T.Mesh(new T.BoxGeometry(.5, .1, .1), hc)); fr.position.set(.05, .5, .3); fr.rotation.z = -.15; head.add(h, fr); }
-  if (hair === 'bun') { const h = cast(new T.Mesh(new T.SphereGeometry(.36, 40, 20, 0, 7, 0, 1.45), hc)); h.position.y = .4; const b = cast(new T.Mesh(new T.SphereGeometry(.18, 24, 16), hc)); b.position.set(0, .74, -.12); head.add(h, b); }
-  if (hair === 'curly') { for (let k = 0; k < 22; k++) { const a = k / 22 * Math.PI * 2; if (Math.cos(a) > .6) continue; const b = cast(new T.Mesh(new T.SphereGeometry(.14, 16, 12), hc)); b.position.set(Math.sin(a) * .31, .58 + (k % 2) * .1, Math.cos(a) * .31); head.add(b); } const top = cast(new T.Mesh(new T.SphereGeometry(.35, 28, 14, 0, 7, 0, 1.35), hc)); top.position.y = .52; top.scale.y = 1.15; head.add(top); }
-  if (hair === 'hat') { const br = cast(new T.Mesh(new T.CylinderGeometry(.38, .38, .05, 36), hc)); br.position.set(0, .6, .06); br.rotation.x = .1; const cr = cast(new T.Mesh(new T.SphereGeometry(.35, 36, 18, 0, 7, 0, 1.4), hc)); cr.position.y = .56; const pom = cast(new T.Mesh(new T.SphereGeometry(.1, 16, 12), P(0xD97757))); pom.position.y = .92; head.add(br, cr, pom); }
+  const g = new T.Group(), sk = P(new T.Color(skin)), cast = m => { m.castShadow = m.receiveShadow = true; return m; }, pm = P(pants), shm = P(shirt), sole = P(0xf4f1ea);
+  const add = (geo, m, px, py, pz, p = g) => { const o = cast(new T.Mesh(geo, m)); o.position.set(px, py, pz); p.add(o); return o; };
+  const legs = [-.22, .22].map(lx => { const l = add(RB(.42, .72, .48, .1), pm, lx, .5, 0); add(RB(.46, .16, .56, .06), sole, lx, .08, .03); return l; });
+  add(RB(.9, .2, .5, .08), pm, 0, .88, 0);
+  add(RB(1.02, .86, .56, .14), shm, 0, 1.38, 0);
+  const arms = [-1, 1].map(sd => { const a = new T.Group(); a.position.set(sd * .58, 1.68, 0);
+    add(new T.CapsuleGeometry(.13, .46, 8, 16), shm, 0, -.28, 0, a); add(new T.SphereGeometry(.12, 20, 16), sk, 0, -.66, .02, a);
+    a.rotation.z = sd * .14; g.add(a); return a; });
+  add(new T.CylinderGeometry(.15, .15, .12, 20), sk, 0, 1.86, 0);
+  const head = new T.Group(); head.position.y = 1.9; g.add(head);
+  add(RB(.76, .68, .66, .16), sk, 0, .34, 0, head);
+  const fd = new T.Mesh(new T.PlaneGeometry(.72, .72), new T.MeshPhysicalMaterial({map: faceDecal(happy), transparent: true, roughness: .35, clearcoat: .8, clearcoatRoughness: .14, polygonOffset: true, polygonOffsetFactor: -2})); fd.position.set(0, .3, .332); head.add(fd);
+  const hc = P(hairCol), cap = () => { add(RB(.84, .26, .74, .12), hc, 0, .66, -.02, head); add(RB(.84, .5, .18, .08), hc, 0, .44, -.28, head); };
+  if (hair === 'short') { cap(); const tuft = add(RB(.5, .12, .2, .05), hc, .1, .74, .28, head); tuft.rotation.z = -.12; }
+  if (hair === 'afro') { const s = add(new T.SphereGeometry(.56, 40, 28), hc, 0, .66, -.1, head); s.scale.set(1.05, .92, 1); }
+  if (hair === 'bun') { cap(); add(new T.SphereGeometry(.18, 24, 18), hc, 0, .92, -.06, head); }
+  if (hair === 'beanie') { add(RB(.86, .34, .76, .15), hc, 0, .74, -.02, head); add(RB(.9, .12, .8, .05), hc, 0, .56, -.02, head); }
+  if (hair === 'long') { cap(); add(RB(.88, 1.0, .18, .08), hc, 0, .2, -.3, head); [-1, 1].forEach(sd => add(RB(.12, .86, .42, .05), hc, sd * .43, .26, -.08, head)); }
   g.position.set(x, 0, z); crowd3.add(g); return {g, head, arms, legs};
-}const FIG = [
-  fig(-2.2, .5, '#F1C9A5', 0x2b2b2b, 0x3b4656, 'cap', 0x2a1a10, false),
-  fig(-1.1, -1.1, '#8D5524', 0x6d7b8a, 0x2d2d2d, 'curly', 0x1a1210, false),
-  fig(0, .5, '#C68A5E', 0xD97757, 0x2d3a4f, 'bun', 0x1a1210, true),
-  fig(1.1, -1.1, '#E0AC7E', 0x3f5f4a, 0x4a4036, 'hat', 0xE8E2D6, false),
-  fig(2.2, .5, '#5A3A22', 0xE8E2D6, 0x2d3a4f, 'cap', 0x0e0a08, false)];
-crowd3.visible = false;
+}
+const FIG = [
+  fig(-2.2, .5, '#F1C9A5', 0x232323, 0x2f3e5c, 'short', 0x3a2418, false),
+  fig(-1.1, -1.1, '#B06A3B', 0x6f8396, 0x1e1e1e, 'afro', 0x14100e, false),
+  fig(0, .5, '#E0A574', 0xD97757, 0x2d3a5a, 'bun', 0x1a1210, true),
+  fig(1.1, -1.1, '#EBC29E', 0x2f5a44, 0x4a3b30, 'beanie', 0xF2EEE6, false),
+  fig(2.2, .5, '#5A3A22', 0xF4EEE2, 0x2d3a5a, 'long', 0x0e0a08, false)];crowd3.visible = false;
 { let h = ''; FIG.forEach((f, k) => { const hi = k === 2; h += `<div class="a cbub" style="left:0;top:0;background:#fff;border:3px solid #111;border-radius:18px;padding:0 18px;font:800 52px/68px M;color:${hi ? '#D97757' : '#111'}">${hi ? '!' : '?'}</div>`; }); $('crowd').innerHTML = h; }
 const cbub = [...document.querySelectorAll('.cbub')];
 // ---------- legenda
@@ -248,7 +263,7 @@ window.render = function (t) {
       if (t < .5) BW.R.position.x = -2.4 + 2.4 * eo(t / .5);
     }
     if (si === 2) { BW.R.scale.setScalar(S * 1.15); const p = cl((lt - .45) / .4);
-      BW.R.position.set(.85, FOOT * S * 1.15 + (1 - back(p)) * 4, 2.3); BW.R.rotation.y = -.45 + Math.sin(t * 1.4) * .15;
+      BW.R.position.set(.85, FOOT * S * 1.15 + (1 - back(p)) * 4, 1.9); BW.R.rotation.y = -.45 + Math.sin(t * 1.4) * .15;
       poseBot(BW, t, {hop: sq * .6, armR: t > TNOME ? 2.2 : .2, armL: sq});
     }
     if (si === 4) { BW.R.scale.setScalar(.48); const gq = eio((lt - .7) / 1.4), p = path.getPoint(gq), d = path.getTangent(Math.min(.999, gq));

@@ -22,8 +22,8 @@ Referência viva: `identidade-v7-mix/EP02-mix-referencias.mp4`. O código está 
 
 ## Bonecos de blocos (padrão de pessoas)
 - São genéricos, sem marca nem desenho exato de nenhum brinquedo.
-- Plástico brilhante com verniz, peças de quinas arredondadas, mãos em C, cabeça cilíndrica com pino em cima.
-- Tons de pele sempre variados, do claro ao bem escuro, e cabelos variados (liso, black power, coque, gorro).
+- Plástico brilhante com verniz e peças de quinas bem arredondadas. A cabeça é um bloco arredondado grande, com o rosto aplicado na frente. Mãos em bolinha e solado branco nos pés.
+- Tons de pele sempre variados, do claro ao bem escuro, e cabelos variados (curto, black power, coque, gorro, cabelo longo).
 - O rosto expressa a ideia da cena: dúvida (sobrancelha torta, boca ondulada) ou alegria (sorriso com dentes).
 - Luz: a mesma das outras cenas (sol de cima com sombra nítida no chão, céu claro, fundo off-white). O Jorge preferiu essa à luz de cinema com contraluz e desfoque.
 - Câmera na altura dos olhos, perto, deslizando pelo grupo e centralizando em quem importa.
