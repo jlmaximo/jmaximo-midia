@@ -247,8 +247,8 @@ window.render = function (t) {
       poseBot(BW, t, {walk: t < .5 || (cm > 0 && cm < 1), hop: sq * .5, armL: sq * 1.6 + (t > TMIL ? .9 : 0), armR: sq * 1.6 + (t > TMIL ? .9 : 0)});
       if (t < .5) BW.R.position.x = -2.4 + 2.4 * eo(t / .5);
     }
-    if (si === 2) { BW.R.scale.setScalar(S * .9); const p = cl((lt - .45) / .4);
-      BW.R.position.set(1.0, FOOT * S * .9 + (1 - back(p)) * 4, 1.25); BW.R.rotation.y = -.7;
+    if (si === 2) { BW.R.scale.setScalar(S * 1.15); const p = cl((lt - .45) / .4);
+      BW.R.position.set(.85, FOOT * S * 1.15 + (1 - back(p)) * 4, 2.3); BW.R.rotation.y = -.45 + Math.sin(t * 1.4) * .15;
       poseBot(BW, t, {hop: sq * .6, armR: t > TNOME ? 2.2 : .2, armL: sq});
     }
     if (si === 4) { BW.R.scale.setScalar(.48); const gq = eio((lt - .7) / 1.4), p = path.getPoint(gq), d = path.getTangent(Math.min(.999, gq));
