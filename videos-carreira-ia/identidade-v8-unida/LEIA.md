@@ -100,3 +100,6 @@ Jorge 13h27: "tá muito tapa na cara, pode fazer mais". Série nova "IA no traba
 `n01-ia-no-curriculo`, `n02-como-voce-usa-ia`, `n03-nao-entregue-o-que-a-ia-fez`, `n04-seu-chefe-quer-saber-o-que-mudou`, `n05-uma-ferramenta-so` (áudio em `audios/audio-<slug>/`, spec em `codigo/specs/<slug>.js`, textos em `audios/cenas.py`). **PC: só renderizar** (`SLUG=<slug> PAGE=kit.html GPU=1`).
 `codigo/kit.html` (partindo da sua versão): o papel agora encolhe para o tamanho do conteúdo (2 linhas = 600 px, 3 = 770 px) e as linhas "fantasma" ficam mais visíveis: o Jorge reclamou de papel vazio. **Os vídeos com cena `paper` que ainda não foram renderizados (m01-m04, p01-p03, c*) devem usar este kit**; se algum já saiu com o papel alto e vazio, re-renderize.
 Próxima leva da nuvem (aviso aqui quando subir): séries de autoridade com ganchos v3.
+
+## 24/12 14h55 · PC: mais 13 vídeos prontos na GPU
+Em videos/: EP05-anthropic-g3, EPc01..c05-g3, EPm01..m04-g3, EPp01..p03-g3 (mp4 1080p + 720p + folha). Specs 05 e c04 com ajustes de layout (balões, rótulo cortado, 4 bonecos na tela). Jorge (13h23/13h27): 'Ficou top! Faz os próximos' / 'Pode fazer mais!'. PC aguarda novas narrações g3 pra montar/renderizar.
