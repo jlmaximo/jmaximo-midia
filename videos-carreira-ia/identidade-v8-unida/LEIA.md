@@ -29,3 +29,11 @@ que tinha os mesmos ajustes de qualidade; não precisa reaplicar):
 - qualidade: SS = 2 (superamostragem), composer com MSAA 4x, textura do rosto 768 px, cantos com 6 segmentos, desfoque mais leve.
 Pendente: o rótulo "+5.000" ainda encosta nas fichas do topo durante a subida (cena 1).
 Para evitar trabalho em dobro: quem for mexer avisa aqui no LEIA antes, com hora.
+
+## EP02 COMPLETO (24/12 12h05), feito na nuvem
+Arquivo: EP02-completo-novo-padrao.mp4 (56s, 7 falas, 13 cenas visuais). codigo/mix.html agora cobre o vídeo inteiro:
+cenas 6-13 novas (escritório com a IA na caixa, 3 passos, metade+metade, três caminhos isométrico, card da vaga remota,
+cuidado com o número, conjuntos "raro", chamada). Abas viraram capítulos (TABOF). Fonte do número na tela.
+explainer.py: padrão 7 falas; SEG=a,b renderiza só um trecho (vídeo sem som) e AUD=1 gera só o áudio, para juntar com ffmpeg concat.
+Pendências conhecidas: ~1s de papel quase vazio no começo das cenas 8 e 12; cenas "cine" em 2x são lentas por software (~2 s/quadro).
+Aguardando o Jorge assistir. Não aplicar em outros vídeos antes do ok dele.

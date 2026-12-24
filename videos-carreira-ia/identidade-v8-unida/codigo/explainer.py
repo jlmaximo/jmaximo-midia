@@ -12,7 +12,7 @@ import render as R
 from cenas import VIDEOS
 from playwright.sync_api import sync_playwright
 FPS, SR = 30, R.SR
-out = sys.argv[1]; NC = int(sys.argv[2]) if len(sys.argv) > 2 else 2
+out = sys.argv[1]; NC = int(sys.argv[2]) if len(sys.argv) > 2 else 7
 slug = "02-forward-deployed-engineer"; adir = BASE / f"audio-{slug}"
 sc = VIDEOS[slug]["scenes"][:NC]
 pal = json.load(open(adir / "palavras.json", encoding="utf-8"))[:NC]
@@ -72,11 +72,19 @@ with sync_playwright() as pw:
         s = SFX[kind] * vr / .12 * g; i0 = max(0, int(t * SR)); seg = s[:max(0, n - i0)]; mix[i0:i0 + len(seg)] += seg
     mix /= max(1.0, np.abs(mix).max() / 0.95)
     pcm = out + ".pcm"; mix[:end + int(.2 * SR)].astype("float32").tofile(pcm)
+    seg = os.environ.get("SEG")   # SEG=a,b: só os quadros a..b-1, vídeo sem som em <saida>.<a>.mp4 ; AUD=1: só o áudio em <saida>.m4a
+    if os.environ.get("AUD"):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", pcm, "-c:a", "aac", "-b:a", "192k", out + ".m4a"]); os.remove(pcm); print("audio", round(total, 2)); sys.exit()
+    if seg:
+        a0, b0 = [int(x) for x in seg.split(",")]; nf = int(round(total * FPS)); b0 = min(b0, nf); os.remove(pcm)
+        ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", f"{out}.{a0:05d}.mp4"], stdin=subprocess.PIPE)
+        for k in range(a0, b0): pg.evaluate(f"render({k / FPS})"); ff.stdin.write(pg.screenshot(type="jpeg", quality=94))
+        b.close(); ff.stdin.close(); ff.wait(); print("seg", a0, b0, "de", nf); sys.exit()
     ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", pcm,
                            "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     nf = int(round(total * FPS))
     for k in range(nf):
-        pg.evaluate(f"render({k / FPS})"); ff.stdin.write(pg.screenshot(type="jpeg", quality=98))
+        pg.evaluate(f"render({k / FPS})"); ff.stdin.write(pg.screenshot(type="jpeg", quality=94))
         if k % 100 == 0: print(k, "/", nf, flush=True)
     b.close(); ff.stdin.close(); ff.wait(); os.remove(pcm)
 print(out, round(total, 1), "s")
