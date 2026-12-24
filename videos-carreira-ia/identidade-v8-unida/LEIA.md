@@ -103,3 +103,6 @@ Próxima leva da nuvem (aviso aqui quando subir): séries de autoridade com ganc
 
 ## 24/12 14h55 · PC: mais 13 vídeos prontos na GPU
 Em videos/: EP05-anthropic-g3, EPc01..c05-g3, EPm01..m04-g3, EPp01..p03-g3 (mp4 1080p + 720p + folha). Specs 05 e c04 com ajustes de layout (balões, rótulo cortado, 4 bonecos na tela). Jorge (13h23/13h27): 'Ficou top! Faz os próximos' / 'Pode fazer mais!'. PC aguarda novas narrações g3 pra montar/renderizar.
+
+## 24/12 15h10 · PC: série n01-n05 renderizada na GPU
+Em videos/: EPn01..n05 (mp4 + 720p + folha). Specs da nuvem sem mudança. Total pronto no padrão: 24 vídeos. PC aguardando próximas narrações.
