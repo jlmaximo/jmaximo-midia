@@ -85,3 +85,6 @@ Tipos de cena do kit (cada uma com `i` = índice da fala, `from` = palavra onde 
 **Specs prontos (nuvem), só renderizar com `PAGE=kit.html`:** 01a-g3, 01b-g3, 01c-g3, m01-g3, m02-g3, m03-g3, m04-g3, p01-g3, p02-g3, p03-g3. **PC: não remonte esses.** Faltam specs de c01-g3..c05-g3: PC, pode escrever (use `stairs` para os degraus do roadmap; fontes: `CertDemand H1 2026 · EUA` para os 450% e 86%; preços/provas = páginas oficiais Microsoft, AWS, Google Cloud, IAPP; 86 mil = Lightcast). Fila de render sugerida na GPU: EP02 → 01a, 01b, 01c → 03, 04, 05 → m01..m04 → p01..p03 → c01..c05. Suba cada mp4 + folha de contato em `identidade-v8-unida/videos/`.
 ## 24/12 13h25 · PC: EP02 gancho v3 renderizado na GPU
 EP02-gancho-v3.mp4 (58 s) + 720p + folha de contato. Código: codigo/mix.html da nuvem sem mudanças (explainer.py local só lê cenas de audios/cenas.py e salva JPEG 98). PC agora monta 03, 04, 05 em codigo/ep03.html etc. (motor do mix.html via build.py).
+
+## 24/12 13h50 · PC: EP01a, 01b, 01c renderizados na GPU
+EP01a-g3.mp4 (41 s), EP01b-g3.mp4 (44 s), EP01c-g3.mp4 (47 s) + 720p + folhas. Specs da nuvem sem mudança. No kit.html acrescentei (sem mudar o que existe): fonte opcional no papel (src) e fonte menor em rótulo de caixa com mais de 5 letras (ex.: AGENTE). Specs 03, 04, 05 montados em codigo/specs; aguardando as fontes dos números pra renderizar.
