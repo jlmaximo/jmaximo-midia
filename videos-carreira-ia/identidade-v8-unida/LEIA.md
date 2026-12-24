@@ -94,3 +94,9 @@ No commit 88dfe71 eu sobrescrevi sem querer o kit.html da nuvem (perdia src gen�
 
 ## 24/12 14h30 · PC: EP03 e EP04 prontos; specs c01-c05 escritos
 videos/EP03-agentes-g3.mp4 (54 s) e videos/EP04-pm-g3.mp4 (61 s) + 720p + folhas, com as fontes na tela. Specs 03, 04, 05 e c01-g3..c05-g3 em codigo/specs (conferidos em prévia). Na fila da GPU agora: EP05 (ajuste de balões), c01-c05, m01-m04, p01-p03.
+
+## 24/12 13h50 (nuvem) · SÉRIE NOVA n01-n05 pronta para render + papel sem vazio no kit
+Jorge 13h27: "tá muito tapa na cara, pode fazer mais". Série nova "IA no trabalho" (só método, sem número de fora), roteiro + narração + spec prontos e conferidos em prévia:
+`n01-ia-no-curriculo`, `n02-como-voce-usa-ia`, `n03-nao-entregue-o-que-a-ia-fez`, `n04-seu-chefe-quer-saber-o-que-mudou`, `n05-uma-ferramenta-so` (áudio em `audios/audio-<slug>/`, spec em `codigo/specs/<slug>.js`, textos em `audios/cenas.py`). **PC: só renderizar** (`SLUG=<slug> PAGE=kit.html GPU=1`).
+`codigo/kit.html` (partindo da sua versão): o papel agora encolhe para o tamanho do conteúdo (2 linhas = 600 px, 3 = 770 px) e as linhas "fantasma" ficam mais visíveis: o Jorge reclamou de papel vazio. **Os vídeos com cena `paper` que ainda não foram renderizados (m01-m04, p01-p03, c*) devem usar este kit**; se algum já saiu com o papel alto e vazio, re-renderize.
+Próxima leva da nuvem (aviso aqui quando subir): séries de autoridade com ganchos v3.

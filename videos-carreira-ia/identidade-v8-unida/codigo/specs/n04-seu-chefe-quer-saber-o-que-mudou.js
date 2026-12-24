@@ -1,0 +1,8 @@
+window.SPEC = {tabs: ['GANCHO', 'POR QUÊ', '3 NÚMEROS', 'CUIDADO', 'O MODELO'], scenes: [
+ {type: 'people', i: 0, tab: 0, kick: 'CENA ILUSTRATIVA', title: 'Seu chefe não quer<br>saber se você usa IA', titleAdd: {html: 'Quer saber o que mudou.', at: 'mudou.'},
+  figs: [{x: -1.6, pose: 'talk', hair: 'cap', shirt: 0x6d7b8a, det: 'gola', skin: '#F1C9A5', ry: .4, happy: true, bub: 'fiz com IA!', bubAt: 0}, {x: 1.5, pose: 'cross', hair: 'curly', shirt: 0x2b2b2b, det: 'cracha', skin: '#8D5524', ry: -.4, bub: 'e o que mudou?', bubAt: 'Ele', bubHi: true}], bot: {x: 0, z: 2.4}},
+ {type: 'paper', i: 1, tab: 1, label: 'POR QUÊ', head: '"fiz com IA" não basta', rows: [{t: 'Não impressiona ninguém', mark: 'x', at: 'impressiona'}, {t: 'Às vezes levanta suspeita', mark: '!', or: true, at: 'suspeita.'}]},
+ {type: 'people', i: 2, tab: 2, kick: 'MOSTRE TRÊS NÚMEROS', steps: [{t: 'Tempo: antes e agora', at: 'tempo:'}, {t: 'Erro: correções que voltam', at: 'erro:', ai: 3}, {t: 'Alcance: o que cabe na semana', at: 'alcance:', ai: 4}],
+  figs: [{x: -1.9, pose: 'point', hair: 'cap', shirt: 0x6d7b8a, det: 'gola', skin: '#F1C9A5', ry: .4, happy: true}, {x: 1.9, pose: 'think', hair: 'curly', shirt: 0x2b2b2b, det: 'cracha', skin: '#8D5524', ry: -.4}], bot: {x: 0, z: 2.4}},
+ {type: 'card', i: 5, tab: 3, kick: 'SÓ UM CUIDADO', title: 'Só com ferramenta<br><span class="or">liberada</span>', cardHead: 'ANTES DE MOSTRAR', cardDate: 'CHECAGEM', cardTitle: 'A empresa liberou essa ferramenta?', chips: [{t: 'liberada: mostre', at: 'liberou.'}, {t: 'proibida: vira problema', or: true, at: 'proibida'}]},
+ {type: 'cta', i: 6, tab: 4, word: 'CARREIRA', gift: 'O modelo pra apresentar isso', giftAt: 'modelo'}]};

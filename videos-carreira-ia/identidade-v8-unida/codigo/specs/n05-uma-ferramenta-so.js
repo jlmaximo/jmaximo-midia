@@ -1,0 +1,7 @@
+window.SPEC = {tabs: ['GANCHO', 'A VIRADA', 'O PLANO', 'ENTREVISTA', 'COMECE'], scenes: [
+ {type: 'people', i: 0, tab: 0, kick: 'CENA ILUSTRATIVA', title: 'Ferramenta nova<br>toda semana?', titleAdd: {html: 'Para.', at: 'Para.'}, desk: {x: .5}, box: {label: 'NOVA|DE NOVO', x: .5, shakeAt: 'nova', tag: {t: 'não domina nenhuma', at: 'domina'}},
+  figs: [{x: -2.2, z: .5, ry: .6, pose: 'scratch', hair: 'hat', hairCol: 0xE8E2D6, shirt: 0x3f5f4a, det: 'listra', skin: '#C68A5E'}], bot: {x: 2.6, wave: true}},
+ {type: 'paper', i: 1, tab: 1, label: 'QUEM SE DESTACA', head: 'não é quem conhece mais', rows: [{t: 'Conhecer mais ferramentas', mark: 'x', at: 'conhece'}, {t: 'Resolver mais problemas com uma', mark: 'ok', or: true, at: 'resolve'}]},
+ {type: 'stairs', i: 2, tab: 2, kick: 'O PLANO', title: 'Uma ferramenta,<br><span class="or">um mês</span>', skin: '#C68A5E', hair: 'hat', stepsUp: [{t: 'Escolha uma só', small: 'PASSO 1', at: 'Escolha'}, {t: 'Três tarefas da semana', small: 'PASSO 2', at: 'tres', ai: 3}, {t: 'Em um mês, você domina', small: 'PASSO 3', at: 'mes,', ai: 4}]},
+ {type: 'paper', i: 5, tab: 3, label: 'NA ENTREVISTA', head: 'o que aparece', rows: [{t: 'Onde acerta, onde erra, quando não usar', mark: 'ok', or: true, at: 'aparece'}, {t: 'Lista de ferramenta', sub: 'QUALQUER UM TEM', mark: 'x', at: 'Lista'}]},
+ {type: 'cta', i: 6, tab: 4, word: 'CARREIRA', gift: 'As tarefas pra começar', giftAt: 'tarefas'}]};

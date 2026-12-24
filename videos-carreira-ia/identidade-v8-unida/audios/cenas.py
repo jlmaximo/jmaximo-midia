@@ -364,3 +364,51 @@ VIDEOS["p03-g3"] = dict(titulo='Projeto de IA escondido não conta: onde mostrar
  ('E no currículo, uma linha com o resultado e o link. Sem link, o recrutador não confere.', "x", dict(at=[])),
  ('Comente CARREIRA e eu te mando o modelo de projeto pra montar o seu.', "x", dict(at=[])),
 ])
+
+# ---- 24/12 13h35 · Série nova "IA no trabalho, sem passar vergonha" (Jorge: "tá muito tapa na cara, pode fazer mais") · sem número de fora, só método
+VIDEOS["n01-ia-no-curriculo"] = dict(titulo="'Conhecimento em IA' no currículo não adianta", scenes=[
+ ("Você escreveu conhecimento em IA no currículo. O recrutador leu e não sentiu nada.", "x", dict(at=[])),
+ ("Porque todo mundo escreveu a mesma coisa. Essa linha não prova o que você sabe fazer.", "x", dict(at=[])),
+ ("Troca por três coisas. Primeiro: a tarefa. O que você fazia que demorava ou dava erro.", "x", dict(at=[])),
+ ("Segundo: o que você fez com IA, em uma frase, sem enfeite.", "x", dict(at=[])),
+ ("Terceiro: o resultado medido. De quanto pra quanto.", "x", dict(at=[])),
+ ("Exemplo: reduzi o fechamento do relatório mensal de dois dias pra quatro horas, revisando os números antes de enviar.", "x", dict(at=[])),
+ ("Só um cuidado: número inventado cai na primeira pergunta da entrevista. Use o que você mediu.", "x", dict(at=[])),
+ ("Comente CARREIRA e eu te mando o modelo dessa linha pra adaptar.", "x", dict(at=[])),
+])
+VIDEOS["n02-como-voce-usa-ia"] = dict(titulo="A pior resposta pra 'como você usa IA?' na entrevista", scenes=[
+ ("Na entrevista vão te perguntar: como você usa IA no trabalho? E a pior resposta é: uso pra tudo.", "x", dict(at=[])),
+ ("Quem responde assim parece que não confere nada. A resposta boa tem três partes.", "x", dict(at=[])),
+ ("Primeira: uma tarefa específica. Por exemplo: uso pra montar a primeira versão do relatório.", "x", dict(at=[])),
+ ("Segunda: como você confere. Onde a IA costuma errar e o que você revisa sempre.", "x", dict(at=[])),
+ ("Terceira: o que mudou. Tempo, erro ou qualidade, com número se você tiver.", "x", dict(at=[])),
+ ("E se a empresa não libera IA, diga isso e conte o que você faz nos seus estudos. Mentir aqui custa caro.", "x", dict(at=[])),
+ ("Comente CARREIRA e eu te mando o roteiro dessa resposta.", "x", dict(at=[])),
+])
+VIDEOS["n03-nao-entregue-o-que-a-ia-fez"] = dict(titulo="Pedir tudo pra IA e entregar: o jeito de se queimar no trabalho", scenes=[
+ ("Você pede pra IA fazer o trabalho inteiro, cola o resultado e entrega. É assim que se queima no trabalho.", "x", dict(at=[])),
+ ("Porque o erro que ela comete sai com o seu nome. O jeito certo divide o trabalho em três.", "x", dict(at=[])),
+ ("Um: a IA faz o rascunho. A primeira versão, a estrutura, as opções.", "x", dict(at=[])),
+ ("Dois: você confere. Número, nome, data e tudo que veio sem fonte.", "x", dict(at=[])),
+ ("Três: você decide. O que entra, o que sai e o que vai pro seu chefe.", "x", dict(at=[])),
+ ("Quem faz assim entrega mais rápido e não passa vergonha. Quem pula o passo dois descobre do pior jeito.", "x", dict(at=[])),
+ ("Comente CARREIRA e eu te mando a lista do que conferir sempre.", "x", dict(at=[])),
+])
+VIDEOS["n04-seu-chefe-quer-saber-o-que-mudou"] = dict(titulo="Seu chefe não quer saber se você usa IA", scenes=[
+ ("Seu chefe não quer saber se você usa IA. Ele quer saber o que mudou.", "x", dict(at=[])),
+ ("Dizer que fez com IA não impressiona ninguém. Às vezes até levanta suspeita.", "x", dict(at=[])),
+ ("Mostre três números. O tempo: quanto levava e quanto leva agora.", "x", dict(at=[])),
+ ("O erro: quantas correções voltavam antes e quantas voltam hoje.", "x", dict(at=[])),
+ ("E o alcance: o que você passou a entregar que antes não cabia na semana.", "x", dict(at=[])),
+ ("Só faça isso com ferramenta que a empresa liberou. Resultado bom com ferramenta proibida vira problema.", "x", dict(at=[])),
+ ("Comente CARREIRA e eu te mando o modelo pra apresentar isso.", "x", dict(at=[])),
+])
+VIDEOS["n05-uma-ferramenta-so"] = dict(titulo="Pare de testar ferramenta de IA nova toda semana", scenes=[
+ ("Você testa uma ferramenta de IA nova toda semana e não domina nenhuma. Para.", "x", dict(at=[])),
+ ("Quem se destaca não é quem conhece mais ferramentas. É quem resolve mais problemas com uma.", "x", dict(at=[])),
+ ("Escolha uma só. De preferência, a que a sua empresa já liberou.", "x", dict(at=[])),
+ ("Depois escolha três tarefas que você repete toda semana e resolva as três com ela.", "x", dict(at=[])),
+ ("Em um mês, você sabe onde ela acerta, onde ela erra e quando não vale usar.", "x", dict(at=[])),
+ ("Isso é o que aparece na entrevista. Lista de ferramenta, qualquer um tem.", "x", dict(at=[])),
+ ("Comente CARREIRA e eu te mando as tarefas pra começar.", "x", dict(at=[])),
+])
