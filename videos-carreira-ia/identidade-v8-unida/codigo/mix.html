@@ -77,8 +77,10 @@
 <div class="scn" id="s8"><div class="paper" style="left:120px;top:330px;width:840px;height:900px">
   <div class="mono" style="position:absolute;left:40px;top:34px">O PERFIL</div>
   <svg width="840" height="900" style="position:absolute;left:0;top:0;overflow:visible">
+    <circle id="h0" cx="420" cy="340" r="190" fill="none" stroke="#b9b4a8" stroke-width="5" stroke-dasharray="14 12"/>
     <g id="h1"><path d="M420 150 A190 190 0 0 0 420 530 Z" fill="#111" stroke="#111" stroke-width="5"/><text x="322" y="362" text-anchor="middle" font-family="Mono" font-size="64" fill="#fff">&lt;/&gt;</text></g>
     <g id="h2"><path d="M420 150 A190 190 0 0 1 420 530 Z" fill="#D97757" stroke="#111" stroke-width="5"/><rect x="456" y="290" width="110" height="70" rx="18" fill="#fff" stroke="#111" stroke-width="5"/><path d="M480 360 l0 26 l28 -26" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><circle cx="486" cy="325" r="7" fill="#111"/><circle cx="511" cy="325" r="7" fill="#111"/><circle cx="536" cy="325" r="7" fill="#111"/></g></svg>
+  <div class="a" id="t0" style="left:0;right:0;top:62px;text-align:center;font:700 66px Hand">por isso ele é…</div>
   <div class="a" id="t1" style="left:60px;top:560px;width:340px;text-align:center;font:800 44px M;letter-spacing:-1.5px">metade<br>engenheiro</div>
   <div class="a" id="t2" style="left:440px;top:560px;width:340px;text-align:center;font:800 44px M;letter-spacing:-1.5px;color:#D97757">metade<br>consultor</div>
   <div class="a wire" id="c1" style="left:60px;top:700px;width:340px;height:170px;padding:18px 20px;font:500 21px/1.6 Mono;border-radius:16px"><span id="cd"></span></div>
@@ -104,8 +106,10 @@
 <div class="scn" id="s12"><div class="paper" style="left:120px;top:330px;width:840px;height:900px">
   <div class="mono" style="position:absolute;left:40px;top:34px">O RECADO</div>
   <svg width="840" height="900" style="position:absolute;left:0;top:0;overflow:visible"><defs><clipPath id="cpA"><circle id="vA2" cx="250" cy="420" r="215"/></clipPath></defs>
+    <circle id="d1" cx="250" cy="420" r="215" fill="none" stroke="#b9b4a8" stroke-width="5" stroke-dasharray="14 12"/><circle id="d2" cx="590" cy="420" r="215" fill="none" stroke="#b9b4a8" stroke-width="5" stroke-dasharray="14 12"/>
     <circle id="vA" cx="250" cy="420" r="215" fill="#fff" stroke="#111" stroke-width="6"/><circle id="vB" cx="590" cy="420" r="215" fill="none" stroke="#111" stroke-width="6"/>
     <circle id="vI" cx="590" cy="420" r="215" fill="#D97757" clip-path="url(#cpA)" opacity="0"/><circle id="vB3" cx="590" cy="420" r="215" fill="none" stroke="#111" stroke-width="6"/><circle id="vA3" cx="250" cy="420" r="215" fill="none" stroke="#111" stroke-width="6"/></svg>
+  <div class="a" id="g0" style="left:0;right:0;top:92px;text-align:center;font:700 70px Hand">o recado vale:</div>
   <div class="a" id="g1" style="left:0;top:660px;width:300px;text-align:center;font:800 40px/1.05 M;letter-spacing:-1.5px">saber<br>programar</div>
   <div class="a" id="g2" style="left:0;top:660px;width:300px;text-align:center;font:800 40px/1.05 M;letter-spacing:-1.5px">saber conversar<br>com cliente</div>
   <div class="a" id="g3" style="left:320px;top:372px;width:200px;text-align:center;font:800 62px M;letter-spacing:-2px;color:#111">raro</div>
@@ -363,6 +367,7 @@ window.render = function (t) {
   if (si === 7) { // metade + metade
     $('h1').style.transform = `translateX(${(1 - back((t - TM1) / .45)) * -340}px)`; $('h1').style.opacity = cl((t - TM1) / .15);
     $('h2').style.transform = `translateX(${(1 - back((t - TM2) / .45)) * 340}px)`; $('h2').style.opacity = cl((t - TM2) / .15);
+    sty($('t0'), cl(lt / .2), `rotate(-2deg) scale(${.8 + .2 * back(lt / .4)})`); $('h0').style.opacity = cl(lt / .25) * (1 - cl((t - TM2 - .2) / .2)); $('h0').setAttribute('transform', `rotate(${t * 14} 420 340)`);
     sty($('t1'), cl((t - TM1 - .1) / .2)); sty($('t2'), cl((t - TM2 - .1) / .2));
     sty($('c1'), cl((t - TPRO + .1) / .2), `translateY(${(1 - back((t - TPRO + .1) / .4)) * 50}px)`); const code = 'def adaptar(ia, caso):\n  ia.aprende(caso)\n  return ia'; const n = Math.floor(cl((t - TPRO) / 1.3) * code.length); $('cd').innerHTML = code.slice(0, n).replace(/\n/g, '<br>').replace(/  /g, '&nbsp;&nbsp;') + (n < code.length ? '▌' : '');
     sty($('q1'), cl((t - TCONV + .05) / .15), `scale(${back((t - TCONV + .05) / .3)})`); sty($('q2'), cl((t - TCONV - .4) / .15), `scale(${back((t - TCONV - .4) / .3)})`);
@@ -386,6 +391,7 @@ window.render = function (t) {
     const j = eio((t - TJUN + .15) / .6), ax = 250 + 80 * j, bx2 = 590 - 80 * j, inA = back((t - TPG) / .4), inB = back((t - TCV) / .4);
     ['vA', 'vA2', 'vA3'].forEach(id => { $(id).setAttribute('cx', ax); $(id).setAttribute('r', 215 * Math.max(.001, inA)); }); ['vB', 'vI', 'vB3'].forEach(id => { $(id).setAttribute('cx', bx2); $(id).setAttribute('r', 215 * Math.max(.001, inB)); });
     $('vI').setAttribute('opacity', cl((t - TJUN - .2) / .3)); $('g1').style.left = (ax - 150 - 70 * j) + 'px'; $('g2').style.left = (bx2 - 150 + 70 * j) + 'px'; sty($('g1'), cl((t - TPG) / .2)); sty($('g2'), cl((t - TCV) / .2));
+    sty($('g0'), cl(lt / .2), `rotate(-2deg) scale(${.8 + .2 * back(lt / .4)})`); $('d1').style.opacity = cl(lt / .25) * (1 - cl((t - TPG) / .25)); $('d2').style.opacity = cl((lt - .15) / .25) * (1 - cl((t - TCV) / .25)); $('d1').setAttribute('transform', `rotate(${t * 14} 250 420)`); $('d2').setAttribute('transform', `rotate(${-t * 14} 590 420)`);
     sty($('g3'), cl((t - TRARO + .1) / .15), `scale(${back((t - TRARO + .1) / .35)})`); sty($('g4'), cl((t - TJUN) / .2), 'rotate(-3deg)');
   }
   if (si === 12) { sty($('y1'), cl(lt / .2), `scale(${.9 + .1 * back(lt / .35)})`); const w = 'CARREIRA'; $('y1t').textContent = w.slice(0, Math.floor(cl((t - TCAR + .05) / .45) * w.length));

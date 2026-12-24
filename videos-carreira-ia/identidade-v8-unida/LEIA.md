@@ -37,3 +37,6 @@ cuidado com o número, conjuntos "raro", chamada). Abas viraram capítulos (TABO
 explainer.py: padrão 7 falas; SEG=a,b renderiza só um trecho (vídeo sem som) e AUD=1 gera só o áudio, para juntar com ffmpeg concat.
 Pendências conhecidas: ~1s de papel quase vazio no começo das cenas 8 e 12; cenas "cine" em 2x são lentas por software (~2 s/quadro).
 Aguardando o Jorge assistir. Não aplicar em outros vídeos antes do ok dele.
+
+## EP02 completo, revisão (24/12 12h25)
+Cenas "metade" e "o recado" não abrem mais com o papel vazio (título à mão + contorno tracejado desde o primeiro quadro). Vídeo e mix.html atualizados.
