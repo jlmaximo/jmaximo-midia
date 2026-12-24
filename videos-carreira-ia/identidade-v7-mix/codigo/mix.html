@@ -11,7 +11,7 @@
 .scn{position:absolute;inset:0;opacity:0}
 .a{position:absolute;transform-origin:50% 50%}
 .mono{font:500 24px Mono;letter-spacing:2px;color:#6d6a63}
-.or{color:#FF5A1F}
+.or{color:#D97757}
 #tabs{position:absolute;top:120px;left:60px;right:60px;display:flex;gap:10px}
 #tabs div{flex:1;border:3px solid #111;border-radius:12px;padding:8px 10px;font:800 20px M;letter-spacing:.5px;background:#fff;display:flex;gap:8px;align-items:center}
 #tabs div b{font:500 20px Mono}#tabs div.on{background:#111;color:#fff}
@@ -19,14 +19,14 @@
 #cap .chip{display:inline-block;background:#fff;border:3px solid #111;border-radius:14px;padding:12px 22px;font:800 62px/1.15 M;letter-spacing:-1.5px}
 #cap .chip span{display:inline-block;margin:0 5px;padding:0 10px;border-radius:8px;color:#9a978f}#cap .chip span.on{color:#111}#cap .chip span.cur{background:#111;color:#fff}
 #hook{position:absolute;left:60px;right:60px;top:250px;font:800 104px/1 M;letter-spacing:-5px}
-#hook i{font-style:normal;color:#FF5A1F}
+#hook i{font-style:normal;color:#D97757}
 .lab{position:absolute;transform:translate(-50%,-100%);text-align:center;white-space:nowrap}
 .lab .v{font:800 76px M;letter-spacing:-3px}.lab .k{font:500 24px Mono;letter-spacing:2px;color:#6d6a63}
 .paper{position:absolute;background:#fffdf8;border:3px solid #111;border-radius:22px;background-image:linear-gradient(#e9e4d8 2px,transparent 2px),linear-gradient(90deg,#e9e4d8 2px,transparent 2px);background-size:40px 40px;box-shadow:0 18px 40px rgba(0,0,0,.10)}
 .eq{position:absolute;right:70px;font:500 96px Mono;letter-spacing:-2px;text-align:right}
 .wire{position:absolute;background:#fff;border:3px solid #111;border-radius:22px}
 .sk{height:16px;border-radius:8px;background:#e7e4dc;margin:12px 0}
-.hl{background:linear-gradient(#FF5A1F,#FF5A1F) no-repeat 0 88%/calc(var(--h,0)*100%) 14%}
+.hl{background:linear-gradient(#D97757,#D97757) no-repeat 0 88%/calc(var(--h,0)*100%) 14%}
 .isol{position:absolute;transform:translate(-50%,-100%);background:#fff;border:3px solid #111;border-radius:12px;padding:8px 16px;font:800 30px M;white-space:nowrap}
 .isol small{display:block;font:500 18px Mono;letter-spacing:2px;color:#6d6a63}
 </style></head><body>
@@ -41,7 +41,7 @@
   <div class="a" id="eL" style="left:300px;right:70px;top:430px;height:6px;background:#111;transform-origin:100% 50%"></div>
   <div class="eq a or" id="e3" style="top:470px;font-weight:500">≈ 7,8x</div>
   <div class="a" id="eN" style="left:90px;top:640px;font:700 70px Hand;color:#111;transform:rotate(-4deg)">quase 8 vezes<br>em um ano</div>
-  <svg class="a" id="eC" width="840" height="900" style="left:0;top:0;overflow:visible"><path d="M 470 560 C 430 620, 520 650, 600 600 C 690 545, 600 470, 520 500" fill="none" stroke="#FF5A1F" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  <svg class="a" id="eC" width="840" height="900" style="left:0;top:0;overflow:visible"><path d="M 470 560 C 430 620, 520 650, 600 600 C 690 545, 600 470, 520 500" fill="none" stroke="#D97757" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
 </div></div>
 <!-- 3. cartoon explainer -->
 <div class="scn" id="s3"><div class="mono" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:30px">NO BRASIL</div>
@@ -57,7 +57,8 @@
 <!-- 5. isométrico: rótulos -->
 <div class="scn" id="s5"><div class="mono" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:30px">O TRABALHO</div>
   <div style="position:absolute;left:0;right:0;top:350px;text-align:center;font:800 80px/1 M;letter-spacing:-3px">Ele trabalha<br><span class="or">dentro</span> do cliente</div>
-  <div class="isol" id="i1"><small>ONDE ELE ESTÁ</small>Empresa de IA</div><div class="isol" id="i2" style="border-color:#FF5A1F"><small>ONDE ELE TRABALHA</small>Cliente</div></div>
+  <div class="isol" id="i1"><small>ONDE ELE ESTÁ</small>Empresa de IA</div><div class="isol" id="i2" style="border-color:#D97757"><small>ONDE ELE TRABALHA</small>Cliente</div></div>
+<div class="a" id="cl" style="left:880px;top:1300px;width:130px;height:130px"><img src="__EXIMG__/claude-spark.svg" style="width:130px;height:130px;filter:drop-shadow(0 10px 14px rgba(120,60,30,.25))"><div id="clb" style="position:absolute;left:-96px;top:-70px;background:#fff;border:3px solid #111;border-radius:20px;padding:4px 18px;font:800 46px M;transform-origin:100% 100%">?</div></div>
 <div id="tabs"></div><div id="cap"></div>
 <script>window.D=__DATA__;</script>
 <script type="module">
@@ -87,7 +88,7 @@ const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({o
 const M = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color: c, roughness: .55}, o));
 // gráfico: pilhas de "fichas de vaga"
 const chart = new T.Group(); s.add(chart);
-const slabGeo = new T.BoxGeometry(1.5, .085, 1.1), slabW = M(0xffffff), slabO = M(0xFF5A1F), slabG = M(0xd8d3c8);
+const slabGeo = new T.BoxGeometry(1.5, .085, 1.1), slabW = M(0xffffff), slabO = M(0xD97757), slabG = M(0xd8d3c8);
 function stack(x, n, matTop) { const g = new T.Group(); g.position.x = x; const R = []; for (let k = 0; k < n; k++) { const m = new T.Mesh(slabGeo, k % 6 === 5 ? matTop : slabW); m.castShadow = m.receiveShadow = true; m.position.y = .045 + k * .092; m.rotation.y = (Math.sin(k * 12.9) * .04); m.position.x = Math.sin(k * 7.1) * .03; g.add(m); R.push(m); } chart.add(g); return R; }
 const st1 = stack(-1.2, 6, slabG), st2 = stack(1.2, 47, slabO);
 const base = new T.Mesh(new T.BoxGeometry(5.2, .06, 2.2), M(0xE4DED2)); base.position.y = -.03; base.receiveShadow = true; chart.add(base);
@@ -96,7 +97,7 @@ const iso = new T.Group(); s.add(iso);
 const plat = new T.Mesh(new T.BoxGeometry(9, .5, 6), M(0xEDE7DA)); plat.position.y = -.25; plat.receiveShadow = plat.castShadow = true; iso.add(plat);
 function winTex(col, win) { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d'); x.fillStyle = col; x.fillRect(0, 0, 256, 512); x.fillStyle = win; for (let r2 = 0; r2 < 9; r2++) for (let c2 = 0; c2 < 4; c2++) x.fillRect(22 + c2 * 58, 30 + r2 * 52, 38, 30); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
 function bldg(x, z, w, h, d, col, win, roof) { const g = new T.Group(); const mt = M(0xffffff, {map: winTex(col, win)}); const b = new T.Mesh(new T.BoxGeometry(w, h, d), [mt, mt, M(roof), M(roof), mt, mt]); b.position.y = h / 2; b.castShadow = b.receiveShadow = true; g.add(b); g.position.set(x, 0, z); iso.add(g); return g; }
-const bA = bldg(-2.6, .6, 1.8, 2.6, 1.8, '#2b2b2b', '#6d6a63', 0x1a1a1a), bB = bldg(2.4, -.8, 2.4, 3.6, 2.2, '#FF5A1F', '#ffd9c7', 0xd94812);
+const bA = bldg(-2.6, .6, 1.8, 2.6, 1.8, '#2b2b2b', '#6d6a63', 0x1a1a1a), bB = bldg(2.4, -.8, 2.4, 3.6, 2.2, '#D97757', '#f6e0d6', 0xb85f42);
 for (const [x, z] of [[-3.6, -2], [-1, -2.3], [3.9, 1.6], [.6, 2.2], [-3.9, 2.2]]) { const t = new T.Mesh(new T.SphereGeometry(.42, 20, 14), M(0x9bbf8a)); t.position.set(x, .62, z); t.castShadow = true; iso.add(t); const tr = new T.Mesh(new T.CylinderGeometry(.07, .07, .3), M(0x6b5a45)); tr.position.set(x, .15, z); iso.add(tr); }
 const path = new T.CatmullRomCurve3([new T.Vector3(-1.6, 0, 1.2), new T.Vector3(-.2, 0, 1.3), new T.Vector3(.9, 0, .5), new T.Vector3(1.4, 0, -.2)]);
 for (let k = 0; k <= 16; k++) { const p = path.getPoint(k / 16); const d = new T.Mesh(new T.CylinderGeometry(.06, .06, .02, 12), M(0x111111)); d.position.set(p.x, .01, p.z); iso.add(d); }
@@ -104,10 +105,10 @@ const guy = new T.Group(); const gb = new T.Mesh(new T.CapsuleGeometry(.16, .32,
 const proj = (v) => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
 // ---------- cartoon: multidão
 { let h = ''; for (let k = 0; k < 5; k++) { const x = 20 + k * 196, hi = k === 3; h += `<svg class="a ppl" data-k="${k}" width="190" height="420" style="left:${x}px;top:${k % 2 ? 120 : 40}px;overflow:visible">
-    <rect x="40" y="200" width="110" height="200" rx="46" fill="${hi ? '#FF5A1F' : '#111'}"/><circle cx="95" cy="140" r="70" fill="#F2C9A0" stroke="#111" stroke-width="5"/>
+    <rect x="40" y="200" width="110" height="200" rx="46" fill="${hi ? '#D97757' : '#111'}"/><circle cx="95" cy="140" r="70" fill="#F2C9A0" stroke="#111" stroke-width="5"/>
     <circle cx="72" cy="140" r="7" fill="#111"/><circle cx="118" cy="140" r="7" fill="#111"/><path d="M 60 112 L 84 ${hi ? 106 : 118} M 106 ${hi ? 106 : 118} L 130 112" stroke="#111" stroke-width="6" stroke-linecap="round"/>
     <path d="M 78 176 Q 95 ${hi ? 192 : 170} 112 176" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
-    <g class="bub" transform="translate(95,40)"><rect x="-44" y="-96" width="88" height="80" rx="22" fill="#fff" stroke="#111" stroke-width="5"/><text x="0" y="-36" text-anchor="middle" font-family="M" font-weight="800" font-size="56" fill="${hi ? '#FF5A1F' : '#111'}">${hi ? '!' : '?'}</text></g></svg>`; }
+    <g class="bub" transform="translate(95,40)"><rect x="-44" y="-96" width="88" height="80" rx="22" fill="#fff" stroke="#111" stroke-width="5"/><text x="0" y="-36" text-anchor="middle" font-family="M" font-weight="800" font-size="56" fill="${hi ? '#D97757' : '#111'}">${hi ? '!' : '?'}</text></g></svg>`; }
   $('crowd').innerHTML = h; }
 const ppl = [...document.querySelectorAll('.ppl')];
 // ---------- legenda
@@ -161,6 +162,9 @@ window.render = function (t) {
     $('i1').style.left = a1 + 'px'; $('i1').style.top = a2 + 'px'; $('i2').style.left = b1 + 'px'; $('i2').style.top = b2 + 'px';
     sty($('i1'), cl((lt - .35) / .25), 'translate(-50%,-100%)'); sty($('i2'), cl((lt - .5) / .25), 'translate(-50%,-100%)');
   }
+  { const hits = [T643, TMIL, TNOME, TEN, TCLI]; let sp = 0, sq = 0; hits.forEach(h => { const d = t - h; if (d > 0 && d < .6) { sp += eio(d / .6) * 360; sq = Math.max(sq, Math.sin(d / .6 * Math.PI)); } else if (d >= .6) sp += 360; });
+    const cy = 0; $('cl').style.transform = `translateX(${si === 4 ? -790 : 0}px) translateY(${cy - sq * 70 + Math.sin(t * 3) * 6}px) rotate(${sp + t * 12}deg) scale(${1 + sq * .15})`; $('cl').style.opacity = cl(t / .4);
+    const b = $('clb'); b.textContent = t < TNOME ? '?' : '!'; b.style.transform = `rotate(${-(sp + t * 12)}deg) scale(${(si === 2 || (si === 3 && t < TEN + .8)) ? back((t - SC[2][0] - .3) / .3) : 0})`; }
   r.render(s, cam); caption(t);
 };
 [[T643, 'tap'], [TMAIS, 'tick'], [TMIL, 'stamp'], [TMIL + .5, 'tap'], [TNOME, 'tap'], [TFW, 'tick'], [TDE, 'tick'], [TEN, 'tick'], [TPT, 'tap'], [TCLI + .4, 'flip']].forEach(([t, k]) => SFX.push([t, k, k === 'stamp' ? .9 : .7]));
