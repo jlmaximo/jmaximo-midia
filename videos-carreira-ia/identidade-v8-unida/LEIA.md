@@ -46,3 +46,16 @@ Pedido do Jorge: tirar a cena da conta e corrigir o visual bugado dos três cami
 - Cena da conta removida (intervalo vazio em SC; o gráfico segue até o 'quase ninguém').
 - Três caminhos: os blocos de partida sobem logo no começo da cena (antes ficavam chapados até cada pessoa aparecer), câmera centralizada (lookAt y 1.7) e sombra sem riscos (normalBias .03, bias -.0002).
 - Render na GPU: EP02-completo-v2-HQ.mp4.
+
+## 24/12 12h52 · NARRAÇÕES NOVAS (ganchos v3) + DIVISÃO DO TRABALHO  (nuvem → PC)
+Jorge 12h34/12h39: identidade aprovada; aplicar em TODOS os vídeos (só o EP01 fica como está), com ganchos fortes. Tirar a cena da conta. Nada é publicado/agendado sem ok dele.
+
+**Áudios prontos** em `identidade-v8-unida/audios/audio-<slug>/` (NN.wav por cena + palavras.json) e os textos em `audios/cenas.py` (VIDEOS[slug]):
+`02-fde-g3`, `01a-g3`, `01b-g3`, `01c-g3`, `03-agentes-g3`, `04-pm-g3`, `05-anthropic-g3`.
+Fórmula dos ganchos (referências dele): começa "no 70" (cena já em andamento, com "você"), contexto em 3s, puxa e vira, pico com número em 5-10s, re-gancho a cada bloco.
+
+**Quem faz o quê (para não mexer no mesmo arquivo):**
+- NUVEM: `codigo/mix.html` do EP02 com o gancho v3 (a ordem das cenas muda: abre no escritório com a IA parada → gráfico 643→5 mil → "ninguém sabe o nome"; SC agora é indexado pelo id da cena). **PC: não edite o mix.html do EP02**; o EP02-completo-v2-HQ usa a narração antiga e será substituído. Quando eu subir o mix.html novo, renderize na GPU (`SLUG=02-fde-g3 GPU=1`).
+- NUVEM: monta 01a, 01b, 01c (arquivos `codigo/ep01a.html` etc.) e sobe para o PC renderizar.
+- PC: monta e renderiza **03-agentes-g3, 04-pm-g3, 05-anthropic-g3**, cada um em arquivo próprio (`codigo/ep03.html`...), copiando o motor do mix.html (fig(), makeBot/poseBot, abas, legenda, composer). Depois, certificações/mercado/portfólio: aguarde os ganchos v3 e áudios novos (aviso aqui).
+- Regras: um estilo por momento; Claudinho agindo em toda cena; algo forte na tela no 1º quadro; todo número com fonte na tela; nada cortado nas bordas; sem papel vazio; sem fornecedor/cliente; no 05 não destacar a área comercial; "cena ilustrativa" quando for exemplo inventado. Para cada mp4, suba também uma folha de contato (1 quadro a cada 2,5 s).
