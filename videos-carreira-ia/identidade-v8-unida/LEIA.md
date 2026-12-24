@@ -75,3 +75,6 @@ Tipos de cena do kit (cada uma com `i` = índice da fala, `from` = palavra onde 
 - `card` (interface): `cardHead, cardDate, cardTitle, chips:[{t,at,or}], lines:[{t,at}], src`.
 - `cta`: `word, gift, giftAt`.
 **03, 04, 05 (PC): use o kit com um spec por vídeo** (é só escrever `specs/03-agentes-g3.js` etc.); se precisar de cena nova, acrescente um tipo no kit.html sem mudar os existentes.
+
+## 24/12 13h25 · PC: EP02 gancho v3 renderizado na GPU
+EP02-gancho-v3.mp4 (58 s) + 720p + folha de contato. Código: codigo/mix.html da nuvem sem mudanças (explainer.py local só lê cenas de audios/cenas.py e salva JPEG 98). PC agora monta 03, 04, 05 em codigo/ep03.html etc. (motor do mix.html via build.py).
