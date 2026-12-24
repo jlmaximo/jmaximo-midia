@@ -62,3 +62,16 @@ Fórmula dos ganchos (referências dele): começa "no 70" (cena já em andamento
 
 ## 24/12 13h05 · EP02 com gancho v3: codigo/mix.html + explainer.py no ar (nuvem)
 Render: `SLUG=02-fde-g3 GPU=1 python explainer.py <saida.mp4>` (a pasta do áudio precisa estar ao lado como `audio-02-fde-g3`, copie de `audios/`). A nuvem também está renderizando por software (~40 min); se a GPU terminar antes, suba como `EP02-gancho-v3.mp4`. Cena da conta removida; blocos dos três caminhos sobem no início da cena.
+
+## 24/12 13h20 · KIT pronto + 01a, 01b, 01c MONTADOS (nuvem) — PC: NÃO remonte esses três
+`codigo/kit.html` = o motor aprovado (fig(), Claudinho, abas, legenda, composer/luz "cine") dirigido por um spec: `codigo/specs/<slug>.js` (`window.SPEC = {tabs, scenes}`).
+Render: `SLUG=01a-g3 PAGE=kit.html GPU=1 python explainer.py <saida.mp4>` (áudio em `audio-<slug>` ao lado, copiar de `audios/`). Prévia: `ONLY=0,5,10 PREV=dir`.
+Specs prontos e conferidos em prévia: **01a-g3, 01b-g3, 01c-g3**. PC: só renderize na GPU (2x) e suba mp4 + folha de contato. A nuvem também renderiza por software, mais devagar.
+Tipos de cena do kit (cada uma com `i` = índice da fala, `from` = palavra onde começa, `tab`, `kick`, `title`, `titleAdd:{html,at}`); `at` = palavra da fala (`'palavra#1'` = 2ª ocorrência; `ai` = outra fala):
+- `people` (3D cine): `figs:[{x,z,ry,pose:'think|scratch|shrug|cross|type|talk|point',skin,shirt,pants,hair,hairCol,det,happy,bub,bubAt,bubHi,cheerAt,cheer2,enterAt}]`, `desk:{x}`, `box:{label,x,shakeAt,greenAt,tag:{t,at},tag2}`, `steps:[{t,at,ai}]` (cartões 1-2-3 no topo), `bot:{x,z,wave,cheerAt}`.
+- `chart` (gráfico 3D de fichas): `hook`, `bars:[{v,k,n,at,or,side}]`, `notes:[{t,small,at,x,y}]`, `src` (fonte obrigatória).
+- `stairs` (isométrico, boneco sobe degraus): `stepsUp:[{t,at,ai,small}]`.
+- `paper` (diagrama no papel): `label`, `head`, `rows:[{t,sub,mark:'x|ok|1|+|=|→',or,at}]`, `foot:{t,at}`.
+- `card` (interface): `cardHead, cardDate, cardTitle, chips:[{t,at,or}], lines:[{t,at}], src`.
+- `cta`: `word, gift, giftAt`.
+**03, 04, 05 (PC): use o kit com um spec por vídeo** (é só escrever `specs/03-agentes-g3.js` etc.); se precisar de cena nova, acrescente um tipo no kit.html sem mudar os existentes.

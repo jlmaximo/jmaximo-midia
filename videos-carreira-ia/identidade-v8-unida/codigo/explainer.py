@@ -30,7 +30,7 @@ for i, s in enumerate(sc):
 data = dict(starts=[float(x) for x in starts], durs=durs, total=total, words=[[list(x) for x in ws] for ws in words], at=ats)
 uri = lambda p: Path(os.path.abspath(p)).as_uri()
 FD = (BASE / ".." / ".." / "identidade-visual" / "fontes").resolve(); MOT = BASE / "motion"
-html = (HERE / os.environ.get("PAGE", "mix.html")).read_text(encoding="utf-8").replace("__DATA__", json.dumps(data)).replace("__FD__", uri(FD)).replace("__MOT__", uri(MOT)).replace("__EXIMG__", uri(HERE / "img")).replace("__IMG__", uri(HERE / "img")).replace("__FACE__", uri(FD / ".." / "kit" / "foto-perfil-jorge" / "1-principal-fundo-original.png"))
+html = (HERE / os.environ.get("PAGE", "mix.html")).read_text(encoding="utf-8").replace("__DATA__", json.dumps(data)).replace("__SPEC__", (HERE / "specs" / (slug + ".js")).read_text(encoding="utf-8") if (HERE / "specs" / (slug + ".js")).exists() else "").replace("__FD__", uri(FD)).replace("__MOT__", uri(MOT)).replace("__EXIMG__", uri(HERE / "img")).replace("__IMG__", uri(HERE / "img")).replace("__FACE__", uri(FD / ".." / "kit" / "foto-perfil-jorge" / "1-principal-fundo-original.png"))
 page = HERE / "_build.html"; page.write_text(html, encoding="utf-8")
 # ---- efeitos sonoros sintetizados
 rs = np.random.default_rng(7)
