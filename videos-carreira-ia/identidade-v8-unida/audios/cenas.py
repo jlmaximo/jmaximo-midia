@@ -258,3 +258,109 @@ VIDEOS["05-anthropic-g3"] = dict(titulo="Quem trabalha na empresa que faz o Clau
  ("Agora a má notícia: hoje nenhuma dessas vagas é no Brasil. Mas o recado vale pra cá: a IA abre vaga pra quem sabe explicar, implantar e cuidar, não só pra quem programa.", "x", dict(at=[])),
  ("Comente CARREIRA e eu te mando o mapa com o que estudar pra cada um desses caminhos.", "x", dict(at=[])),
 ])
+
+# ---- 24/12 13h25 · GANCHOS v3 das outras séries (certificações, mercado, portfólio); corpo igual ao aprovado, abertura reescrita
+VIDEOS["c01-g3"] = dict(titulo='Certificações para engenheiro de IA: o roadmap', scenes=[
+ ('Você vai gastar meses estudando pra uma certificação de IA. Então escolhe a certa, porque uma delas já saiu de linha.', "x", dict(at=[])),
+ ('Nos Estados Unidos, as vagas que pedem certificação de IA cresceram 450% em seis meses. Esse é o roadmap pra engenheiro de IA.', "x", dict(at=[])),
+ ('Antes de escolher a prova, olhe as vagas que você quer: elas dizem qual nuvem pedem. As três grandes são Azure, Google Cloud e AWS.', "x", dict(at=[])),
+ ('Degrau 1, fundamentos: a AI-901 da Microsoft ou a AI Practitioner da AWS.', "x", dict(at=[])),
+ ('Degrau 2, quem constrói: a AI-103 da Microsoft, que substituiu a AI-102, a certificação de IA que mais cresceu em vagas. Ou a Machine Learning Engineer Associate da AWS.', "x", dict(at=[])),
+ ('Degrau 3: a Professional Machine Learning Engineer do Google, pra quem já coloca modelos em produção.', "x", dict(at=[])),
+ ('Cuidado: a Machine Learning Specialty da AWS saiu de linha, e as vagas que pediam ela caíram 86%. Não estude pra prova que acabou.', "x", dict(at=[])),
+ ('Comente CERTIFICAÇÃO e eu te mando o roadmap com os links oficiais.', "x", dict(at=[])),
+])
+VIDEOS["c02-g3"] = dict(titulo='Forward Deployed Engineer: o roadmap de certificações', scenes=[
+ ('Quer virar Forward Deployed Engineer e está procurando a certificação? Para: ela não existe.', "x", dict(at=[])),
+ ('Mas existe um caminho, e ele começa pela nuvem que mais aparece nas vagas.', "x", dict(at=[])),
+ ('Olhe as vagas que você quer e veja qual nuvem elas pedem. As três grandes são Azure, Google Cloud e AWS.', "x", dict(at=[])),
+ ('Degrau 1: uma certificação de arquitetura de nuvem, como a Solutions Architect Associate da AWS ou a equivalente da sua nuvem.', "x", dict(at=[])),
+ ('Degrau 2: IA aplicada, com a AI-103 da Microsoft ou a Machine Learning Engineer Associate da AWS.', "x", dict(at=[])),
+ ('Degrau 3, o que nenhuma prova dá: um caso real com cliente, do problema até o resultado.', "x", dict(at=[])),
+ ('Comente CERTIFICAÇÃO e eu te mando o roadmap com os links oficiais.', "x", dict(at=[])),
+])
+VIDEOS["c03-g3"] = dict(titulo='Certificação de IA sem programar: o roadmap', scenes=[
+ ('Você não programa e acha que certificação de IA não é pra você? Tem uma que custa 99 dólares e não pede nenhuma linha de código.', "x", dict(at=[])),
+ ('Ela é o primeiro degrau desse roadmap: a Generative AI Leader, do Google. Prova de noventa minutos, e a preparação oficial é gratuita.', "x", dict(at=[])),
+ ('Se a sua empresa usa outra nuvem, as equivalentes são a AI Practitioner da AWS e a AI-901 da Microsoft.', "x", dict(at=[])),
+ ('Degrau 2: escolha a nuvem pelo mercado. Olhe as vagas da sua área e veja qual elas pedem: Azure, Google Cloud ou AWS.', "x", dict(at=[])),
+ ('Degrau 3: aplique num processo real da sua área e mostre o antes e o depois. Certificado sem uso vira enfeite.', "x", dict(at=[])),
+ ('Comente CERTIFICAÇÃO e eu te mando o roadmap com os links oficiais.', "x", dict(at=[])),
+])
+VIDEOS["c04-g3"] = dict(titulo='Governança de IA: a certificação que é sobre risco', scenes=[
+ ('A certificação de IA mais cara desse roadmap não ensina nada de tecnologia. Ela é sobre risco, e custa quase 800 dólares.', "x", dict(at=[])),
+ ('Degrau 1: entender o básico de IA, com a Generative AI Leader do Google ou a AI Practitioner da AWS.', "x", dict(at=[])),
+ ('Degrau 2: a AIGP, da IAPP, a associação internacional de profissionais de privacidade. Ela mostra que você sabe governar o uso de IA numa empresa.', "x", dict(at=[])),
+ ('A prova custa 649 dólares pra associado e 799 pra quem não é, e o certificado vale por dois anos.', "x", dict(at=[])),
+ ('Quem mais aproveita: jurídico, compliance, privacidade e auditoria. Se a sua área já cuida de LGPD, esse é o próximo passo natural.', "x", dict(at=[])),
+ ('Comente CERTIFICAÇÃO e eu te mando o roadmap com os links oficiais.', "x", dict(at=[])),
+])
+VIDEOS["c05-g3"] = dict(titulo='Certificações para agentes de IA: o roadmap', scenes=[
+ ('Todo mundo está estudando prompt. As vagas já estão pedindo outra coisa: agentes de IA. Foram 86 mil num só ano.', "x", dict(at=[])),
+ ('Esse é o roadmap de certificações pra chegar nelas.', "x", dict(at=[])),
+ ('Degrau 1, fundamentos: a AI-901 da Microsoft ou a AI Practitioner da AWS.', "x", dict(at=[])),
+ ('Degrau 2: a AI-103 da Microsoft, que leva agentes no próprio nome: AI Apps and Agents Developer.', "x", dict(at=[])),
+ ('Ou a Generative AI Developer Professional da AWS: prova de três horas, 300 dólares, e agentes estão no conteúdo.', "x", dict(at=[])),
+ ('Degrau 3: a Claude Certified Architect, a primeira certificação técnica da Anthropic. Ela é pra quem constrói aplicações com o Claude, agentes e MCP.', "x", dict(at=[])),
+ ('Cuidado: nenhuma prova substitui um agente funcionando. Mostre um que você construiu, o que ele faz sozinho e onde pede aprovação.', "x", dict(at=[])),
+ ('Comente CERTIFICAÇÃO e eu te mando o roadmap com os links oficiais.', "x", dict(at=[])),
+])
+VIDEOS["m01-g3"] = dict(titulo='As vagas que pedem IA quase triplicaram no Brasil', scenes=[
+ ('Se você sentiu que está mais difícil achar vaga, não é impressão: em 2025, o Brasil abriu menos vagas em quase tudo.', "x", dict(at=[])),
+ ('Menos num tipo. As vagas que pedem IA quase triplicaram.', "x", dict(at=[])),
+ ('Eram 1,1% dos anúncios em 2024. Em 2025, viraram 3,6%. Quase 119 mil vagas a mais em um ano.', "x", dict(at=[])),
+ ('E não é só vaga de programador. A PwC dividiu as profissões em quatro grupos, do mais exposto à IA ao menos exposto.', "x", dict(at=[])),
+ ('O grupo mais exposto teve 2,5 milhões de vagas em 2025. Quatro vezes mais que o grupo menos exposto.', "x", dict(at=[])),
+ ('Cuidado: todos os grupos perderam vagas de 2024 pra 2025. Ou seja: tem menos vaga no geral, e uma fatia maior delas pede IA.', "x", dict(at=[])),
+ ('Comente CARREIRA e eu te mando o estudo com os números do Brasil.', "x", dict(at=[])),
+])
+VIDEOS["m02-g3"] = dict(titulo='Seu cargo tem o mesmo nome, mas pede outras habilidades', scenes=[
+ ('O seu cargo pode ter o mesmo nome de quatro anos atrás. Mas o que ele pede mudou, e muito.', "x", dict(at=[])),
+ ('Nas profissões mais expostas à IA, cada cargo ganhou, em média, 314 habilidades novas em quatro anos. Nas menos expostas, foram 88.', "x", dict(at=[])),
+ ('No Brasil, as habilidades das profissões mais expostas mudam mais que o dobro das menos expostas.', "x", dict(at=[])),
+ ('E o que entra de novo não é só técnico. No mundo, as tarefas novas dessas funções têm duas vezes e meia mais chance de depender de empatia, julgamento e criatividade.', "x", dict(at=[])),
+ ('Na prática: a IA assume parte da rotina, e cobra de você a parte que ela não faz.', "x", dict(at=[])),
+ ('Comente CARREIRA e eu te mando o estudo com os números do Brasil.', "x", dict(at=[])),
+])
+VIDEOS["m03-g3"] = dict(titulo='Vaga de júnior pedindo sênior não é impressão sua', scenes=[
+ ('Vaga de júnior pedindo experiência de sênior? Não é impressão sua. Esse tipo de vaga cresceu 35% desde 2019.', "x", dict(at=[])),
+ ('Nos setores mais expostos à IA, o número total de vagas de início de carreira parou de crescer. Mas as que já pedem competência de nível sênior aumentaram.', "x", dict(at=[])),
+ ('A leitura do estudo: as empresas vão ter que preparar gente pra decisões mais complexas muito mais cedo.', "x", dict(at=[])),
+ ('E tem prêmio pra quem chega lá. Nos empregos em que a IA exige mais especialização, os salários sobem 42% a mais.', "x", dict(at=[])),
+ ('O que fazer: não espere a empresa te dar o primeiro projeto com IA. Leve um resolvido.', "x", dict(at=[])),
+ ('Comente CARREIRA e eu te mando o estudo com os números do Brasil.', "x", dict(at=[])),
+])
+VIDEOS["m04-g3"] = dict(titulo='50 milhões de brasileiros já usam IA. Mas quase sempre os mesmos.', scenes=[
+ ('50 milhões de brasileiros já usam IA generativa. Parece muito, até você ver quem são.', "x", dict(at=[])),
+ ('É 1 em cada 3 pessoas conectadas. Na classe A, são 69%. Nas classes D e E, só 16%.', "x", dict(at=[])),
+ ('Com escolaridade é igual: 59% de quem tem ensino superior usa. Com ensino fundamental, 17%.', "x", dict(at=[])),
+ ('E o uso mais comum ainda é pessoal: 84% de quem usa IA usou pra fins pessoais.', "x", dict(at=[])),
+ ('Ou seja: usar IA no trabalho, com método, ainda é diferencial no Brasil. E dá pra aprender sem pagar nada.', "x", dict(at=[])),
+ ('Comente CARREIRA e eu te mando o estudo com os números do Brasil.', "x", dict(at=[])),
+])
+VIDEOS["p01-g3"] = dict(titulo='Certificado mostra que você estudou. Projeto mostra que você resolve.', scenes=[
+ ('Você fez o curso, pegou o certificado, e a entrevista não mudou nada. Sabe por quê?', "x", dict(at=[])),
+ ('Certificado mostra que você estudou. Projeto mostra que você resolve.', "x", dict(at=[])),
+ ('Passo 1: escolha uma tarefa real e repetitiva. Relatório semanal, planilha de conferência, resposta padrão de e-mail.', "x", dict(at=[])),
+ ('Passo 2: meça o antes. Quanto tempo leva, quantos erros aparecem, quanta gente depende disso.', "x", dict(at=[])),
+ ('Passo 3: resolva com IA e meça de novo. Sem número, é só uma demonstração bonita.', "x", dict(at=[])),
+ ('Cuidado: nada de dado real de cliente ou da empresa. Monte uma versão com dados inventados e mostre essa.', "x", dict(at=[])),
+ ('Comente CARREIRA e eu te mando o modelo de projeto pra montar o seu.', "x", dict(at=[])),
+])
+VIDEOS["p02-g3"] = dict(titulo='Ninguém lê seu projeto inteiro: escreva o caso em 5 linhas', scenes=[
+ ('O recrutador não vai ler o seu projeto inteiro. Vai ler cinco linhas. Então escreve elas assim.', "x", dict(at=[])),
+ ('Linha 1, o problema: o que demorava ou dava erro. Linha 2: o que você fez, em uma frase.', "x", dict(at=[])),
+ ('Linha 3: a ferramenta, sem enfeite. Linha 4: o resultado medido, de quanto pra quanto.', "x", dict(at=[])),
+ ('Linha 5: o que você conferiu. Onde a IA errou e como você pegou o erro. É essa linha que mostra maturidade.', "x", dict(at=[])),
+ ('Exemplo: o relatório semanal levava 3 horas. Agora leva 40 minutos, e eu reviso os números antes de enviar.', "x", dict(at=[])),
+ ('Comente CARREIRA e eu te mando o modelo de projeto pra montar o seu.', "x", dict(at=[])),
+])
+VIDEOS["p03-g3"] = dict(titulo='Projeto de IA escondido não conta: onde mostrar', scenes=[
+ ('Você fez um projeto ótimo com IA e ninguém viu. Então, pro mercado, ele não existe.', "x", dict(at=[])),
+ ('Ele precisa estar num lugar que o recrutador veja em dez segundos.', "x", dict(at=[])),
+ ('No LinkedIn: um post com o antes e o depois, e as cinco linhas do caso.', "x", dict(at=[])),
+ ('Se você programa, o código vai no GitHub, com um texto curto explicando como rodar.', "x", dict(at=[])),
+ ('Se não programa, grave um vídeo de um minuto mostrando a ferramenta funcionando. Vale mais que um print.', "x", dict(at=[])),
+ ('E no currículo, uma linha com o resultado e o link. Sem link, o recrutador não confere.', "x", dict(at=[])),
+ ('Comente CARREIRA e eu te mando o modelo de projeto pra montar o seu.', "x", dict(at=[])),
+])

@@ -75,3 +75,11 @@ Tipos de cena do kit (cada uma com `i` = índice da fala, `from` = palavra onde 
 - `card` (interface): `cardHead, cardDate, cardTitle, chips:[{t,at,or}], lines:[{t,at}], src`.
 - `cta`: `word, gift, giftAt`.
 **03, 04, 05 (PC): use o kit com um spec por vídeo** (é só escrever `specs/03-agentes-g3.js` etc.); se precisar de cena nova, acrescente um tipo no kit.html sem mudar os existentes.
+
+## 24/12 13h35 · FONTES para a tela (03, 04, 05) + áudios e specs das outras séries (nuvem)
+**Fontes (formato curto da tela):**
+- 03 agentes: `Fonte: Lightcast · EUA · vagas que citam IA agêntica · 2025` (86 mil vagas; "pagam acima da média das vagas de IA" = mediana US$ 153 mil x US$ 141 mil, mesma fonte, pode pôr `Fonte: Lightcast, ago/2026 · mediana anunciada`). Fatia BR que mais que triplicou: `Fonte: PwC, Barômetro de Empregos de IA 2026 · Brasil · 1,1% → 3,6%`.
+- 04 PM de IA (tudo da mesma fonte): `Fonte: AI Product Manager Hiring Report 2026 · 2.448 vagas · 53 países · levantamento independente` (84% sem linguagem de programação; roadmap em 76%; avaliar IA obrigatório em 66% quando a vaga separa; mediana US$ 193 mil/ano; ~5 anos).
+- 05 Anthropic: `Fonte: quadro oficial de vagas da Anthropic · consultado em 24/12/2026 · muda todo dia` (736 vagas; ~1 em 10 de pesquisa; nenhuma no Brasil). NÃO mostrar a contagem nem destacar a área comercial; áreas que podem aparecer: IA aplicada, produto, finanças, segurança, jurídico.
+**Áudios novos (ganchos v3) no repo:** `audios/audio-<slug>/` para c01-g3..c05-g3, m01-g3..m04-g3, p01-g3..p03-g3 (textos em `audios/cenas.py`).
+**Specs prontos (nuvem), só renderizar com `PAGE=kit.html`:** 01a-g3, 01b-g3, 01c-g3, m01-g3, m02-g3, m03-g3, m04-g3, p01-g3, p02-g3, p03-g3. **PC: não remonte esses.** Faltam specs de c01-g3..c05-g3: PC, pode escrever (use `stairs` para os degraus do roadmap; fontes: `CertDemand H1 2026 · EUA` para os 450% e 86%; preços/provas = páginas oficiais Microsoft, AWS, Google Cloud, IAPP; 86 mil = Lightcast). Fila de render sugerida na GPU: EP02 → 01a, 01b, 01c → 03, 04, 05 → m01..m04 → p01..p03 → c01..c05. Suba cada mp4 + folha de contato em `identidade-v8-unida/videos/`.
