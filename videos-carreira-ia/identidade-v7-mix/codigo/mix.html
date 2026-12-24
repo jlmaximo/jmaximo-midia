@@ -86,7 +86,7 @@ const cam = new T.PerspectiveCamera(30, W / H, .1, 200);
 const hemi = new T.HemisphereLight(0xffffff, 0xd9d2c3, 1.1); s.add(hemi); { const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = 0; }
 const rim = new T.DirectionalLight(0xffd9b8, 0); rim.position.set(-5, 6, -9); s.add(rim); const key2 = new T.SpotLight(0xfff4e8, 0, 40, .5, .6, 1.2); key2.position.set(5, 9, 10); key2.castShadow = true; key2.shadow.mapSize.set(2048, 2048); key2.shadow.radius = 6; key2.shadow.bias = -.0004; s.add(key2, key2.target);
 const comp = new EffectComposer(r); comp.setSize(W, H); comp.addPass(new RenderPass(s, cam)); const bok = new BokehPass(s, cam, {focus: 12, aperture: .0035, maxblur: .006}); comp.addPass(bok); comp.addPass(new OutputPass());
-const sun = new T.DirectionalLight(0xfff2e0, 2.6); sun.position.set(6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50}); sun.shadow.radius = 5; sun.shadow.bias = -.0005; s.add(sun);
+const sun = new T.DirectionalLight(0xfff2e0, 2.6); sun.position.set(6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -8, right: 8, top: 8, bottom: -8, near: 2, far: 40}); sun.shadow.radius = 4; sun.shadow.bias = -.0002; sun.shadow.normalBias = .025; s.add(sun);
 const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({opacity: .16})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
 const M = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color: c, roughness: .55}, o));
 // gráfico: pilhas de "fichas de vaga"
@@ -195,13 +195,13 @@ window.render = function (t) {
   const lt = t - SC[si][0], tin = eo(lt / .3);
   document.querySelectorAll('.scn').forEach((e, k) => { e.style.opacity = k === si ? tin : 0; e.style.transform = k === si ? `scale(${1.04 - .04 * tin})` : ''; });
   [...$('tabs').children].forEach((d, k) => d.className = k === si ? 'on' : '');
-  chart.visible = si === 0; iso.visible = si === 4; crowd3.visible = si === 2; ground.visible = si === 0 || si === 4 || si === 2;
+  chart.visible = si === 0; iso.visible = si === 4; crowd3.visible = si === 2; ground.visible = si === 2;
   if (si === 0) {
     const g1 = eo((t - T643 + .1) / .5); st1.forEach((m, k) => { const p = cl((t - (T643 - .25 + k * .05)) / .25); m.visible = p > 0; m.position.y = .045 + k * .092 + (1 - eo(p)) * 1.2; });
     st2.forEach((m, k) => { const p = cl((t - (TMAIS - .1 + k * .022)) / .22); m.visible = p > 0; m.position.y = .045 + k * .092 + (1 - eo(p)) * 1.6; });
     const q = eio((t - TMAIS + .2) / 1.4), z0 = eio(t / T643);
     cam.position.set(-3 + 6 * q, 10 + 2 * q, 21 + 4 * q - 2.5 * z0); cam.lookAt(-.6 + .9 * q, .8 + 1.2 * q, 0); cam.updateMatrixWorld(); cam.fov = 30; cam.updateProjectionMatrix();
-    const top2 = .045 + Math.max(0, st2.filter(m => m.visible).length - 1) * .092 + .3;
+    const top2 = Math.max(.3, ...st2.filter(m => m.visible).map(m => m.position.y)) + .55;
     const [x1, y1] = proj(new T.Vector3(-1.2, .7, 0)), [x2, y2] = proj(new T.Vector3(1.2, top2, 0));
     $('l1').style.left = x1 + 'px'; $('l1').style.top = y1 + 'px'; sty($('l1'), cl((t - T643) / .3), `translate(-50%,-100%) scale(${.7 + .3 * back((t - T643) / .35)})`);
     $('l2').style.left = x2 + 'px'; $('l2').style.top = y2 + 'px'; $('l2').querySelector('.v').textContent = '+' + Math.round(643 + 4357 * eo((t - TMAIS) / 1.0)).toLocaleString('pt-BR');
