@@ -1,4 +1,4 @@
-window.SPEC = {tabs: ['GANCHO', 'O QUE MUDOU', 'A LEITURA', 'O PRÊMIO', 'O QUE FAZER'], scenes: [
+window.SPEC = {tabs: ['GANCHO', 'MUDOU', 'A LEITURA', 'O PRÊMIO', 'O QUE FAZER'], scenes: [
  {type: 'card', i: 0, tab: 0, kick: 'CENA ILUSTRATIVA', title: 'Vaga de júnior<br>pedindo <span class="or">sênior?</span>', cardHead: 'ANÚNCIO DE VAGA', cardDate: 'EXEMPLO', cardTitle: 'Analista júnior',
   chips: [{t: 'júnior', at: 0}, {t: 'experiência de sênior', or: true, at: 'experiencia'}], lines: [{t: 'Esse tipo de vaga: +35% desde 2019', at: '35%'}], src: 'Fonte: PwC, Barômetro de Empregos de IA 2026'},
  {type: 'paper', i: 1, tab: 1, label: 'SETORES MAIS EXPOSTOS À IA', head: 'o que o estudo viu', rows: [{t: 'Vagas de início de carreira', sub: 'O TOTAL PAROU DE CRESCER', mark: '→', at: 'parou'}, {t: 'Pedindo nível sênior', sub: 'ESSAS AUMENTARAM', mark: '↑', or: true, at: 'senior'}]},
