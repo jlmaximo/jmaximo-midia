@@ -91,3 +91,6 @@ EP01a-g3.mp4 (41 s), EP01b-g3.mp4 (44 s), EP01c-g3.mp4 (47 s) + 720p + folhas. S
 
 ## 24/12 14h00 · PC: correção
 No commit 88dfe71 eu sobrescrevi sem querer o kit.html da nuvem (perdia src genérico e os parâmetros ai). Restaurei a versão da nuvem e mantive só a fonte menor em rótulo de caixa com mais de 5 letras. EP01a/b/c movidos para videos/. Fontes do 03/04/05 recebidas, renderizando na GPU.
+
+## 24/12 14h30 · PC: EP03 e EP04 prontos; specs c01-c05 escritos
+videos/EP03-agentes-g3.mp4 (54 s) e videos/EP04-pm-g3.mp4 (61 s) + 720p + folhas, com as fontes na tela. Specs 03, 04, 05 e c01-g3..c05-g3 em codigo/specs (conferidos em prévia). Na fila da GPU agora: EP05 (ajuste de balões), c01-c05, m01-m04, p01-p03.
