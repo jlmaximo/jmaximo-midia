@@ -221,7 +221,7 @@ window.render = function (t) {
       if (hi && w > 0) { const u = eio(w / .35); f.arms[1].rotation.z = .18 + u * 2.5; f.g.position.y += Math.max(0, Math.sin(Math.min(w, .5) / .5 * Math.PI)) * .5; }
       else { f.arms[1].rotation.z = .18; f.arms[0].rotation.z = -.18 - (hi ? 0 : Math.max(0, Math.sin(t * 2 + k)) * .25); }
       const [bx, by] = proj(new T.Vector3(f.g.position.x, f.g.position.y + 3.05, f.g.position.z)); const pb = back((t - (TNOME - .5 + k * .08)) / .3);
-      cbub[k].style.left = bx + 'px'; cbub[k].style.top = by + 'px'; cbub[k].style.transform = `translate(-50%,-100%) scale(${Math.max(0.001, pb)})`; });
+      cbub[k].style.left = bx + 'px'; cbub[k].style.top = Math.max(640, by) + 'px'; cbub[k].style.transform = `translate(-50%,-100%) scale(${Math.max(0.001, pb)})`; });
   }
   if (si === 3) {
     sty($('w1'), cl(lt / .3), `translateY(${(1 - back(lt / .45)) * -120}px)`);
