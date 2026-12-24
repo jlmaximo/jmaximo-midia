@@ -79,13 +79,13 @@ const TABS = ['GANCHO', 'A CONTA', 'NINGUÉM', 'O NOME', 'O TRABALHO'];
 $('tabs').innerHTML = TABS.map((n, i) => `<div><b>${i + 1}</b>${n}</div>`).join('');
 const SFX = []; window.SFX = SFX; SC.slice(1).forEach(s => SFX.push([s[0] - .08, 'slide', .8]));
 // ---------- three.js
-const r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, alpha: false}); r.setSize(W, H, false); r.setPixelRatio(1);
+const r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, alpha: false}); r.setPixelRatio(2); r.setSize(W, H, false);
 r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = T.SRGBColorSpace; $('gl').appendChild(r.domElement);
 const s = new T.Scene(); s.background = new T.Color('#F4F2ED');
 const cam = new T.PerspectiveCamera(30, W / H, .1, 200);
 const hemi = new T.HemisphereLight(0xffffff, 0xd9d2c3, 1.1); s.add(hemi); { const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = 0; }
 const rim = new T.DirectionalLight(0xffd9b8, 0); rim.position.set(-5, 6, -9); s.add(rim); const key2 = new T.SpotLight(0xfff4e8, 0, 40, .5, .6, 1.2); key2.position.set(2.2, 12, 13); key2.castShadow = true; key2.shadow.mapSize.set(4096, 4096); key2.shadow.radius = 12; key2.shadow.bias = -.00015; key2.shadow.normalBias = .04; s.add(key2, key2.target);
-const comp = new EffectComposer(r); comp.setSize(W, H); comp.addPass(new RenderPass(s, cam)); const bok = new BokehPass(s, cam, {focus: 12, aperture: .0035, maxblur: .006}); comp.addPass(bok); comp.addPass(new OutputPass());
+const comp = new EffectComposer(r, new T.WebGLRenderTarget(W * 2, H * 2, {samples: 4, type: T.HalfFloatType})); comp.setPixelRatio(2); comp.setSize(W, H); comp.addPass(new RenderPass(s, cam)); const bok = new BokehPass(s, cam, {focus: 12, aperture: .0015, maxblur: .003}); comp.addPass(bok); comp.addPass(new OutputPass());
 const sun = new T.DirectionalLight(0xfff2e0, 2.6); sun.position.set(6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50}); sun.shadow.radius = 5; sun.shadow.bias = -.0003; sun.shadow.normalBias = .03; s.add(sun);
 const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({opacity: .16})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
 const M = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color: c, roughness: .55}, o));
@@ -106,9 +106,9 @@ const path = new T.CatmullRomCurve3([new T.Vector3(-1.6, 0, 1.2), new T.Vector3(
 for (let k = 0; k <= 16; k++) { const p = path.getPoint(k / 16); const d = new T.Mesh(new T.CylinderGeometry(.06, .06, .02, 12), M(0x111111)); d.position.set(p.x, .01, p.z); iso.add(d); }
 const guy = new T.Group(); const gb = new T.Mesh(new T.CapsuleGeometry(.16, .32, 6, 12), M(0x111111)); gb.position.y = .34; const gh = new T.Mesh(new T.SphereGeometry(.15, 20, 14), M(0xf2c9a0)); gh.position.y = .72; gb.castShadow = gh.castShadow = true; guy.add(gb, gh); iso.add(guy);
 // robozinho do Claude em voxel (renderer próprio, fundo transparente)
-const r2 = new T.WebGLRenderer({canvas: document.getElementById('clc'), antialias: true, alpha: true, preserveDrawingBuffer: true}); r2.setPixelRatio(1); r2.setSize(540, 540, false); r2.outputColorSpace = T.SRGBColorSpace; r2.toneMapping = T.ACESFilmicToneMapping; r2.shadowMap.enabled = true;
+const r2 = new T.WebGLRenderer({canvas: document.getElementById('clc'), antialias: true, alpha: true, preserveDrawingBuffer: true}); r2.setPixelRatio(2); r2.setSize(540, 540, false); r2.outputColorSpace = T.SRGBColorSpace; r2.toneMapping = T.ACESFilmicToneMapping; r2.shadowMap.enabled = true;
 const s2 = new T.Scene(), c2 = new T.PerspectiveCamera(28, 1, .1, 50); c2.position.set(1.0, 1.3, 6.2); c2.lookAt(0, .25, 0);
-s2.add(new T.HemisphereLight(0xffffff, 0xcdbfae, 1.3)); const k2 = new T.DirectionalLight(0xfff0e0, 2.4); k2.position.set(3, 5, 4); k2.castShadow = true; k2.shadow.mapSize.set(1024, 1024); s2.add(k2);
+s2.add(new T.HemisphereLight(0xffffff, 0xcdbfae, 1.3)); const k2 = new T.DirectionalLight(0xfff0e0, 2.4); k2.position.set(3, 5, 4); k2.castShadow = true; k2.shadow.mapSize.set(2048, 2048); s2.add(k2);
 const sh2 = new T.Mesh(new T.PlaneGeometry(10, 10), new T.ShadowMaterial({opacity: .18})); sh2.rotation.x = -Math.PI / 2; sh2.position.y = -.55; sh2.receiveShadow = true; s2.add(sh2);
 const clay = M(0xD97757, {roughness: .5}), ink = M(0x1a1410, {roughness: .4});
 function makeBot(parent) {
@@ -134,7 +134,7 @@ const proj = (v) => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * 
 const crowd3 = new T.Group(); s.add(crowd3);
 const RB = (w, h, d, rad = .04) => new RoundedBoxGeometry(w, h, d, 3, rad);
 function faceTex(skin, happy) {
-  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.scale(4, 4);
   x.fillStyle = skin; x.fillRect(0, 0, 256, 256); x.fillStyle = 'rgba(217,119,87,.30)'; x.beginPath(); x.ellipse(50, 162, 24, 15, 0, 0, 7); x.ellipse(206, 162, 24, 15, 0, 0, 7); x.fill();
   x.fillStyle = '#1a1410'; x.strokeStyle = '#1a1410'; x.lineCap = 'round'; x.lineJoin = 'round';
   x.fillStyle = '#fff'; x.beginPath(); x.ellipse(84, 122, 21, 25, 0, 0, 7); x.ellipse(172, 122, 21, 25, 0, 0, 7); x.fill();

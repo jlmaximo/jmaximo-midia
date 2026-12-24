@@ -76,7 +76,7 @@ with sync_playwright() as pw:
                            "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     nf = int(round(total * FPS))
     for k in range(nf):
-        pg.evaluate(f"render({k / FPS})"); ff.stdin.write(pg.screenshot(type="jpeg", quality=94))
+        pg.evaluate(f"render({k / FPS})"); ff.stdin.write(pg.screenshot(type="jpeg", quality=98))
         if k % 100 == 0: print(k, "/", nf, flush=True)
     b.close(); ff.stdin.close(); ff.wait(); os.remove(pcm)
 print(out, round(total, 1), "s")

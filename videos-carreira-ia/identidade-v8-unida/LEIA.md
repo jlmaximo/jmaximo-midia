@@ -15,3 +15,8 @@ Arquivo: EP02-identidade-unida-v2.mp4. Mudanças em codigo/mix.html:
 - olhos com branco e pupila (leem bem em qualquer tom de pele), sobrancelhas mais marcadas, cabeça 10% maior;
 - Claudinho maior nessa cena.
 Ainda NÃO feito (livre para quem pegar, a partir deste arquivo): pose própria para cada boneco, detalhe de roupa (gola, bolso, zíper, capuz).
+
+## v3 HQ (PC, GPU) — detalhes mais nítidos
+- Render na placa de vídeo com supersampling 2x (pixelRatio 2) e MSAA 4x no composer (antes, sem MSAA, as bordas serrilhavam).
+- Desfoque de lente mais leve (aperture .0015, maxblur .003), pra não borrar os rostos.
+- Rosto em textura 1024 px (antes 256), sombra do Claudinho 2048, JPEG 98 por quadro.
