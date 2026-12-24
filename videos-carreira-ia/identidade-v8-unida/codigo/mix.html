@@ -84,7 +84,7 @@ r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping
 const s = new T.Scene(); s.background = new T.Color('#F4F2ED');
 const cam = new T.PerspectiveCamera(30, W / H, .1, 200);
 const hemi = new T.HemisphereLight(0xffffff, 0xd9d2c3, 1.1); s.add(hemi); { const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = 0; }
-const rim = new T.DirectionalLight(0xffd9b8, 0); rim.position.set(-5, 6, -9); s.add(rim); const key2 = new T.SpotLight(0xfff4e8, 0, 40, .5, .6, 1.2); key2.position.set(5, 9, 10); key2.castShadow = true; key2.shadow.mapSize.set(2048, 2048); key2.shadow.radius = 6; key2.shadow.bias = -.00015; key2.shadow.normalBias = .04; s.add(key2, key2.target);
+const rim = new T.DirectionalLight(0xffd9b8, 0); rim.position.set(-5, 6, -9); s.add(rim); const key2 = new T.SpotLight(0xfff4e8, 0, 40, .5, .6, 1.2); key2.position.set(2.2, 12, 13); key2.castShadow = true; key2.shadow.mapSize.set(4096, 4096); key2.shadow.radius = 12; key2.shadow.bias = -.00015; key2.shadow.normalBias = .04; s.add(key2, key2.target);
 const comp = new EffectComposer(r); comp.setSize(W, H); comp.addPass(new RenderPass(s, cam)); const bok = new BokehPass(s, cam, {focus: 12, aperture: .0035, maxblur: .006}); comp.addPass(bok); comp.addPass(new OutputPass());
 const sun = new T.DirectionalLight(0xfff2e0, 2.6); sun.position.set(6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50}); sun.shadow.radius = 5; sun.shadow.bias = -.0003; sun.shadow.normalBias = .03; s.add(sun);
 const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({opacity: .16})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
@@ -137,11 +137,12 @@ function faceTex(skin, happy) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
   x.fillStyle = skin; x.fillRect(0, 0, 256, 256); x.fillStyle = 'rgba(217,119,87,.30)'; x.beginPath(); x.ellipse(50, 162, 24, 15, 0, 0, 7); x.ellipse(206, 162, 24, 15, 0, 0, 7); x.fill();
   x.fillStyle = '#1a1410'; x.strokeStyle = '#1a1410'; x.lineCap = 'round'; x.lineJoin = 'round';
-  x.beginPath(); x.ellipse(84, 122, 15, 19, 0, 0, 7); x.ellipse(172, 122, 15, 19, 0, 0, 7); x.fill();
-  x.fillStyle = '#fff'; x.beginPath(); x.arc(90, 114, 5.5, 0, 7); x.arc(178, 114, 5.5, 0, 7); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.ellipse(84, 122, 21, 25, 0, 0, 7); x.ellipse(172, 122, 21, 25, 0, 0, 7); x.fill();
+  x.fillStyle = '#1a1410'; x.beginPath(); x.ellipse(86, 124, 13, 16, 0, 0, 7); x.ellipse(170, 124, 13, 16, 0, 0, 7); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(91, 117, 5, 0, 7); x.arc(175, 117, 5, 0, 7); x.fill(); x.fillStyle = '#1a1410';
   x.lineWidth = 10; x.beginPath();
-  if (happy) { x.moveTo(64, 86); x.quadraticCurveTo(84, 72, 104, 84); x.moveTo(152, 84); x.quadraticCurveTo(172, 72, 192, 86); }
-  else { x.moveTo(64, 82); x.lineTo(104, 92); x.moveTo(152, 86); x.quadraticCurveTo(172, 68, 192, 78); }
+  if (happy) { x.moveTo(62, 78); x.quadraticCurveTo(84, 62, 106, 76); x.moveTo(150, 76); x.quadraticCurveTo(172, 62, 194, 78); }
+  else { x.moveTo(62, 74); x.lineTo(106, 86); x.moveTo(150, 80); x.quadraticCurveTo(172, 60, 194, 70); }
   x.stroke(); x.lineWidth = 10; x.beginPath();
   if (happy) { x.moveTo(94, 172); x.quadraticCurveTo(128, 212, 162, 172); x.closePath(); x.fillStyle = '#fff'; x.fill(); }
   else { x.moveTo(104, 188); x.quadraticCurveTo(116, 178, 128, 188); x.quadraticCurveTo(140, 198, 152, 186); }
@@ -165,14 +166,15 @@ function fig(x, z, skin, shirt, pants, hair, hairCol, happy, parent = crowd3) {
   if (hair === 'curly') add(new T.SphereGeometry(.52, 28, 20), 0, .72, -.18).scale.set(1.08, .95, 1);
   if (hair === 'hat') { add(RB(.88, .36, .78, .15), 0, .7, 0); add(RB(.92, .13, .82, .05), 0, .53, 0); add(new T.SphereGeometry(.1, 14, 10), 0, .92, 0); }
   if (hair === 'long') { topo(); add(RB(.92, 1.0, .3, .1), 0, .16, -.27); add(RB(.14, .86, .5, .06), -.43, .2, -.1); add(RB(.14, .86, .5, .06), .43, .2, -.1); }
-  g.position.set(x, 0, z); parent.add(g); return {g, head, arms, legs};
+  head.scale.setScalar(1.1); g.position.set(x, 0, z); parent.add(g); return {g, head, arms, legs, y0: 0};
 }
 const FIG = [
-  fig(-2.2, .5, '#F1C9A5', 0x2b2b2b, 0x3b4656, 'cap', 0x2a1a10, false),
-  fig(-1.1, -1.1, '#8D5524', 0x6d7b8a, 0x2d2d2d, 'curly', 0x1a1210, false),
+  fig(-2.4, .5, '#F1C9A5', 0x2b2b2b, 0x3b4656, 'cap', 0x2a1a10, false),
+  fig(-1.25, -1.35, '#8D5524', 0x6d7b8a, 0x2d2d2d, 'curly', 0x1a1210, false),
   fig(0, .5, '#C68A5E', 0xD97757, 0x2d3a4f, 'bun', 0x1a1210, true),
-  fig(1.1, -1.1, '#E0AC7E', 0x3f5f4a, 0x4a4036, 'hat', 0xE8E2D6, false),
-  fig(2.2, .5, '#5A3A22', 0xE8E2D6, 0x2d3a4f, 'long', 0x0e0a08, false)];
+  fig(1.25, -1.35, '#E0AC7E', 0x3f5f4a, 0x4a4036, 'hat', 0xE8E2D6, false),
+  fig(2.4, .5, '#5A3A22', 0xE8E2D6, 0x2d3a4f, 'long', 0x0e0a08, false)];
+FIG[1].y0 = FIG[3].y0 = .55; { const st = new T.Mesh(RB(4.6, .55, 1.5, .08), new T.MeshPhysicalMaterial({color: 0xE9E4D8, roughness: .6})); st.position.set(0, .275, -1.35); st.castShadow = st.receiveShadow = true; crowd3.add(st); }
 crowd3.visible = false;
 { let h = ''; FIG.forEach((f, k) => { const hi = k === 2; h += `<div class="a cbub" style="left:0;top:0;background:#fff;border:3px solid #111;border-radius:18px;padding:0 18px;font:800 52px/68px M;color:${hi ? '#D97757' : '#111'}">${hi ? '!' : '?'}</div>`; }); $('crowd').innerHTML = h; }
 const cbub = [...document.querySelectorAll('.cbub')];
@@ -211,8 +213,8 @@ window.render = function (t) {
     sty($('eN'), cl((lt - .7) / .2), 'rotate(-4deg)'); $('eC').querySelector('path').style.strokeDashoffset = 1 - eio((lt - .6) / .4);
   }
   if (si === 2) {
-    { const dr = eio(lt / 2.6), tr = eio((t - TNOME + .4) / .8); cam.fov = 30; cam.position.set(-1.7 + 2.0 * dr - .3 * tr, 2.9, 21.6 - 1.6 * dr - .4 * tr); cam.lookAt(-.25 + .25 * dr, 2.2, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); bok.uniforms.focus.value = cam.position.distanceTo(new T.Vector3(0, 1.5, .5)); }
-    FIG.forEach((f, k) => { const p = cl((lt - k * .08) / .45); f.g.visible = p > 0; f.g.position.y = (1 - back(p)) * 1.3; f.g.scale.setScalar(.6 + .4 * eo(p));
+    { const dr = eio(lt / 2.6), tr = eio((t - TNOME + .4) / .8); cam.fov = 30; cam.position.set(-1.2 + 1.4 * dr - .2 * tr, 3.4, 24.6 - 1.4 * dr - .2 * tr); cam.lookAt(-.15 + .15 * dr, 2.45, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); bok.uniforms.focus.value = cam.position.distanceTo(new T.Vector3(0, 1.5, .5)); }
+    FIG.forEach((f, k) => { const p = cl((lt - k * .08) / .45); f.g.visible = p > 0; f.g.position.y = f.y0 + (1 - back(p)) * 1.3; f.g.scale.setScalar(.6 + .4 * eo(p));
       const hi = k === 2, w = t - TNOME;
       f.head.rotation.z = hi ? 0 : Math.sin(t * 2.2 + k) * .14; f.head.rotation.y = hi ? Math.sin(t * 3) * .1 : Math.sin(t * 1.5 + k * 2) * .35;
       if (hi && w > 0) { const u = eio(w / .35); f.arms[1].rotation.z = .18 + u * 2.5; f.g.position.y += Math.max(0, Math.sin(Math.min(w, .5) / .5 * Math.PI)) * .5; }
@@ -244,7 +246,7 @@ window.render = function (t) {
       poseBot(BW, t, {walk: t < .5 || (cm > 0 && cm < 1), hop: sq * .5, armL: sq * 1.6 + (t > TMIL ? .9 : 0), armR: sq * 1.6 + (t > TMIL ? .9 : 0)});
       if (t < .5) BW.R.position.x = -2.4 + 2.4 * eo(t / .5);
     }
-    if (si === 2) { BW.R.scale.setScalar(S * .9); const p = cl((lt - .45) / .4);
+    if (si === 2) { BW.R.scale.setScalar(S * 1.15); const p = cl((lt - .45) / .4);
       BW.R.position.set(1.0, FOOT * S * .9 + (1 - back(p)) * 4, 1.25); BW.R.rotation.y = -.7;
       poseBot(BW, t, {hop: sq * .6, armR: t > TNOME ? 2.2 : .2, armL: sq});
     }
@@ -259,7 +261,7 @@ window.render = function (t) {
       const hl = cl((t - TDEN) / .8); oo = {walk: lt < .4, hop: 0, armL: hl > 0 && hl < 1 ? 1.4 + Math.sin(t * 14) * .3 : sq, armR: hl > 0 && hl < 1 ? 1.4 + Math.sin(t * 14 + 2) * .3 : (t > TEN - .1 && t < TEN + .6 ? 2.2 : sq)}; }
     $('cl').style.transform = `translate(${ox}px,${oy}px)`; BOTo.R.rotation.y = ry + Math.sin(t * 1.2) * .1; poseBot(BOTo, t, oo); r2.render(s2, c2);
     const b = $('clb'); b.textContent = '!'; b.style.transform = `scale(${(si === 3 && t > TEN - .1 && t < TEN + .9) ? back((t - TEN + .1) / .3) : 0})`; }
-  sun.castShadow = si !== 2; $('gl').style.filter = si === 2 ? 'brightness(1.017)' : ''; rim.intensity = si === 2 ? 3.2 : 0; key2.intensity = si === 2 ? 110 : 0; sun.intensity = si === 2 ? .8 : 2.6; s.environmentIntensity = si === 2 ? .12 : 0; hemi.intensity = si === 2 ? .55 : 1.1; r.toneMapping = si === 2 ? T.NeutralToneMapping : T.ACESFilmicToneMapping; s.background.set(si === 2 ? '#FFFDF8' : '#F4F2ED');
+  sun.castShadow = si !== 2; $('gl').style.filter = si === 2 ? 'brightness(1.017)' : ''; rim.intensity = si === 2 ? 2.4 : 0; key2.intensity = si === 2 ? 110 : 0; sun.intensity = si === 2 ? .8 : 2.6; s.environmentIntensity = si === 2 ? .32 : 0; hemi.intensity = si === 2 ? .8 : 1.1; r.toneMapping = si === 2 ? T.NeutralToneMapping : T.ACESFilmicToneMapping; s.background.set(si === 2 ? '#FFFDF8' : '#F4F2ED');
   if (si === 2) comp.render(); else r.render(s, cam); caption(t);
 };
 [[T643, 'tap'], [TMAIS, 'tick'], [TMIL, 'stamp'], [TMIL + .5, 'tap'], [TNOME, 'tap'], [TFW, 'tick'], [TDE, 'tick'], [TEN, 'tick'], [TPT, 'tap'], [TCLI + .4, 'flip']].forEach(([t, k]) => SFX.push([t, k, k === 'stamp' ? .9 : .7]));
