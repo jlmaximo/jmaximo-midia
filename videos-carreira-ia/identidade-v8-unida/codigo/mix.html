@@ -143,7 +143,7 @@ const TSW = Wt(4, 'software,') - .6, TDAD = Wt(4, 'dados'), TCONS = Wt(4, 'consu
 const TFORA = Wt(5, 'fora'), TPEQ = Wt(5, 'pequena.') - .2, TMAS = Wt(5, 'Mas'), TPG = Wt(5, 'programar') - .4, TCV = Wt(5, 'conversar') - .3, TJUN = Wt(5, 'juntos,'), TRARO = Wt(5, 'raro.');
 const TCAR = Wt(6, 'CARREIRA'), TMAPA = Wt(6, 'mapa');
 // cenas: [início, fim]
-const SC = [[0, TMIL + .15], [TMIL + .15, TNING - .1], [TNING - .1, S1], [S1, TCLI - .55], [TCLI - .55, S2], [S2, TESSE - .12], [TESSE - .12, S3], [S3, S4], [S4, TE4 - .12], [TE4 - .12, S5], [S5, TMAS - .12], [TMAS - .12, S6], [S6, D.total + 1]];
+const SC = [[0, TNING - .1], [TNING - .1, TNING - .1], [TNING - .1, S1], [S1, TCLI - .55], [TCLI - .55, S2], [S2, TESSE - .12], [TESSE - .12, S3], [S3, S4], [S4, TE4 - .12], [TE4 - .12, S5], [S5, TMAS - .12], [TMAS - .12, S6], [S6, D.total + 1]];
 const TABOF = [0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4], DOMSC = new Set([1, 3, 7, 9, 11, 12]);
 const TABS = ['GANCHO', 'O NOME', 'O TRABALHO', 'O PERFIL', 'O RECADO'];
 $('tabs').innerHTML = TABS.map((n, i) => `<div><b>${i + 1}</b>${n}</div>`).join('');
@@ -156,7 +156,7 @@ const cam = new T.PerspectiveCamera(30, W / H, .1, 200);
 const hemi = new T.HemisphereLight(0xffffff, 0xd9d2c3, 1.1); s.add(hemi); { const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = 0; }
 const rim = new T.DirectionalLight(0xffd9b8, 0); rim.position.set(-5, 6, -9); s.add(rim); const key2 = new T.SpotLight(0xfff4e8, 0, 40, .5, .6, 1.2); key2.position.set(2.2, 12, 13); key2.castShadow = true; key2.shadow.mapSize.set(4096, 4096); key2.shadow.radius = 12; key2.shadow.bias = -.00015; key2.shadow.normalBias = .04; s.add(key2, key2.target);
 const comp = new EffectComposer(r, new T.WebGLRenderTarget(W * SS, H * SS, {samples: 4, type: T.HalfFloatType})); comp.setPixelRatio(SS); comp.setSize(W, H); comp.addPass(new RenderPass(s, cam)); const bok = new BokehPass(s, cam, {focus: 12, aperture: .0028, maxblur: .0032}); comp.addPass(bok); comp.addPass(new OutputPass());
-const sun = new T.DirectionalLight(0xfff2e0, 2.6); sun.position.set(6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50}); sun.shadow.radius = 5; sun.shadow.bias = -.0003; sun.shadow.normalBias = .03; s.add(sun);
+const sun = new T.DirectionalLight(0xfff2e0, 2.6); sun.position.set(6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50}); sun.shadow.radius = 4; sun.shadow.bias = -.0002; sun.shadow.normalBias = .03; sun.shadow.normalBias = .03; s.add(sun);
 const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({opacity: .16})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
 const M = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color: c, roughness: .55}, o));
 // gráfico: pilhas de "fichas de vaga"
@@ -373,8 +373,8 @@ window.render = function (t) {
     sty($('q1'), cl((t - TCONV + .05) / .15), `scale(${back((t - TCONV + .05) / .3)})`); sty($('q2'), cl((t - TCONV - .4) / .15), `scale(${back((t - TCONV - .4) / .3)})`);
   }
   if (si === 8) { // três caminhos
-    const q = eio(lt / 2.6); cam.fov = 22; cam.position.set(27 - 3 * q, 26 - 2.5 * q, 31 - 3.5 * q); cam.lookAt(0, 3.0, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-    [TSW, TDAD - .15, TCONS - .15].forEach((t0, k) => { const g = eio((t - t0 - .25) / 1.25), p = RPATH[k].getPoint(g), d = RPATH[k].getTangent(Math.min(.999, g)), f = WK[k], up = back((t - t0) / .4);
+    const q = eio(lt / 2.6); cam.fov = 22; cam.position.set(27 - 3 * q, 26 - 2.5 * q, 31 - 3.5 * q); cam.lookAt(0, 1.7, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    [TSW, TDAD - .15, TCONS - .15].forEach((t0, k) => { const g = eio((t - t0 - .25) / 1.25), p = RPATH[k].getPoint(g), d = RPATH[k].getTangent(Math.min(.999, g)), f = WK[k], up = back((lt - .2 - k * .12) / .4);
       padM[k].scale.y = Math.max(.001, up); padM[k].position.y = .16 * Math.max(.001, up); f.g.visible = t > t0 + .1; f.g.position.set(p.x, g <= 0 ? .32 : (g >= 1 ? .6 : Math.abs(Math.sin(g * 20)) * .04), p.z); if (g >= 1) f.g.position.set(GOAL.x - .55 + k * .12, .6, GOAL.z + (k - 1) * .62);
       f.g.rotation.y = g >= 1 ? .5 : Math.atan2(d.x, d.z); walkPose(f, g * 26, g > 0 && g < 1); if (g >= 1) f.arms[1].rotation.z = .12 + eio((t - t0 - 1.5) / .3) * 2.2;
       place($('r' + (k + 1)), new T.Vector3(PADS[k][0] - .2 + (k === 2 ? .9 : 0), .75, PADS[k][1]), cl((t - t0) / .2) * (1 - .0 * g), `translate(-50%,-100%) scale(${back((t - t0) / .3)})`); });

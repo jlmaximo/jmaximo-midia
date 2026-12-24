@@ -40,3 +40,9 @@ Aguardando o Jorge assistir. Não aplicar em outros vídeos antes do ok dele.
 
 ## EP02 completo, revisão (24/12 12h25)
 Cenas "metade" e "o recado" não abrem mais com o papel vazio (título à mão + contorno tracejado desde o primeiro quadro). Vídeo e mix.html atualizados.
+
+## EP02 completo v2 HQ (24/12, PC/GPU)
+Pedido do Jorge: tirar a cena da conta e corrigir o visual bugado dos três caminhos.
+- Cena da conta removida (intervalo vazio em SC; o gráfico segue até o 'quase ninguém').
+- Três caminhos: os blocos de partida sobem logo no começo da cena (antes ficavam chapados até cada pessoa aparecer), câmera centralizada (lookAt y 1.7) e sombra sem riscos (normalBias .03, bias -.0002).
+- Render na GPU: EP02-completo-v2-HQ.mp4.
