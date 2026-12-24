@@ -262,8 +262,8 @@ window.render = function (t) {
       const hl = cl((t - TDEN) / .8); oo = {walk: lt < .4, hop: 0, armL: hl > 0 && hl < 1 ? 1.4 + Math.sin(t * 14) * .3 : sq, armR: hl > 0 && hl < 1 ? 1.4 + Math.sin(t * 14 + 2) * .3 : (t > TEN - .1 && t < TEN + .6 ? 2.2 : sq)}; }
     $('cl').style.transform = `translate(${ox}px,${oy}px)`; BOTo.R.rotation.y = ry + Math.sin(t * 1.2) * .1; poseBot(BOTo, t, oo); r2.render(s2, c2);
     const b = $('clb'); b.textContent = '!'; b.style.transform = `scale(${(si === 3 && t > TEN - .1 && t < TEN + .9) ? back((t - TEN + .1) / .3) : 0})`; }
-  rim.intensity = si === 2 ? 3.2 : 0; key2.intensity = si === 2 ? 110 : 0; sun.intensity = si === 2 ? .8 : 2.6; s.environmentIntensity = si === 2 ? .12 : 0; hemi.intensity = si === 2 ? .55 : 1.1; r.toneMapping = si === 2 ? T.NeutralToneMapping : T.ACESFilmicToneMapping; s.background.set(si === 2 ? '#FFFDF8' : '#F4F2ED');
-  if (si === 2) comp.render(); else r.render(s, cam); caption(t);
+  rim.intensity = 0; key2.intensity = 0; sun.intensity = 2.6; s.environmentIntensity = 0; hemi.intensity = 1.1;
+  r.render(s, cam); caption(t);
 };
 [[T643, 'tap'], [TMAIS, 'tick'], [TMIL, 'stamp'], [TMIL + .5, 'tap'], [TNOME, 'tap'], [TFW, 'tick'], [TDE, 'tick'], [TEN, 'tick'], [TPT, 'tap'], [TCLI + .4, 'flip']].forEach(([t, k]) => SFX.push([t, k, k === 'stamp' ? .9 : .7]));
 SFX.sort((a, b) => a[0] - b[0]);

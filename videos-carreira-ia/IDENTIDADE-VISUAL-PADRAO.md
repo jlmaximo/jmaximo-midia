@@ -25,9 +25,8 @@ Referência viva: `identidade-v7-mix/EP02-mix-referencias.mp4`. O código está 
 - Plástico brilhante com verniz, peças de quinas arredondadas, mãos em C, cabeça cilíndrica com pino em cima.
 - Tons de pele sempre variados, do claro ao bem escuro, e cabelos variados (liso, black power, coque, gorro).
 - O rosto expressa a ideia da cena: dúvida (sobrancelha torta, boca ondulada) ou alegria (sorriso com dentes).
-- Luz de cinema: luz principal suave na frente, contraluz quente atrás e sombras macias.
-- Câmera na altura dos olhos, perto, deslizando, com o fundo levemente desfocado e o foco em quem importa.
-- Tone mapping Neutral nessa cena, para manter as cores fortes.
+- Luz: a mesma das outras cenas (sol de cima com sombra nítida no chão, céu claro, fundo off-white). O Jorge preferiu essa à luz de cinema com contraluz e desfoque.
+- Câmera na altura dos olhos, perto, deslizando pelo grupo e centralizando em quem importa.
 - Balões de "?" e "!" sobre as cabeças.
 
 ## Claudinho (mascote)
