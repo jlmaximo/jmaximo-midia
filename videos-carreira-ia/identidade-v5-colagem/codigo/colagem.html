@@ -1,0 +1,165 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"__MOT__/three.full.js","three/addons/":"__MOT__/jsm/"}}</script>
+<!-- Colagem de papel 3D one-take (24/12/2026): recortes reais sobre a mesa, luz de spot, câmera contínua. -->
+<style>
+@font-face{font-family:M;font-weight:600;src:url('__FD__/manrope-latin-600-normal.woff')}
+@font-face{font-family:M;font-weight:800;src:url('__FD__/manrope-latin-800-normal.woff')}
+@font-face{font-family:Mono;font-weight:500;src:url('__FD__/ibm-plex-mono-latin-500-normal.woff')}
+@font-face{font-family:Hand;font-weight:700;src:url('__FD__/caveat-latin-700-normal.woff')}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#gl canvas{position:absolute;inset:0;width:1080px;height:1920px}
+.ov{position:absolute;inset:0;pointer-events:none}
+#vig{background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 45%,rgba(0,0,0,.72))}
+#grain{inset:-80px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.10;mix-blend-mode:overlay}
+#hook{position:absolute;left:60px;right:60px;top:210px;text-align:center;font:800 96px/1.02 M;letter-spacing:-3px;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.8)}
+#hook b{color:#111;background:#FFD23F;padding:0 14px;display:inline-block;margin-top:10px}
+#pill{position:absolute;top:90px;left:0;right:0;text-align:center}#pill span{font:600 28px M;color:#fff;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25);padding:10px 24px;border-radius:40px;letter-spacing:.5px}
+#cap{position:absolute;left:50px;right:50px;top:1480px;text-align:center}
+#cap span{display:inline-block;margin:0 .13em;font:800 88px/1.15 M;letter-spacing:-2px;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.7)}#cap span.cur{color:#FFD23F}
+</style></head><body><div id="gl"></div><div class="ov" id="vig"></div><div class="ov" id="grain"></div>
+<div id="pill"><span>MAXIMO.IA · carreira em IA</span></div><div id="hook">O CARGO DE IA QUE<br><b>QUASE NINGUÉM CONHECE</b></div><div id="cap"></div>
+<script>window.D=__DATA__;</script>
+<script type="module">
+import * as T from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const D = window.D, W = 1080, H = 1920, IMG = '__IMG__';
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const AT = (i, k) => D.starts[i] + D.at[i][k];
+// ---------- renderer / cena
+const r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setSize(W, H, false); r.setPixelRatio(1);
+r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = T.SRGBColorSpace;
+document.getElementById('gl').appendChild(r.domElement);
+const s = new T.Scene(); s.background = new T.Color('#080605'); s.fog = new T.Fog('#080605', 16, 34);
+const cam = new T.PerspectiveCamera(46, W / H, .1, 120);
+s.add(new T.HemisphereLight(0x5a4a3a, 0x0a0806, .55));
+const spot = new T.SpotLight(0xffe0b0, 900, 0, .42, .75, 2); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -.0004; spot.shadow.radius = 6; spot.shadow.camera.near = 2; spot.shadow.camera.far = 40;
+s.add(spot, spot.target);
+const rim = new T.DirectionalLight(0x7f9bff, .25); rim.position.set(-8, 6, -10); s.add(rim);
+// ---------- texturas de papel (canvas)
+const PX = 300;
+const noiseC = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), d = x.createImageData(512, 512), R = rng(5);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (R() - .5) * 120; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return c; })();
+function tornPath(x, w, h, seed, amp) {
+  const R = rng(seed), n = Math.ceil(w / 16), m = Math.ceil(h / 16); x.beginPath(); x.moveTo(0, R() * amp);
+  for (let i = 1; i <= n; i++) x.lineTo(i / n * w, R() * amp); for (let i = 1; i <= m; i++) x.lineTo(w - R() * amp, i / m * h);
+  for (let i = n - 1; i >= 0; i--) x.lineTo(i / n * w, h - R() * amp); for (let i = m - 1; i > 0; i--) x.lineTo(R() * amp, i / m * h); x.closePath();
+}
+function paperCanvas(w, h, {color = '#F3ECDC', seed = 1, amp = 14, draw, shape} = {}) {
+  const c = document.createElement('canvas'); c.width = Math.round(w * PX); c.height = Math.round(h * PX); const x = c.getContext('2d'), cw = c.width, ch = c.height;
+  if (shape) shape(x, cw, ch); else tornPath(x, cw, ch, seed, amp);
+  x.save(); x.clip(); x.fillStyle = color; x.fillRect(0, 0, cw, ch);
+  x.globalCompositeOperation = 'multiply'; x.globalAlpha = .13; for (let yy = 0; yy < ch; yy += 512) for (let xx = 0; xx < cw; xx += 512) x.drawImage(noiseC, xx, yy);
+  x.globalAlpha = .06; const R = rng(seed + 9); x.strokeStyle = '#5a4a30'; for (let i = 0; i < 40; i++) { x.lineWidth = 1 + R() * 2; x.beginPath(); const y0 = R() * ch; x.moveTo(0, y0); x.bezierCurveTo(cw * .3, y0 + R() * 40 - 20, cw * .7, y0 + R() * 40 - 20, cw, y0 + R() * 30 - 15); x.stroke(); }
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; if (draw) draw(x, cw, ch);
+  const g = x.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * .3, cw / 2, ch / 2, Math.max(cw, ch) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(60,40,10,.18)');
+  x.fillStyle = g; x.fillRect(0, 0, cw, ch); x.restore(); return c;
+}
+function mesh(c, w, h, curl = .05) {
+  const geo = new T.PlaneGeometry(w, h, 24, 6), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const u = p.getX(i) / (w / 2); p.setZ(i, curl * u * u + curl * .4 * Math.sin(p.getY(i) * 2.1)); } geo.computeVertexNormals();
+  const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new T.Mesh(geo, new T.MeshStandardMaterial({map: tex, alphaTest: .5, roughness: .88, side: T.DoubleSide}));
+  m.castShadow = m.receiveShadow = true; return m;
+}
+const ANIMS = [], SFX = []; window.SFX = SFX; window.ANIMS = ANIMS;
+// peça deitada na mesa: drop (cai de cima), slide (desliza de longe)
+function flat(c, w, h, pos, rotY, anim) {
+  const g = new T.Group(), inner = new T.Group(), m = mesh(c, w, h); m.rotation.x = -Math.PI / 2; inner.add(m); g.add(inner); g.position.set(...pos); g.rotation.y = rotY; s.add(g);
+  ANIMS.push(Object.assign({g, inner, base: new T.Vector3(...pos)}, anim));
+  if (anim.kind === 'drop') SFX.push([anim.t0 + anim.dur * .62, anim.big ? 'stamp' : 'tap', anim.big ? 1.1 : .7]); else if (anim.kind === 'slide') SFX.push([anim.t0, 'slide', .8]);
+  return g;
+}
+// peça em pé (pop-up): levanta da mesa
+function stand(c, w, h, pos, rotY, anim) {
+  const g = new T.Group(), inner = new T.Group(), m = mesh(c, w, h, .03); m.position.y = h / 2; inner.add(m); g.add(inner); g.position.set(...pos); g.rotation.y = rotY; s.add(g);
+  ANIMS.push(Object.assign({g, inner, base: new T.Vector3(...pos), kind: 'stand'}, anim)); SFX.push([anim.t0, 'flip', .9]); return g;
+}
+function runAnims(t) {
+  for (const a of ANIMS) {
+    const p = cl((t - a.t0) / a.dur); a.g.visible = t >= a.t0 - .001 || !!a.always;
+    if (a.kind === 'drop') { const b = back(p); a.inner.position.y = (1 - b) * 1.5; a.inner.rotation.z = (1 - eo(p)) * .5 * (a.spin || 1); a.inner.rotation.x = (1 - eo(p)) * .25; }
+    else if (a.kind === 'slide') { const e = eo(p); a.g.position.set(a.base.x + a.from[0] * (1 - e), a.base.y + Math.sin(p * Math.PI) * .25, a.base.z + a.from[1] * (1 - e)); }
+    else if (a.kind === 'stand') { a.inner.rotation.x = -Math.PI / 2 * (1 - back(p)); a.g.visible = t >= a.t0 - .001; if (a.walk) { const q = eio((t - a.walk[0]) / a.walk[1]); a.g.position.x = a.base.x + a.walk[2] * q; a.g.position.z = a.base.z + a.walk[3] * q; a.inner.rotation.z = Math.sin(q * Math.PI * 6) * .06 * (q < 1 ? 1 : 0); } }
+  }
+}
+// ---------- mesa
+{ const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.fillStyle = '#3b2a1c'; x.fillRect(0, 0, 1024, 1024);
+  x.globalCompositeOperation = 'multiply'; x.globalAlpha = .35; x.drawImage(noiseC, 0, 0); x.drawImage(noiseC, 512, 0); x.drawImage(noiseC, 0, 512); x.drawImage(noiseC, 512, 512);
+  const R = rng(2); x.globalAlpha = .12; x.strokeStyle = '#1a0f07'; for (let i = 0; i < 260; i++) { x.lineWidth = .5 + R() * 2.5; x.beginPath(); const y0 = R() * 1024; x.moveTo(0, y0); x.bezierCurveTo(300, y0 + R() * 30 - 15, 700, y0 + R() * 30 - 15, 1024, y0 + R() * 20 - 10); x.stroke(); }
+  const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(6, 6); tex.anisotropy = 8;
+  const m = new T.Mesh(new T.PlaneGeometry(60, 60), new T.MeshStandardMaterial({map: tex, roughness: .92})); m.rotation.x = -Math.PI / 2; m.position.z = -8; m.receiveShadow = true; s.add(m); }
+// ---------- imagens reais
+await Promise.all([['800 100px M'], ['500 40px Mono'], ['700 100px Hand'], ['600 40px M']].map(f => document.fonts.load(f[0])));
+const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = IMG + '/' + src; });
+const [jorge, lev0, lev1, oai] = await Promise.all(['jorge-recorte.png', 'lever-palantir-0.png', 'lever-palantir-1.png', 'ashby-openai-pagina.png'].map(load));
+const txt = (x, str, X, Y, font, col, align = 'left') => { x.font = font; x.fillStyle = col; x.textAlign = align; x.textBaseline = 'alphabetic'; x.fillText(str, X, Y); };
+const NAVY = '#1D2B4F', MUST = '#E8B33A', RED = '#C9402A', CREAM = '#F3ECDC';
+// ===== cena 0: vagas 643 -> 5 mil
+const t643 = Math.max(0, AT(0, 0) - .3), tMil = AT(0, 1) - .25, tNing = AT(0, 2);
+flat(paperCanvas(2.5, 1.55, {seed: 3, draw: (x, w, h) => { txt(x, 'VAGAS · ANTES', 60, 95, '500 44px Mono', '#6b6152'); txt(x, '643', 50, h - 70, '800 300px M', NAVY); }}), 2.5, 1.55, [-.15, .03, -.1], .06, {kind: 'drop', t0: t643, dur: .55});
+const arrow = paperCanvas(1.3, .7, {color: RED, seed: 4, shape: (x, w, h) => { x.beginPath(); x.moveTo(0, h * .35); x.lineTo(w * .68, h * .3); x.lineTo(w * .66, h * .05); x.lineTo(w, h * .5); x.lineTo(w * .66, h * .95); x.lineTo(w * .68, h * .7); x.lineTo(0, h * .66); x.closePath(); }});
+flat(arrow, 1.3, .7, [.75, .06, 1.05], -1.45, {kind: 'slide', t0: t643 + .9, dur: .5, from: [-3, -.4]});
+flat(paperCanvas(2.9, 1.75, {color: RED, seed: 5, draw: (x, w, h) => { txt(x, 'VAGAS · 1 ANO DEPOIS', 60, 95, '500 44px Mono', '#f6d9c8'); txt(x, '+5.000', 40, h - 80, '800 222px M', CREAM); }}), 2.9, 1.75, [.1, .38, 2.15], -.05, {kind: 'drop', t0: tMil, dur: .5, big: true, spin: -1});
+flat(paperCanvas(1.6, .42, {seed: 8, draw: (x, w, h) => txt(x, 'VAGAS PRA ESSE CARGO', w / 2, h * .66, '800 42px M', NAVY, 'center')}), 1.6, .42, [-.45, .02, 1.25], -.06, {kind: 'slide', t0: .7, dur: .5, from: [3.5, .5]});
+// recortes reais de vagas
+const clip = (im, w, sx = 0, sy = 0, sw, sh, seed) => { sw = sw || im.width; sh = sh || im.height; const h = w * sh / sw + .3;
+  return [paperCanvas(w + .3, h, {color: '#FAF8F2', seed, amp: 10, draw: (x, cw, ch) => x.drawImage(im, sx, sy, sw, sh, .15 * PX, .15 * PX, w * PX, (h - .3) * PX)}), w + .3, h]; };
+let [cA, wA, hA] = clip(lev0, 3.6, 0, 0, 0, 0, 21); flat(cA, wA, hA, [-.4, .14, -2.25], .08, {kind: 'slide', t0: tMil + .35, dur: .55, from: [-5, -1]});
+let [cB, wB, hB] = clip(lev1, 3.6, 0, 0, 0, 158, 22); flat(cB, wB, hB, [.35, .22, -3.05], -.05, {kind: 'slide', t0: tMil + .6, dur: .55, from: [5, -1]});
+let [cC, wC, hC] = clip(oai, 2.3, 200, 0, 1450, 1050, 23); flat(cC, wC, hC, [-1.4, .07, -4.2], .14, {kind: 'slide', t0: tMil + .85, dur: .6, from: [-4, -3]});
+// Jorge em pé + bilhete
+const jc = document.createElement('canvas'); jc.width = jorge.width; jc.height = jorge.height; jc.getContext('2d').drawImage(jorge, 0, 0);
+stand(jc, 1.9, 1.9 * jorge.height / jorge.width, [1.75, 0, -3.6], -.3, {t0: tNing - .1, dur: .6});
+flat(paperCanvas(1.9, 1.25, {color: '#F7D84A', seed: 31, amp: 6, draw: (x, w, h) => { txt(x, 'qual é o nome', 50, 150, '700 110px Hand', '#2a2418'); txt(x, 'desse cargo?', 50, 280, '700 110px Hand', '#2a2418'); }}), 1.9, 1.25, [1.3, .45, -1.35], -.12, {kind: 'drop', t0: tNing + .5, dur: .5});
+// ===== cena 1: o nome do cargo
+const tF = AT(1, 0) - .15, tPt = AT(1, 1), tCli = AT(1, 2);
+[['FORWARD', NAVY, CREAM, -.12, .1, -12.6, -.05], ['DEPLOYED', MUST, NAVY, .15, .18, -11.7, .04], ['ENGINEER', RED, CREAM, -.05, .26, -10.8, -.03]].forEach(([w, bg, fg, X, Y, Z, rY], k) =>
+  flat(paperCanvas(2.5, .78, {color: bg, seed: 40 + k, draw: (x, cw, ch) => txt(x, w, cw / 2, ch * .74, '800 152px M', fg, 'center')}), 2.5, .78, [X, Y, Z], rY, {kind: 'drop', t0: tF + k * .34, dur: .5, big: k === 2}));
+flat(paperCanvas(2.9, 1.3, {seed: 50, draw: (x, w, h) => { txt(x, 'EM PORTUGUÊS', 60, 90, '500 42px Mono', '#6b6152'); txt(x, 'o engenheiro que vai', 50, 210, '700 104px Hand', NAVY); txt(x, 'pra dentro do cliente', 50, 330, '700 104px Hand', NAVY); }}), 2.9, 1.3, [.2, .08, -14.1], .05, {kind: 'slide', t0: tPt, dur: .55, from: [4, 1]});
+const bld = paperCanvas(2.3, 2.7, {color: '#8FA3B8', seed: 60, shape: (x, w, h) => { tornPath(x, w, h, 60, 10); }, draw: (x, w, h) => {
+  x.fillStyle = '#1D2B4F'; x.fillRect(0, 0, w, 150); txt(x, 'CLIENTE', w / 2, 112, '800 96px M', '#F3ECDC', 'center');
+  for (let r2 = 0; r2 < 5; r2++) for (let c2 = 0; c2 < 4; c2++) { x.fillStyle = (r2 + c2) % 3 ? '#F7E7B0' : '#3b4a63'; x.fillRect(70 + c2 * 150, 210 + r2 * 105, 95, 70); }
+  x.fillStyle = '#2a2418'; x.fillRect(w / 2 - 70, h - 170, 140, 170); }});
+stand(bld, 2.1, 2.5, [-.7, 0, -16.3], .1, {t0: tCli - .35, dur: .6});
+stand(jc, .75, .75 * jorge.height / jorge.width, [1.1, 0, -15.5], .1, {t0: tCli - .1, dur: .45, walk: [tCli + .4, 1.3, -1.3, -.4]});
+// ---------- câmera contínua (spline pelos pontos-chave)
+const K = [[0, [0, 3.6, 3.4], [0, 0, .1]], [tMil, [.05, 5.4, 5.6], [.05, 0, 1.3]], [tNing, [.3, 9.4, 4.4], [.2, 0, -1.4]], [D.starts[1] + .1, [.2, 9.4, -1.2], [.1, 0, -6.5]],
+  [tF + .7, [.05, 7.4, -7.3], [0, 0, -11.8]], [tPt + .2, [.1, 7.6, -9.4], [.1, 0, -13.4]], [D.total + .3, [-.2, 8.2, -11.0], [-.25, 0, -15.3]]];
+const cP = new T.CatmullRomCurve3(K.map(k => new T.Vector3(...k[1])), false, 'centripetal'), cL = new T.CatmullRomCurve3(K.map(k => new T.Vector3(...k[2])), false, 'centripetal');
+function camAt(t) {
+  let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const f = cl((t - K[i][0]) / (K[i + 1][0] - K[i][0])), u = (i + (f * .7 + eio(f) * .3)) / (K.length - 1);
+  const p = cP.getPoint(cl(u)), l = cL.getPoint(cl(u)); p.x += Math.sin(t * .7) * .06; p.y += Math.sin(t * .9 + 1) * .05; return [p, l];
+}
+// ---------- pós
+const comp = new EffectComposer(r); comp.addPass(new RenderPass(s, cam));
+const bokeh = new BokehPass(s, cam, {focus: 6, aperture: .0009, maxblur: .006}); comp.addPass(bokeh); comp.addPass(new OutputPass());
+// ---------- legenda e textos
+const capEl = document.getElementById('cap'), hook = document.getElementById('hook');
+const chunks = D.words.map(ws => { const out = []; let cur = []; ws.forEach((w, j) => { cur.push(j); if (cur.length >= 3 || /[.,:?!]$/.test(w[0])) { out.push(cur); cur = []; } }); if (cur.length) out.push(cur); return out; });
+let lastKey = '';
+function caption(t) {
+  let i = 0; while (i < D.starts.length - 1 && t >= D.starts[i + 1]) i++; const lt = t - D.starts[i], ws = D.words[i];
+  let c = -1; chunks[i].forEach((g, n) => { if (lt >= ws[g[0]][1] - .08) c = n; });
+  if (c < 0) { capEl.innerHTML = ''; lastKey = ''; return; }
+  const g = chunks[i][c], key = i + ':' + c; if (key !== lastKey) { capEl.innerHTML = g.map(j => `<span>${ws[j][0].replace(/[,.:]$/, '')}</span>`).join(''); lastKey = key; }
+  const p = cl((lt - ws[g[0]][1] + .08) / .16); capEl.style.transform = `scale(${.85 + .15 * back(p)})`;
+  [...capEl.children].forEach((sp, m) => sp.className = lt >= ws[g[m]][1] - .05 ? 'cur' : ''); [...capEl.children].forEach((sp, m) => { if (m < g.length - 1 && lt >= ws[g[m + 1]][1] - .05) sp.className = ''; });
+}
+window.render = function (t) {
+  runAnims(t); const [p, l] = camAt(t); cam.position.copy(p); cam.lookAt(l);
+  spot.position.set(l.x + 2.2, 11, l.z + 4.5); spot.target.position.copy(l); spot.intensity = 900 * (.96 + .04 * Math.sin(t * 5.1) * Math.sin(t * 1.7));
+  bokeh.uniforms.focus.value = p.distanceTo(l);
+  comp.render();
+  const hp = cl((t - 2.6) / .5); hook.style.opacity = 1 - hp; hook.style.transform = `translateY(${-hp * 60}px) scale(${1 - .1 * hp})`;
+  caption(t); document.getElementById('grain').style.transform = `translate(${(Math.sin(Math.floor(t * 24) * 91.7) * 40)}px,${(Math.cos(Math.floor(t * 24) * 53.3) * 40)}px)`;
+};
+SFX.sort((a, b) => a[0] - b[0]);
+render(0); window.ready = true;
+</script></body></html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Explainer no estilo das referências do Jorge (24/12/2026): fundo claro com grade, um diagrama que se monta com a fala, cards de contorno preto, card de fonte real, legenda em chip, linha do tempo com bandeirinhas, mascote. -->
+<style>
+@font-face{font-family:M;font-weight:600;src:url('__FD__/manrope-latin-600-normal.woff')}
+@font-face{font-family:M;font-weight:800;src:url('__FD__/manrope-latin-800-normal.woff')}
+@font-face{font-family:Mono;font-weight:500;src:url('__FD__/ibm-plex-mono-latin-500-normal.woff')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2F9F4;font-family:M;color:#111}
+body{background-image:linear-gradient(#E0EFE5 2px,transparent 2px),linear-gradient(90deg,#E0EFE5 2px,transparent 2px);background-size:54px 54px;background-position:-2px -2px}
+.a{position:absolute;transform-origin:50% 50%;will-change:transform,opacity}
+.card{background:#fff;border:4px solid #111;border-radius:28px;box-shadow:0 16px 34px rgba(20,50,30,.13)}
+.pill{display:flex;align-items:center;gap:14px;background:#CFF5DA;border:4px solid #111;border-radius:60px;padding:8px 26px 8px 8px;font:800 34px M;letter-spacing:1px}
+.pill img{width:58px;height:58px;border-radius:50%;border:3px solid #111;object-fit:cover}
+.mono{font:500 24px Mono;letter-spacing:2px;color:#555}
+.box{background:#fff;border:4px solid #111;border-radius:18px;padding:8px 18px;text-align:right}
+.hl{background:linear-gradient(#9EF0B5,#9EF0B5) no-repeat 0 60%/calc(var(--h,0)*100%) 70%;padding:0 4px;border-radius:6px}
+#cap{position:absolute;left:0;right:0;top:1395px;text-align:center}
+#cap .chip{display:inline-block;background:#fff;border:4px solid #111;border-radius:24px;padding:10px 28px;font:800 66px/1.15 M;letter-spacing:-1.5px;box-shadow:0 10px 24px rgba(20,50,30,.12)}
+#cap .chip span{display:inline-block;margin:0 6px;padding:0 10px;border-radius:12px;border:3px solid transparent}
+#cap .chip span.cur{background:#9EF0B5;border-color:#111}
+#tl{position:absolute;left:70px;right:70px;top:1700px;height:120px}
+#tl .track{position:absolute;left:0;right:0;top:62px;height:6px;background:#cfd8d2;border-radius:3px}
+#tl .done{position:absolute;left:0;top:62px;height:6px;background:#111;border-radius:3px}
+#tl .head{position:absolute;top:47px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#9EF0B5;border:5px solid #111}
+#tl .flag{position:absolute;top:8px;width:4px;height:58px;background:#111}#tl .flag:after{content:'';position:absolute;left:4px;top:0;width:30px;height:20px;background:var(--c,#fff);border:3px solid #111;border-left:0}
+#tl .tc{position:absolute;left:0;top:92px;font:500 24px Mono;color:#333}#tl .nm{position:absolute;right:0;top:92px;font:500 24px Mono;letter-spacing:3px;color:#333}
+.mascot{width:110px;height:84px}
+.mascot .b{position:absolute;inset:0 0 14px 0;background:#F0703F;border:4px solid #111;border-radius:16px}
+.mascot .e{position:absolute;top:22px;width:14px;height:18px;background:#111;border-radius:3px}
+.mascot .l{position:absolute;bottom:0;width:14px;height:20px;background:#111;border-radius:3px}
+.bub{position:absolute;left:70px;top:-80px;width:74px;height:66px;background:#fff;border:4px solid #111;border-radius:20px;font:800 48px/58px M;text-align:center}
+.bar{position:absolute;bottom:0;width:190px;border:4px solid #111;border-radius:16px 16px 0 0;transform-origin:50% 100%}
+.tile{position:absolute;width:52px;height:52px;border:3px solid #111;border-radius:10px;background:#fff}
+</style></head><body>
+<div class="a" id="pill" style="left:56px;top:150px"><div class="pill"><img src="__FACE__"><span id="pillT">O CARGO INVISÍVEL</span></div></div>
+<div class="a box" id="ctr" style="left:770px;top:140px;width:254px"><div class="mono" id="ctrL">VAGAS</div><div id="ctrV" style="font:800 56px/1 M;letter-spacing:-2px">0</div></div>
+<!-- cena 0: gráfico de barras -->
+<div class="a card" id="chart" style="left:90px;top:330px;width:900px;height:760px">
+  <div style="position:absolute;left:44px;top:34px"><div class="mono">EM 1 ANO · DADO DE FORA DO BRASIL</div><div style="font:800 58px M;letter-spacing:-2px;margin-top:8px">Vagas pra esse cargo</div></div>
+  <div style="position:absolute;left:60px;right:60px;bottom:110px;height:4px;background:#111"></div>
+  <div style="position:absolute;left:60px;right:60px;top:200px;bottom:114px;background:repeating-linear-gradient(#0000 0 97px,#e6ece8 97px 100px)"></div>
+  <div class="bar" id="b1" style="left:170px;bottom:114px;height:58px;background:#E9EEEA"></div>
+  <div class="bar" id="b2" style="left:540px;bottom:114px;height:350px;background:#9EF0B5"></div>
+  <div class="a" id="v1" style="left:150px;bottom:190px;width:230px;text-align:center;font:800 64px M">643</div>
+  <div class="a" id="v2" style="left:500px;bottom:482px;width:270px;text-align:center;font:800 64px M">+5.000</div>
+  <div class="mono" style="position:absolute;left:200px;bottom:56px">ANTES</div><div class="mono" style="position:absolute;left:556px;bottom:56px">1 ANO DEPOIS</div>
+  <svg class="a" id="arr" width="900" height="760" style="left:0;top:0;overflow:visible"><path d="M 300 540 C 360 460, 440 400, 540 380" fill="none" stroke="#111" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/></svg>
+  <div class="a" id="hk" style="left:60px;top:250px;width:780px;text-align:center"><div style="font:800 92px/1.02 M;letter-spacing:-4px">Esse cargo de IA</div><div style="font:800 92px/1.1 M;letter-spacing:-4px"><span style="background:#111;color:#9EF0B5;padding:0 16px;border-radius:14px">cresceu 8x</span></div><div class="mono" style="margin-top:22px;font-size:28px">EM 1 ANO</div></div>
+  <div class="a" id="x8" style="left:250px;top:330px;background:#111;color:#9EF0B5;border-radius:20px;padding:12px 26px;font:800 72px M;transform:rotate(-6deg)">≈ 8x</div>
+</div>
+<!-- cena 0: grade de quadradinhos (quase ninguém) -->
+<div class="a card" id="waf" style="left:90px;top:640px;width:900px;height:680px">
+  <div style="position:absolute;left:44px;top:30px"><div class="mono">NO BRASIL · CADA QUADRADO = 1 PROFISSIONAL</div><div style="font:800 54px M;letter-spacing:-2px;margin-top:8px">Quem conhece o nome?</div></div>
+  <div id="tiles" style="position:absolute;left:62px;top:180px;width:780px;height:460px"></div>
+</div>
+<!-- cena 1: card de vaga real + nome -->
+<div class="a card" id="src" style="left:90px;top:320px;width:900px;height:250px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:14px;padding:22px 30px;border-bottom:3px solid #111"><div style="width:44px;height:44px;border-radius:10px;background:#111;color:#fff;font:800 26px/44px M;text-align:center">in</div><div><div style="font:800 30px M">Vaga real publicada</div><div class="mono" style="font-size:20px">jobs.lever.co · captura de 24/12/2026</div></div></div>
+  <img src="__IMG__/lever-palantir-0.png" style="position:absolute;left:-10px;top:104px;width:1180px">
+</div>
+<div class="a" id="name" style="left:90px;top:620px;width:900px;font:800 118px/1 M;letter-spacing:-5px"><span id="n1">Forward</span><br><span id="n2">Deployed</span><br><span id="n3">Engineer</span></div>
+<div class="a card" id="pt" style="left:90px;top:1010px;width:900px;padding:30px 40px">
+  <div class="mono">EM PORTUGUÊS</div><div style="font:800 58px/1.15 M;letter-spacing:-2px;margin-top:10px">o engenheiro que vai <span class="hl" id="ptH">pra dentro do cliente</span></div>
+</div>
+<div class="a" id="dia" style="left:90px;top:620px;width:900px;height:420px">
+  <div class="card" style="position:absolute;left:0;top:90px;width:330px;height:230px;padding:24px"><div class="mono">ONDE ELE ESTÁ</div><div style="font:800 44px/1.05 M;margin-top:12px">Empresa<br>de IA</div></div>
+  <div class="card" style="position:absolute;right:0;top:40px;width:380px;height:330px;padding:24px;background:#CFF5DA"><div class="mono">ONDE ELE TRABALHA</div><div style="font:800 60px M;margin-top:12px">CLIENTE</div>
+    <div style="position:absolute;left:26px;right:26px;bottom:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px"><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div><div style="height:34px;border:3px solid #111;border-radius:6px;background:#fff"></div></div></div>
+  <svg width="900" height="420" style="position:absolute;left:0;top:0;overflow:visible"><path id="dpath" d="M 335 205 L 515 205" fill="none" stroke="#111" stroke-width="6" stroke-dasharray="14 12"/><path d="M 500 190 L 518 205 L 500 220" fill="none" stroke="#111" stroke-width="6"/></svg>
+  <img class="a" id="av" src="__FACE__" style="left:150px;top:300px;width:96px;height:96px;border-radius:50%;border:4px solid #111;object-fit:cover;background:#fff">
+</div>
+<div class="a mascot" id="masc" style="left:900px;top:1295px"><div class="b"></div><div class="e" style="left:28px"></div><div class="e" style="left:64px"></div><div class="l" style="left:22px"></div><div class="l" style="left:74px"></div><div class="bub" id="bub">?</div></div>
+<div id="cap"></div>
+<div id="tl"><div class="track"></div><div class="done" id="done"></div><div id="flags"></div><div class="head" id="head"></div><div class="tc" id="tc">0:00</div><div class="nm">O CARGO INVISÍVEL</div></div>
+<script>window.D=__DATA__;</script>
+<script>
+const D = window.D;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+// tempo global de uma palavra falada (n-ésima ocorrência na cena i)
+function Wt(i, w, n = 0) { const ws = D.words[i]; let c = 0; for (const x of ws) if (norm(x[0]) === norm(w)) { if (c++ === n) return D.starts[i] + x[1]; } return D.starts[i]; }
+const $ = id => document.getElementById(id);
+// keyframes: [[t, {x, y, s, o, r}], ...] com easing por segmento
+function kf(el, keys, t, ease = eio) {
+  let a = keys[0], b = keys[0], p = 0;
+  for (let k = 0; k < keys.length - 1; k++) if (t >= keys[k][0]) { a = keys[k]; b = keys[k + 1]; p = (t - a[0]) / Math.max(.001, b[0] - a[0]); }
+  if (t >= keys[keys.length - 1][0]) { a = b = keys[keys.length - 1]; p = 1; }
+  const e = (b[2] || ease)(cl(p)), g = (k, d) => { const va = a[1][k] ?? d, vb = b[1][k] ?? d; return va + (vb - va) * e; };
+  el.style.opacity = g('o', 1); el.style.transform = `translate(${g('x', 0)}px,${g('y', 0)}px) scale(${g('s', 1)}) rotate(${g('r', 0)}deg)`;
+}
+const POP = (t0, d = .45) => [[t0 - .001, {s: .6, o: 0}], [t0, {s: .6, o: 0}], [t0 + d, {s: 1, o: 1}, back]];
+// ---------- tempos
+const T643 = Wt(0, '643'), TMAIS = Wt(0, 'mais'), TMIL = Wt(0, 'mil.'), TNING = Wt(0, 'ninguem'), TBR = Wt(0, 'Brasil'), TNOME = Wt(0, 'nome');
+const S1 = D.starts[1], TFW = Wt(1, 'Forward'), TDE = Wt(1, 'Deployed'), TEN = Wt(1, 'Engineer.'), TPT = Wt(1, 'portugues'), TDEN = Wt(1, 'dentro'), TCLI = Wt(1, 'cliente.');
+const SFX = []; window.SFX = SFX; const sfx = (t, k, g = 1) => SFX.push([t, k, g]);
+[[0, 'tap'], [T643, 'tap'], [TMAIS, 'slide'], [TMIL, 'stamp'], [TNING - .1, 'slide'], [TNOME, 'tap'], [S1 - .05, 'slide'], [TFW, 'tick'], [TDE, 'tick'], [TEN, 'tick'], [TPT, 'tap'], [TCLI - .3, 'slide'], [TCLI + .9, 'tap']].forEach(([t, k]) => sfx(t, k, k === 'stamp' ? 1.0 : .7));
+// grade 13x8 de quadradinhos
+{ const g = $('tiles'); let h = ''; for (let r = 0; r < 7; r++) for (let c = 0; c < 13; c++) h += `<div class="tile" data-i="${r * 13 + c}" style="left:${c * 60}px;top:${r * 62}px"></div>`; g.innerHTML = h; }
+const tiles = [...document.querySelectorAll('.tile')];
+// ---------- legenda
+const chunks = D.words.map(ws => { const out = []; let cur = []; ws.forEach((w, j) => { cur.push(j); if (cur.length >= 3 || /[.,:?!]$/.test(w[0])) { out.push(cur); cur = []; } }); if (cur.length) out.push(cur); return out; });
+let lastKey = '';
+function caption(t) {
+  let i = 0; while (i < D.starts.length - 1 && t >= D.starts[i + 1]) i++; const lt = t - D.starts[i], ws = D.words[i];
+  let c = -1; chunks[i].forEach((g, n) => { if (lt >= ws[g[0]][1] - .06) c = n; });
+  const cap = $('cap'); if (c < 0) { cap.innerHTML = ''; lastKey = ''; return; }
+  const g = chunks[i][c], key = i + ':' + c; if (key !== lastKey) { cap.innerHTML = `<div class="chip">${g.map(j => `<span>${ws[j][0].replace(/[,.:]$/, '')}</span>`).join('')}</div>`; lastKey = key; }
+  const chip = cap.firstChild, p = cl((lt - ws[g[0]][1] + .06) / .16); chip.style.transform = `scale(${.88 + .12 * back(p)})`;
+  let cur = 0; g.forEach((j, m) => { if (lt >= ws[j][1] - .04) cur = m; }); [...chip.children].forEach((s, m) => s.className = m === cur ? 'cur' : '');
+}
+// ---------- linha do tempo
+const FL = [[0, '#CFF5DA'], [TMIL, '#9EF0B5'], [TNING, '#fff'], [S1, '#CFF5DA'], [TPT, '#9EF0B5'], [TCLI, '#F0703F']];
+$('flags').innerHTML = FL.map(([t, c]) => `<div class="flag" style="left:${t / D.total * 100}%;--c:${c}"></div>`).join('');
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+window.render = function (t) {
+  // topo
+  kf($('pill'), [[0, {x: -500}], [.45, {x: 0}, back]], t); $('pillT').textContent = t < S1 ? 'O CARGO INVISÍVEL' : 'O NOME DO CARGO';
+  kf($('ctr'), [[0, {x: 400}], [.5, {x: 0}, back]], t);
+  if (t < S1) { $('ctrL').textContent = 'VAGAS'; const v = t < T643 ? 0 : t < TMAIS ? Math.round(643 * eo((t - T643) / .5)) : Math.round(643 + (5000 - 643) * eo((t - TMAIS) / .9)); $('ctrV').textContent = (v >= 5000 ? '+' : '') + v.toLocaleString('pt-BR'); }
+  else { $('ctrL').textContent = 'TÍTULO'; $('ctrV').textContent = 'FDE'; }
+  // cena 0
+  kf($('chart'), [[0, {y: 80, o: 0, s: .96}], [.5, {y: 0, o: 1, s: 1}, back], [TNING - .15, {y: 0, s: 1}], [TNING + .45, {y: -120, s: .72}], [S1 - .1, {y: -120, s: .72, x: 0}], [S1 + .4, {y: -120, s: .72, x: -1100}]], t);
+  $('b1').style.transform = `scaleY(${back(cl((t - T643) / .5))})`; $('b2').style.transform = `scaleY(${back(cl((t - TMAIS) / .7))})`;
+  kf($('v1'), POP(T643 + .2), t); kf($('v2'), POP(TMAIS + .5), t);
+  const ap = $('arr').querySelector('path'); ap.style.strokeDashoffset = 0; $('arr').style.clipPath = `inset(0 ${100 - 100 * eio((t - TMAIS) / .7)}% 0 0)`;
+  kf($('hk'), [[0, {s: .7, o: 0}], [.35, {s: 1, o: 1}, back], [T643 - .35, {s: 1, o: 1}], [T643 - .05, {s: .8, o: 0}]], t);
+  kf($('x8'), [[TMIL - .001, {s: 2.4, o: 0, r: -6}], [TMIL, {s: 2.4, o: 0, r: -6}], [TMIL + .3, {s: 1, o: 1, r: -6}, eo]], t);
+  kf($('waf'), [[TNING - .1, {y: 900, o: 0}], [TNING + .45, {y: 0, o: 1}, back], [S1 - .1, {x: 0}], [S1 + .4, {x: -1100}]], t);
+  tiles.forEach((el, k) => { const t0 = TNING + .3 + k * .006; const p = cl((t - t0) / .25); el.style.transform = `scale(${back(p)})`; el.style.background = (k === 45 && t > TNOME) ? '#9EF0B5' : '#fff'; el.style.opacity = k === 45 || t < TNOME ? 1 : .35 + .65 * (1 - cl((t - TNOME) / .4)); });
+  // cena 1
+  kf($('src'), [[S1, {x: 1100}], [S1 + .45, {x: 0}, back], [TCLI - .35, {y: 0, o: 1}], [TCLI + .1, {y: -400, o: 0}]], t);
+  [['n1', TFW], ['n2', TDE], ['n3', TEN]].forEach(([id, t0]) => kf($(id), [[t0 - .051, {y: 40, o: 0}], [t0 - .05, {y: 40, o: 0}], [t0 + .25, {y: 0, o: 1}, back]], t));
+  $('n1').style.display = $('n2').style.display = $('n3').style.display = 'inline-block';
+  kf($('name'), [[S1, {o: 1}], [TCLI - .35, {y: 0, s: 1, o: 1}], [TCLI + .1, {y: -330, s: .62, x: -170, o: 1}]], t);
+  kf($('pt'), [[TPT - .051, {y: 700, o: 0}], [TPT - .05, {y: 700, o: 0}], [TPT + .4, {y: 0, o: 1}, back]], t);
+  $('ptH').style.setProperty('--h', eio((t - TDEN) / .8));
+  kf($('dia'), [[TCLI - .25, {o: 0, y: 60}], [TCLI + .25, {o: 1, y: -20}, back]], t);
+  const q = eio((t - TCLI - .55) / 1.0); kf($('av'), [[0, {x: 0, y: 0}]], 0); $('av').style.transform = `translate(${q * 600}px,${-q * 60 + Math.sin(q * Math.PI) * -90}px)`; $('av').style.opacity = t > TCLI ? 1 : 0;
+  // mascote
+  const jumps = [TMIL, TNOME, TEN, TCLI + 1.5]; let jy = 0; jumps.forEach(j => { const d = t - j; if (d > 0 && d < .45) jy = Math.min(jy, -Math.sin(d / .45 * Math.PI) * 60); });
+  const mx = 0; $('masc').style.transform = `translate(${mx}px,${jy + Math.sin(t * 4) * 4}px)`; $('masc').style.opacity = cl(t / .4);
+  kf($('bub'), [[TNING - .001, {s: 0, o: 0}], [TNING + .1, {s: 0, o: 0}], [TNING + .4, {s: 1, o: 1}, back], [S1 - .2, {s: 1, o: 1}], [S1, {s: 0, o: 0}]], t);
+  // legenda e linha do tempo
+  caption(t); const f = t / D.total; $('done').style.width = (f * 100) + '%'; $('head').style.left = (f * 100) + '%'; $('tc').textContent = `${mmss(t)} / ${mmss(D.total)}`;
+};
+SFX.sort((a, b) => a[0] - b[0]);
+document.fonts.ready.then(() => Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })))).then(() => { render(0); window.ready = true; });
+</script></body></html>

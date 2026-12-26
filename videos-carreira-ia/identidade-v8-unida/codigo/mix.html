@@ -1,0 +1,443 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"__MOT__/three.full.js","three/addons/":"__MOT__/jsm/"}}</script>
+<!-- EP02 misturando as 6 referências do Jorge (24/12/2026): gráfico 3D (gancho), diagrama de matemática, cartoon explainer, card minimalista (saasyass), cena isométrica 3D; abas de capítulo, legenda com palavra em caixa preta, acento laranja único (carrossel suíço). -->
+<style>
+@font-face{font-family:M;font-weight:600;src:url('__FD__/manrope-latin-600-normal.woff')}
+@font-face{font-family:M;font-weight:800;src:url('__FD__/manrope-latin-800-normal.woff')}
+@font-face{font-family:Mono;font-weight:500;src:url('__FD__/ibm-plex-mono-latin-500-normal.woff')}
+@font-face{font-family:Hand;font-weight:700;src:url('__FD__/caveat-latin-700-normal.woff')}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F2ED;font-family:M;color:#111}
+#gl{position:absolute;inset:0}#gl canvas{width:1080px;height:1920px}
+.scn{position:absolute;inset:0;opacity:0}
+.a{position:absolute;transform-origin:50% 50%}
+.mono{font:500 24px Mono;letter-spacing:2px;color:#6d6a63}
+.or{color:#D97757}
+#tabs{position:absolute;top:120px;left:60px;right:60px;display:flex;gap:10px}
+#tabs div{flex:1;border:3px solid #111;border-radius:12px;padding:8px 10px;font:800 20px M;letter-spacing:.5px;background:#fff;display:flex;gap:8px;align-items:center}
+#tabs div b{font:500 20px Mono}#tabs div.on{background:#111;color:#fff}
+#cap{position:absolute;left:0;right:0;top:1470px;text-align:center}
+#cap .chip{display:inline-block;background:#fff;border:3px solid #111;border-radius:14px;padding:12px 22px;font:800 62px/1.15 M;letter-spacing:-1.5px}
+#cap .chip span{display:inline-block;margin:0 5px;padding:0 10px;border-radius:8px;color:#9a978f}#cap .chip span.on{color:#111}#cap .chip span.cur{background:#111;color:#fff}
+#hook{position:absolute;left:60px;right:60px;top:250px;font:800 104px/1 M;letter-spacing:-5px}
+#hook i{font-style:normal;color:#D97757}
+.lab{position:absolute;transform:translate(-50%,-100%);text-align:center;white-space:nowrap}
+.lab .v{font:800 76px M;letter-spacing:-3px}.lab .k{font:500 24px Mono;letter-spacing:2px;color:#6d6a63}
+.paper{position:absolute;background:#fffdf8;border:3px solid #111;border-radius:22px;background-image:linear-gradient(#e9e4d8 2px,transparent 2px),linear-gradient(90deg,#e9e4d8 2px,transparent 2px);background-size:40px 40px;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.eq{position:absolute;right:70px;font:500 96px Mono;letter-spacing:-2px;text-align:right}
+.wire{position:absolute;background:#fff;border:3px solid #111;border-radius:22px}
+.sk{height:16px;border-radius:8px;background:#e7e4dc;margin:12px 0}
+.hl{background:linear-gradient(#D97757,#D97757) no-repeat 0 88%/calc(var(--h,0)*100%) 14%}
+.isol{position:absolute;transform:translate(-50%,-100%);background:#fff;border:3px solid #111;border-radius:12px;padding:8px 16px;font:800 30px M;white-space:nowrap}
+.isol small{display:block;font:500 18px Mono;letter-spacing:2px;color:#6d6a63}
+.ttl{position:absolute;left:0;right:0;top:350px;text-align:center;font:800 80px/1.02 M;letter-spacing:-3px}
+.kick{position:absolute;left:0;right:0;top:300px;text-align:center;font:500 30px Mono;letter-spacing:2px;color:#6d6a63}
+.step{position:absolute;left:110px;right:110px;height:92px;border:3px solid #111;border-radius:18px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 22px;font:800 46px M;letter-spacing:-1.5px}
+.step b{font:500 30px Mono;width:52px;height:52px;border-radius:12px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center}
+.step.on{background:#111;color:#fff}.step.on b{background:#D97757}
+.chipw{display:inline-block;border:3px solid #111;border-radius:40px;padding:6px 24px;font:800 40px M;background:#fff;margin-right:14px}
+.src{position:absolute;left:0;right:0;top:1385px;text-align:center;font:500 21px Mono;letter-spacing:1px;color:#6d6a63}
+.bub{position:absolute;border:3px solid #111;border-radius:24px;padding:14px 22px;font:600 34px M;background:#fff}
+</style></head><body>
+<div id="gl"></div>
+<!-- 1. gráfico 3D: rótulos -->
+<div class="scn" id="s1"><div id="hook">Existe um cargo<br>só pra <i>resolver isso</i><div class="mono" style="margin-top:20px;font-size:30px">VAGAS ABERTAS · EM 1 ANO</div></div>
+  <div class="lab" id="l1"><div class="v">643</div><div class="k">ANTES</div></div><div class="src">Fonte: Indeed, via Business Insider · EUA · abr/2025 → abr/2026</div><div class="lab" id="l2" style="text-align:left"><div class="v or">+5.000</div><div class="k">1 ANO DEPOIS</div></div></div>
+<!-- 2. diagrama de matemática -->
+<div class="scn" id="s2"><div class="paper" style="left:120px;top:330px;width:840px;height:900px">
+  <div class="mono" style="position:absolute;left:40px;top:34px">A CONTA</div>
+  <div class="eq a" id="e1" style="top:160px">5.000</div><div class="eq a" id="e2" style="top:290px"><span style="color:#6d6a63">÷</span> 643</div>
+  <div class="a" id="eL" style="left:300px;right:70px;top:430px;height:6px;background:#111;transform-origin:100% 50%"></div>
+  <div class="eq a or" id="e3" style="top:470px;font-weight:500">≈ 7,8x</div>
+  <div class="a" id="eN" style="left:90px;top:640px;font:700 70px Hand;color:#111;transform:rotate(-4deg)">quase 8 vezes<br>em um ano</div>
+  <svg class="a" id="eC" width="840" height="900" style="left:0;top:0;overflow:visible"><path d="M 470 560 C 430 620, 520 650, 600 600 C 690 545, 600 470, 520 500" fill="none" stroke="#D97757" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+</div></div>
+<!-- 3. cartoon explainer -->
+<div class="scn" id="s3"><div class="mono" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:30px">NO BRASIL</div>
+  <div style="position:absolute;left:0;right:0;top:350px;text-align:center;font:800 84px/1 M;letter-spacing:-3px">Quem sabe o nome<br>desse cargo?</div>
+  <div id="crowd" style="position:absolute;left:0;top:0"></div></div>
+<!-- 4. card minimalista -->
+<div class="scn" id="s4">
+  <div class="wire a" id="w1" style="left:90px;top:300px;width:900px;height:300px;overflow:hidden"><div style="padding:20px 28px;border-bottom:3px solid #111;display:flex;justify-content:space-between"><span class="mono" style="color:#111">VAGA REAL · JOBS.LEVER.CO</span><span class="mono">CAPTURA 24/12/2026</span></div>
+    <img src="__IMG__/lever-palantir-0.png" style="position:absolute;left:-14px;top:84px;width:1220px"><div style="position:absolute;left:28px;right:28px;bottom:18px"><div class="sk" style="width:60%"></div><div class="sk" style="width:40%"></div></div></div>
+  <div class="a" id="nm" style="left:90px;top:660px;font:800 128px/.98 M;letter-spacing:-6px"><div id="n1">Forward</div><div id="n2">Deployed</div><div id="n3">Engineer<span class="or">.</span></div></div>
+  <div class="wire a" id="w2" style="left:90px;top:1100px;width:900px;padding:26px 32px"><div class="mono">EM PORTUGUÊS</div><div style="font:800 60px/1.15 M;letter-spacing:-2px;margin-top:8px">o engenheiro que vai <span class="hl" id="hl">pra dentro do cliente</span></div></div>
+</div>
+<!-- 5. isométrico: rótulos -->
+<div class="scn" id="s5"><div class="mono" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:30px">O TRABALHO</div>
+  <div style="position:absolute;left:0;right:0;top:350px;text-align:center;font:800 80px/1 M;letter-spacing:-3px">Ele trabalha<br><span class="or">dentro</span> do cliente</div>
+  <div class="isol" id="i1"><small>ONDE ELE ESTÁ</small>Empresa de IA</div><div class="isol" id="i2" style="border-color:#D97757"><small>ONDE ELE TRABALHA</small>Cliente</div></div>
+<!-- 6. a IA parada na empresa (3D) -->
+<div class="scn" id="s6"><div class="kick">DENTRO DA EMPRESA · CENA ILUSTRATIVA</div><div class="ttl">A empresa<br>comprou a IA.<br><span class="or a" id="o1" style="position:static;display:inline-block">E ela ficou parada.</span></div>
+  <div class="isol" id="o2" style="border-color:#D97757;color:#D97757">ninguém usa</div></div>
+<!-- 7. o que ele faz (3D + passos) -->
+<div class="scn" id="s7"><div class="kick" style="top:270px">O QUE ESSE PROFISSIONAL FAZ</div>
+  <div class="step" id="p1" style="top:330px"><b>1</b>Senta com o time</div><div class="step" id="p2" style="top:436px"><b>2</b>Entende o trabalho de verdade</div><div class="step" id="p3" style="top:542px"><b>3</b>Adapta a IA pra aquele caso</div>
+  <div class="isol" id="o3" style="border-color:#3f8f5a;color:#2f7a48">funcionando</div></div>
+<!-- 8. metade + metade (diagrama) -->
+<div class="scn" id="s8"><div class="paper" style="left:120px;top:330px;width:840px;height:900px">
+  <div class="mono" style="position:absolute;left:40px;top:34px">O PERFIL</div>
+  <svg width="840" height="900" style="position:absolute;left:0;top:0;overflow:visible">
+    <circle id="h0" cx="420" cy="340" r="190" fill="none" stroke="#b9b4a8" stroke-width="5" stroke-dasharray="14 12"/>
+    <g id="h1"><path d="M420 150 A190 190 0 0 0 420 530 Z" fill="#111" stroke="#111" stroke-width="5"/><text x="322" y="362" text-anchor="middle" font-family="Mono" font-size="64" fill="#fff">&lt;/&gt;</text></g>
+    <g id="h2"><path d="M420 150 A190 190 0 0 1 420 530 Z" fill="#D97757" stroke="#111" stroke-width="5"/><rect x="456" y="290" width="110" height="70" rx="18" fill="#fff" stroke="#111" stroke-width="5"/><path d="M480 360 l0 26 l28 -26" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><circle cx="486" cy="325" r="7" fill="#111"/><circle cx="511" cy="325" r="7" fill="#111"/><circle cx="536" cy="325" r="7" fill="#111"/></g></svg>
+  <div class="a" id="t0" style="left:0;right:0;top:62px;text-align:center;font:700 66px Hand">a surpresa:</div>
+  <div class="a" id="t1" style="left:60px;top:560px;width:340px;text-align:center;font:800 44px M;letter-spacing:-1.5px">metade<br>engenheiro</div>
+  <div class="a" id="t2" style="left:440px;top:560px;width:340px;text-align:center;font:800 44px M;letter-spacing:-1.5px;color:#D97757">metade<br>consultor</div>
+  <div class="a wire" id="c1" style="left:60px;top:700px;width:340px;height:170px;padding:18px 20px;font:500 21px/1.6 Mono;border-radius:16px"><span id="cd"></span></div>
+  <div class="a" id="c2" style="left:440px;top:700px;width:340px;height:150px"><div class="bub" id="q1" style="left:0;top:0;font-size:28px;padding:10px 18px">como vocês fazem hoje?</div><div class="bub" id="q2" style="right:0;top:78px;font-size:28px;padding:10px 18px;background:#111;color:#fff">te mostro</div></div>
+</div></div>
+<!-- 9. de onde vêm (isométrico) -->
+<div class="scn" id="s9"><div class="kick">DE ONDE ESSA PESSOA VEM</div><div class="ttl">Três caminhos,<br><span class="or">um cargo</span></div>
+  <div class="isol" id="r1">Engenharia de software</div><div class="isol" id="r2">Dados</div><div class="isol" id="r3">Consultoria técnica</div>
+  <div class="isol" id="r4" style="border-color:#D97757"><small>CHEGADA</small>Forward Deployed Engineer</div></div>
+<!-- 10. vaga remota (card) -->
+<div class="scn" id="s10"><div class="kick">E NO BRASIL?</div><div class="ttl">Já aparece<br>vaga <span class="or">remota</span></div>
+  <div class="wire a" id="v1" style="left:90px;top:640px;width:900px;overflow:hidden"><div style="padding:20px 28px;border-bottom:3px solid #111;display:flex;justify-content:space-between"><span class="mono" style="color:#111">ANÚNCIO DE VAGA</span><span class="mono">VISTO EM 23/12/2026</span></div>
+    <div style="padding:30px 32px 34px"><div style="font:800 58px/1.05 M;letter-spacing:-2px">Forward Deployed Engineer (AI)</div>
+    <div style="margin-top:22px"><span class="chipw a" id="k1" style="position:static">Remoto</span><span class="chipw a" id="k2" style="position:static">Brasil</span></div>
+    <div class="sk" style="width:82%;margin-top:30px"></div><div class="sk" style="width:64%"></div><div class="sk" style="width:72%"></div></div></div>
+  <div class="src" style="top:1240px">Exemplo de anúncio público · nome da empresa omitido</div></div>
+<!-- 11. cuidado com o número (gráfico 3D de volta) -->
+<div class="scn" id="s11"><div style="position:absolute;left:0;right:0;top:300px;text-align:center"><span class="a" id="w0" style="position:static;display:inline-block;background:#D97757;border:3px solid #111;border-radius:14px;padding:10px 26px;font:800 54px M;letter-spacing:-1.5px;color:#111">Cuidado com o número</span></div>
+  <div class="lab" id="l1b"><div class="v">643</div><div class="k">ANTES</div></div><div class="lab" id="l2b" style="text-align:left"><div class="v or">+5.000</div><div class="k">1 ANO DEPOIS</div></div>
+  <div class="isol" id="nA"><small>1</small>É de fora: dado dos EUA</div><div class="isol" id="nB"><small>2</small>Partiu de uma base pequena</div>
+  <div class="src">Fonte: Indeed, via Business Insider · EUA · abr/2025 → abr/2026</div></div>
+<!-- 12. o recado (diagrama de conjuntos) -->
+<div class="scn" id="s12"><div class="paper" style="left:120px;top:330px;width:840px;height:900px">
+  <div class="mono" style="position:absolute;left:40px;top:34px">O RECADO</div>
+  <svg width="840" height="900" style="position:absolute;left:0;top:0;overflow:visible"><defs><clipPath id="cpA"><circle id="vA2" cx="250" cy="420" r="215"/></clipPath></defs>
+    <circle id="d1" cx="250" cy="420" r="215" fill="none" stroke="#b9b4a8" stroke-width="5" stroke-dasharray="14 12"/><circle id="d2" cx="590" cy="420" r="215" fill="none" stroke="#b9b4a8" stroke-width="5" stroke-dasharray="14 12"/>
+    <circle id="vA" cx="250" cy="420" r="215" fill="#fff" stroke="#111" stroke-width="6"/><circle id="vB" cx="590" cy="420" r="215" fill="none" stroke="#111" stroke-width="6"/>
+    <circle id="vI" cx="590" cy="420" r="215" fill="#D97757" clip-path="url(#cpA)" opacity="0"/><circle id="vB3" cx="590" cy="420" r="215" fill="none" stroke="#111" stroke-width="6"/><circle id="vA3" cx="250" cy="420" r="215" fill="none" stroke="#111" stroke-width="6"/></svg>
+  <div class="a" id="g0" style="left:0;right:0;top:92px;text-align:center;font:700 70px Hand">o recado vale:</div>
+  <div class="a" id="g1" style="left:0;top:660px;width:300px;text-align:center;font:800 40px/1.05 M;letter-spacing:-1.5px">saber<br>programar</div>
+  <div class="a" id="g2" style="left:0;top:660px;width:300px;text-align:center;font:800 40px/1.05 M;letter-spacing:-1.5px">saber conversar<br>com cliente</div>
+  <div class="a" id="g3" style="left:320px;top:372px;width:200px;text-align:center;font:800 62px M;letter-spacing:-2px;color:#111">raro</div>
+  <div class="a" id="g4" style="left:0;right:0;top:770px;text-align:center;font:700 62px Hand;transform:rotate(-3deg)">os dois juntos</div>
+</div></div>
+<!-- 13. chamada -->
+<div class="scn" id="s13"><div class="kick">QUER O CAMINHO?</div><div class="ttl">Comente</div>
+  <div class="wire a" id="y1" style="left:150px;top:470px;width:780px;height:130px;border-radius:65px;display:flex;align-items:center;padding:0 16px 0 44px;justify-content:space-between"><span style="font:800 70px M;letter-spacing:-1px" id="y1t"></span><span style="width:98px;height:98px;border-radius:50%;background:#D97757;border:3px solid #111;display:flex;align-items:center;justify-content:center;font:800 54px M">↑</span></div>
+  <div class="wire a" id="y2" style="left:150px;top:680px;width:780px;padding:28px 34px"><div class="mono">VOCÊ RECEBE</div><div style="font:800 56px/1.08 M;letter-spacing:-2px;margin-top:8px">O mapa do que estudar pra esse cargo</div>
+    <div style="margin-top:20px"><div class="sk" style="width:86%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:78%"></div></div></div>
+  <div class="src" style="top:1250px;font-size:30px;color:#111">@jmaximo_ia</div></div>
+<div class="a" id="cl" style="left:790px;top:1170px;width:270px;height:270px"><canvas id="clc" width="540" height="540" style="width:270px;height:270px"></canvas><div id="clb" style="position:absolute;left:-10px;top:10px;background:#fff;border:3px solid #111;border-radius:20px;padding:4px 18px;font:800 46px M;transform-origin:100% 100%">?</div></div>
+<div id="tabs"></div><div id="cap"></div>
+<script>window.D=__DATA__;</script>
+<script type="module">
+import * as T from 'three'; import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js'; import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'; import {BokehPass} from 'three/addons/postprocessing/BokehPass.js'; import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const D = window.D, W = 1080, H = 1920;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+function Wt(i, w, n = 0) { let c = 0; for (const x of D.words[i]) if (norm(x[0]) === norm(w)) { if (c++ === n) return D.starts[i] + x[1]; } return D.starts[i]; }
+const $ = id => document.getElementById(id);
+const SS_ = D.starts, S1 = SS_[1], S2 = SS_[2], S3 = SS_[3], S4 = SS_[4], S5 = SS_[5], S6 = SS_[6], S7 = SS_[7];
+const TNAO = Wt(0, 'E'), TSOZ = Wt(0, 'parada,'), TINST = Wt(0, 'Instalou.');
+const T643 = Wt(1, '643'), TMAIS = Wt(1, 'mais'), TMIL = Wt(1, 'mil.');
+const TNING = Wt(2, 'quase'), TBR = Wt(2, 'Brasil'), TNOME = Wt(2, 'nome'), TFW = Wt(2, 'Forward'), TDE = Wt(2, 'Deployed'), TEN = Wt(2, 'Engineer.'), TPT = Wt(2, 'O'), TDEN = Wt(2, 'dentro'), TCLI = Wt(2, 'cliente.');
+const TSEN = Wt(3, 'senta'), TENT = Wt(3, 'entende'), TADA = Wt(3, 'adapta');
+const TM1 = Wt(4, 'engenheiro,') - .45, TM2 = Wt(4, 'consultor.') - .33, TPRO = Wt(4, 'Programa,'), TCONV = Wt(4, 'conversando');
+const TSW = Wt(5, 'software,') - .6, TDAD = Wt(5, 'dados'), TCONS = Wt(5, 'consultoria'), TE4 = Wt(5, 'E'), TREM = Wt(5, 'remotas'), TBRA = Wt(5, 'Brasil.');
+const TFORA = Wt(6, 'fora'), TPEQ = Wt(6, 'pequena.') - .2, TMAS = Wt(6, 'Mas'), TPG = Wt(6, 'programar') - .4, TCV = Wt(6, 'conversar') - .3, TJUN = Wt(6, 'juntos,'), TRARO = Wt(6, 'raro.');
+const TCAR = Wt(7, 'CARREIRA'), TMAPA = Wt(7, 'mapa');
+// cenas: [início, fim]
+// índice = id da cena (o estilo); a ordem no tempo é a dos intervalos. A cena 1 (a conta no papel) saiu a pedido do Jorge.
+const SC = [[S1, S2], null, [S2, TFW - .2], [TFW - .2, TCLI - .55], [TCLI - .55, S3], [0, S1], [S3, S4], [S4, S5], [S5, TE4 - .12], [TE4 - .12, S6], [S6, TMAS - .12], [TMAS - .12, S7], [S7, D.total + 1]];
+const TABOF = [0, 0, 1, 1, 1, 0, 2, 3, 3, 3, 4, 4, 4], DOMSC = new Set([1, 3, 7, 9, 11, 12]);
+const TABS = ['GANCHO', 'O NOME', 'O TRABALHO', 'O PERFIL', 'O RECADO'];
+$('tabs').innerHTML = TABS.map((n, i) => `<div><b>${i + 1}</b>${n}</div>`).join('');
+const SFX = []; window.SFX = SFX; SC.forEach(s => { if (s && s[0] > 0) SFX.push([s[0] - .08, 'slide', .8]); });
+// ---------- three.js
+const r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, alpha: false}); const SS = window.SSQ || 2; /* superamostragem: desenha em 2160x3840 e reduz */ r.setPixelRatio(SS); r.setSize(W, H, false);
+r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = T.SRGBColorSpace; $('gl').appendChild(r.domElement);
+const s = new T.Scene(); s.background = new T.Color('#F4F2ED');
+const cam = new T.PerspectiveCamera(30, W / H, .1, 200);
+const hemi = new T.HemisphereLight(0xffffff, 0xd9d2c3, 1.1); s.add(hemi); { const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = 0; }
+const rim = new T.DirectionalLight(0xffd9b8, 0); rim.position.set(-5, 6, -9); s.add(rim); const key2 = new T.SpotLight(0xfff4e8, 0, 40, .5, .6, 1.2); key2.position.set(2.2, 12, 13); key2.castShadow = true; key2.shadow.mapSize.set(4096, 4096); key2.shadow.radius = 12; key2.shadow.bias = -.00015; key2.shadow.normalBias = .04; s.add(key2, key2.target);
+const comp = new EffectComposer(r, new T.WebGLRenderTarget(W * SS, H * SS, {samples: 4, type: T.HalfFloatType})); comp.setPixelRatio(SS); comp.setSize(W, H); comp.addPass(new RenderPass(s, cam)); const bok = new BokehPass(s, cam, {focus: 12, aperture: .0028, maxblur: .0032}); comp.addPass(bok); comp.addPass(new OutputPass());
+const sun = new T.DirectionalLight(0xfff2e0, 2.6); sun.position.set(6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50}); sun.shadow.radius = 5; sun.shadow.bias = -.0003; sun.shadow.normalBias = .03; s.add(sun);
+const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({opacity: .16})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
+const M = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color: c, roughness: .55}, o));
+// gráfico: pilhas de "fichas de vaga"
+const chart = new T.Group(); s.add(chart);
+const slabGeo = new T.BoxGeometry(1.5, .085, 1.1), slabW = M(0xffffff), slabO = M(0xD97757), slabG = M(0xd8d3c8);
+function stack(x, n, matTop) { const g = new T.Group(); g.position.x = x; const R = []; for (let k = 0; k < n; k++) { const m = new T.Mesh(slabGeo, k % 6 === 5 ? matTop : slabW); m.castShadow = m.receiveShadow = true; m.position.y = .045 + k * .092; m.rotation.y = (Math.sin(k * 12.9) * .04); m.position.x = Math.sin(k * 7.1) * .03; g.add(m); R.push(m); } chart.add(g); return R; }
+const st1 = stack(-1.2, 6, slabG), st2 = stack(1.2, 47, slabO);
+const base = new T.Mesh(new T.BoxGeometry(5.2, .06, 2.2), M(0xE4DED2)); base.position.y = -.03; base.receiveShadow = true; chart.add(base);
+// isométrico
+const iso = new T.Group(); s.add(iso);
+const plat = new T.Mesh(new T.BoxGeometry(9, .5, 6), M(0xEDE7DA)); plat.position.y = -.25; plat.receiveShadow = plat.castShadow = true; iso.add(plat);
+function winTex(col, win) { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d'); x.fillStyle = col; x.fillRect(0, 0, 256, 512); x.fillStyle = win; for (let r2 = 0; r2 < 9; r2++) for (let c2 = 0; c2 < 4; c2++) x.fillRect(22 + c2 * 58, 30 + r2 * 52, 38, 30); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
+function bldg(x, z, w, h, d, col, win, roof) { const g = new T.Group(); const mt = M(0xffffff, {map: winTex(col, win)}); const b = new T.Mesh(new T.BoxGeometry(w, h, d), [mt, mt, M(roof), M(roof), mt, mt]); b.position.y = h / 2; b.castShadow = b.receiveShadow = true; g.add(b); g.position.set(x, 0, z); iso.add(g); return g; }
+const bA = bldg(-2.6, .6, 1.8, 2.6, 1.8, '#2b2b2b', '#6d6a63', 0x1a1a1a), bB = bldg(2.4, -.8, 2.4, 3.6, 2.2, '#D97757', '#f6e0d6', 0xb85f42);
+for (const [x, z] of [[-3.6, -2], [-1, -2.3], [3.9, 1.6], [.6, 2.2], [-3.9, 2.2]]) { const t = new T.Mesh(new T.SphereGeometry(.42, 20, 14), M(0x9bbf8a)); t.position.set(x, .62, z); t.castShadow = true; iso.add(t); const tr = new T.Mesh(new T.CylinderGeometry(.07, .07, .3), M(0x6b5a45)); tr.position.set(x, .15, z); iso.add(tr); }
+const path = new T.CatmullRomCurve3([new T.Vector3(-1.6, 0, 1.2), new T.Vector3(-.2, 0, 1.3), new T.Vector3(.9, 0, .5), new T.Vector3(1.4, 0, -.2)]);
+for (let k = 0; k <= 16; k++) { const p = path.getPoint(k / 16); const d = new T.Mesh(new T.CylinderGeometry(.06, .06, .02, 12), M(0x111111)); d.position.set(p.x, .01, p.z); iso.add(d); }
+const guy = new T.Group(); const gb = new T.Mesh(new T.CapsuleGeometry(.16, .32, 6, 12), M(0x111111)); gb.position.y = .34; const gh = new T.Mesh(new T.SphereGeometry(.15, 20, 14), M(0xf2c9a0)); gh.position.y = .72; gb.castShadow = gh.castShadow = true; guy.add(gb, gh); iso.add(guy);
+// robozinho do Claude em voxel (renderer próprio, fundo transparente)
+const r2 = new T.WebGLRenderer({canvas: document.getElementById('clc'), antialias: true, alpha: true, preserveDrawingBuffer: true}); r2.setPixelRatio(1); r2.setSize(540, 540, false); r2.outputColorSpace = T.SRGBColorSpace; r2.toneMapping = T.ACESFilmicToneMapping; r2.shadowMap.enabled = true;
+const s2 = new T.Scene(), c2 = new T.PerspectiveCamera(28, 1, .1, 50); c2.position.set(1.0, 1.3, 6.2); c2.lookAt(0, .25, 0);
+s2.add(new T.HemisphereLight(0xffffff, 0xcdbfae, 1.3)); const k2 = new T.DirectionalLight(0xfff0e0, 2.4); k2.position.set(3, 5, 4); k2.castShadow = true; k2.shadow.mapSize.set(1024, 1024); s2.add(k2);
+const sh2 = new T.Mesh(new T.PlaneGeometry(10, 10), new T.ShadowMaterial({opacity: .18})); sh2.rotation.x = -Math.PI / 2; sh2.position.y = -.55; sh2.receiveShadow = true; s2.add(sh2);
+const clay = M(0xD97757, {roughness: .5}), ink = M(0x1a1410, {roughness: .4});
+function makeBot(parent) {
+  const R = new T.Group(); parent.add(R);
+  const bx = (w, h, d, m, x, y, z, p) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  const body = new T.Group(); R.add(body); bx(1.8, 1.05, 1.0, clay, 0, .45, 0, body);
+  const eyes = [-.38, .38].map(x => bx(.16, .3, .06, ink, x, .62, .51, body));
+  const arms = [-1, 1].map(sd => { const g = new T.Group(); g.position.set(sd * .9, .32, 0); bx(.32, .26, .5, clay, sd * .16, 0, 0, g); body.add(g); return g; });
+  const legs = [-.66, -.26, .26, .66].map(x => bx(.2, .42, .5, clay, x, -.33, 0, R));
+  return {R, body, eyes, arms, legs};
+}
+function poseBot(b, t, o) {
+  const w = o.walk ? Math.sin(t * 16) : Math.sin(t * 5) * .25, hop = o.hop || 0;
+  b.body.position.y = Math.abs(w) * (o.walk ? .1 : .03) + hop * .7;
+  b.legs.forEach((l, k) => { const s = k % 2 ? Math.max(0, w) : Math.max(0, -w); l.scale.y = 1 - s * .45; l.position.y = -.33 + s * .45 * .21 + hop * .7; });
+  b.arms[0].rotation.z = -(o.armL || 0) - Math.sin(t * 3) * .06; b.arms[1].rotation.z = (o.armR || 0) + Math.sin(t * 3 + 1) * .06;
+  const bl = (t % 3.1) < .12 ? .15 : 1; b.eyes.forEach(e => e.scale.y = bl);
+}
+const BOTo = makeBot(s2), BW = makeBot(s); BW.R.visible = false;
+const proj = (v) => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+// ---------- cartoon: multidão
+// figuras 3D de brinquedo em blocos, tons de pele variados
+const crowd3 = new T.Group(); s.add(crowd3);
+const RB = (w, h, d, rad = .04) => new RoundedBoxGeometry(w, h, d, 6, rad);
+function faceTex(skin, happy) {
+  const c = document.createElement('canvas'); c.width = c.height = 768; const x = c.getContext('2d'); x.scale(3, 3);
+  x.fillStyle = skin; x.fillRect(0, 0, 256, 256); x.fillStyle = 'rgba(217,119,87,.30)'; x.beginPath(); x.ellipse(50, 162, 24, 15, 0, 0, 7); x.ellipse(206, 162, 24, 15, 0, 0, 7); x.fill();
+  x.fillStyle = '#1a1410'; x.strokeStyle = '#1a1410'; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.fillStyle = '#fff'; x.beginPath(); x.ellipse(84, 122, 21, 25, 0, 0, 7); x.ellipse(172, 122, 21, 25, 0, 0, 7); x.fill();
+  x.fillStyle = '#1a1410'; x.beginPath(); x.ellipse(86, 124, 13, 16, 0, 0, 7); x.ellipse(170, 124, 13, 16, 0, 0, 7); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(91, 117, 5, 0, 7); x.arc(175, 117, 5, 0, 7); x.fill(); x.fillStyle = '#1a1410';
+  x.lineWidth = 10; x.beginPath();
+  if (happy) { x.moveTo(62, 78); x.quadraticCurveTo(84, 62, 106, 76); x.moveTo(150, 76); x.quadraticCurveTo(172, 62, 194, 78); }
+  else { x.moveTo(62, 74); x.lineTo(106, 86); x.moveTo(150, 80); x.quadraticCurveTo(172, 60, 194, 70); }
+  x.stroke(); x.lineWidth = 10; x.beginPath();
+  if (happy) { x.moveTo(94, 172); x.quadraticCurveTo(128, 212, 162, 172); x.closePath(); x.fillStyle = '#fff'; x.fill(); }
+  else { x.moveTo(104, 188); x.quadraticCurveTo(116, 178, 128, 188); x.quadraticCurveTo(140, 198, 152, 186); }
+  x.stroke(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+// boneco de blocos próprio: cantos arredondados, plástico com verniz, sem pino na cabeça nem tronco em trapézio
+const P = (c) => new T.MeshPhysicalMaterial({color: c, roughness: .32, metalness: 0, clearcoat: .8, clearcoatRoughness: .14});
+function fig(x, z, skin, shirt, pants, hair, hairCol, happy, parent = crowd3, det = '') {
+  const g = new T.Group(), sk = P(new T.Color(skin)), cast = m => { m.castShadow = m.receiveShadow = true; return m; }, sh = P(shirt), pt = P(pants), wh = P(0xf6f3ec);
+  const legs = [-.22, .22].map(lx => { const L = new T.Group(); L.position.set(lx, .86, 0); const l = cast(new T.Mesh(RB(.4, .74, .44, .07), pt)); l.position.y = -.4; const so = cast(new T.Mesh(RB(.42, .18, .58, .07), wh)); so.position.set(0, -.77, .06); L.add(l, so); g.add(L); return L; });
+  const tor = cast(new T.Mesh(RB(.92, .86, .5, .12), sh)); tor.position.y = 1.3; g.add(tor);
+  { // detalhes de roupa, ainda em blocos
+    const dk = P(new T.Color(shirt).multiplyScalar(.72)), lt = P(0xf6f3ec), pc = (geo, m, px, py, pz, rz = 0) => { const o = cast(new T.Mesh(geo, m)); o.position.set(px, py, pz); o.rotation.z = rz; g.add(o); return o; };
+    if (det.includes('ziper')) { pc(RB(.035, .74, .03, .01), P(0xcfcac0), 0, 1.3, .252); pc(RB(.07, .1, .04, .015), P(0xcfcac0), 0, 1.5, .262); }
+    if (det.includes('gola')) { pc(RB(.26, .1, .12, .03), lt, -.15, 1.71, .2, .5); pc(RB(.26, .1, .12, .03), lt, .15, 1.71, .2, -.5); }
+    if (det.includes('bolso')) { pc(RB(.24, .22, .04, .02), dk, .2, 1.36, .25); pc(RB(.24, .05, .05, .015), dk, .2, 1.46, .255); }
+    if (det.includes('capuz')) { pc(RB(.74, .34, .3, .12), sh, 0, 1.7, -.26); pc(RB(.03, .22, .03, .01), lt, -.1, 1.56, .255); pc(RB(.03, .22, .03, .01), lt, .1, 1.56, .255); }
+    if (det.includes('cracha')) { pc(RB(.03, .3, .02, .008), P(0x2F6BFF), -.07, 1.56, .255, -.28); pc(RB(.03, .3, .02, .008), P(0x2F6BFF), .07, 1.56, .255, .28); pc(RB(.2, .26, .03, .02), lt, 0, 1.3, .26); pc(RB(.1, .03, .035, .008), P(0x2F6BFF), 0, 1.36, .265); }
+    if (det.includes('listra')) { pc(RB(.93, .09, .51, .02), lt, 0, 1.4, 0); pc(RB(.93, .09, .51, .02), lt, 0, 1.2, 0); }
+    if (det.includes('barra')) pc(RB(.94, .1, .52, .03), dk, 0, .92, 0);
+  }
+  const arms = [-1, 1].map(sd => { const a = new T.Group(); a.position.set(sd * .57, 1.62, 0); const m = cast(new T.Mesh(RB(.22, .62, .26, .09), sh)); m.position.y = -.24; const h = cast(new T.Mesh(RB(.2, .2, .22, .08), sk)); h.position.y = -.62; a.add(m, h); a.rotation.z = sd * .12; g.add(a); return a; });
+  const neck = cast(new T.Mesh(new T.CylinderGeometry(.16, .16, .12, 20), sk)); neck.position.y = 1.78; g.add(neck);
+  const head = new T.Group(); head.position.y = 1.84; g.add(head);
+  const fm = new T.MeshPhysicalMaterial({map: faceTex(skin, happy), roughness: .32, clearcoat: .8, clearcoatRoughness: .14});
+  const hm = cast(new T.Mesh(RB(.8, .7, .7, .2), [sk, sk, sk, sk, fm, sk])); hm.position.y = .35; head.add(hm);
+  const hc = P(hairCol), add = (geo, hx, hy, hz) => { const o = cast(new T.Mesh(geo, hc)); o.position.set(hx, hy, hz); head.add(o); return o; };
+  const topo = () => { add(RB(.86, .3, .76, .12), 0, .68, -.02); add(RB(.86, .56, .3, .1), 0, .44, -.26); };
+  if (hair === 'cap') topo();
+  if (hair === 'bun') { topo(); add(new T.SphereGeometry(.2, 20, 14), 0, .96, -.1); }
+  if (hair === 'curly') add(new T.SphereGeometry(.52, 28, 20), 0, .72, -.18).scale.set(1.08, .95, 1);
+  if (hair === 'hat') { add(RB(.88, .36, .78, .15), 0, .7, 0); add(RB(.92, .13, .82, .05), 0, .53, 0); add(new T.SphereGeometry(.1, 14, 10), 0, .92, 0); }
+  if (hair === 'long') { topo(); add(RB(.92, 1.0, .3, .1), 0, .16, -.27); add(RB(.14, .86, .5, .06), -.43, .2, -.1); add(RB(.14, .86, .5, .06), .43, .2, -.1); }
+  head.scale.setScalar(1.1); g.position.set(x, 0, z); parent.add(g); return {g, head, arms, legs, y0: 0};
+}
+const FIG = [
+  fig(-2.4, .5, '#F1C9A5', 0x2b2b2b, 0x3b4656, 'cap', 0x2a1a10, false, crowd3, 'ziper,gola'),
+  fig(-1.25, -1.35, '#8D5524', 0x6d7b8a, 0x2d2d2d, 'curly', 0x1a1210, false, crowd3, 'capuz,bolso'),
+  fig(0, .5, '#C68A5E', 0xD97757, 0x2d3a4f, 'bun', 0x1a1210, true, crowd3, 'cracha,barra'),
+  fig(1.25, -1.35, '#E0AC7E', 0x3f5f4a, 0x4a4036, 'hat', 0xE8E2D6, false, crowd3, 'listra'),
+  fig(2.4, .5, '#5A3A22', 0xE8E2D6, 0x2d3a4f, 'long', 0x0e0a08, false, crowd3, 'bolso,gola,barra')];
+FIG[1].y0 = FIG[3].y0 = .55; { const st = new T.Mesh(RB(4.6, .55, 1.5, .08), new T.MeshPhysicalMaterial({color: 0xE9E4D8, roughness: .6})); st.position.set(0, .275, -1.35); st.castShadow = st.receiveShadow = true; crowd3.add(st); }
+crowd3.visible = false;
+// ---------- escritório do cliente: a IA "na caixa" em cima da mesa, o time e o engenheiro
+const office = new T.Group(); s.add(office); office.visible = false;
+const wood = new T.MeshPhysicalMaterial({color: 0xE2D5BD, roughness: .55, clearcoat: .2});
+{ const top = new T.Mesh(RB(3.4, .14, 1.5, .05), wood); top.position.set(0, .98, 0); top.castShadow = top.receiveShadow = true; office.add(top);
+  for (const [lx, lz] of [[-1.5, -.6], [1.5, -.6], [-1.5, .6], [1.5, .6]]) { const l = new T.Mesh(RB(.14, .92, .14, .03), wood); l.position.set(lx, .46, lz); l.castShadow = true; office.add(l); } }
+function iaTex() { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#F6F3EC'; x.fillRect(0, 0, 512, 512); x.strokeStyle = '#111'; x.lineWidth = 14; x.strokeRect(46, 46, 420, 420);
+  x.fillStyle = '#111'; x.font = '800 250px M'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('IA', 256, 270); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }
+const iaBox = new T.Group(); office.add(iaBox); { const w = P(0xF6F3EC), f = new T.MeshPhysicalMaterial({map: iaTex(), roughness: .35, clearcoat: .6, clearcoatRoughness: .2});
+  const b = new T.Mesh(RB(1.25, 1.25, 1.25, .1), [w, w, w, w, f, w]); b.position.y = .625; b.castShadow = b.receiveShadow = true; iaBox.add(b); }
+const iaLed = new T.Mesh(new T.SphereGeometry(.11, 20, 14), new T.MeshStandardMaterial({color: 0xd23b2f, emissive: 0xd23b2f, emissiveIntensity: 1.2})); iaLed.position.set(.42, 1.3, .42); iaBox.add(iaLed);
+const iaBand = new T.Mesh(RB(1.29, .2, 1.29, .04), P(0xD97757)); iaBand.position.y = .28; iaBand.castShadow = true; iaBox.add(iaBand);
+const iaPlug = new T.Mesh(RB(.46, .4, .5, .08), P(0xD97757)); iaPlug.castShadow = true; office.add(iaPlug);
+const TM = [fig(-2.75, .35, '#C68A5E', 0x3f5f4a, 0x2d3a4f, 'long', 0x1a1210, false, office, 'gola,barra'), fig(3.0, -.1, '#5A3A22', 0xE8E2D6, 0x4a4036, 'cap', 0x0e0a08, false, office, 'bolso')];
+TM[0].g.rotation.y = .45; TM[1].g.rotation.y = -.45;
+const ENGO = fig(0, 0, '#8D5524', 0x2b2b2b, 0x3b4656, 'curly', 0x1a1210, true, office, 'cracha');
+// ---------- três caminhos (isométrico)
+const roads = new T.Group(); s.add(roads); roads.visible = false;
+{ const pl = new T.Mesh(new T.BoxGeometry(9, .5, 6), M(0xEDE7DA)); pl.position.y = -.25; pl.receiveShadow = pl.castShadow = true; roads.add(pl); }
+const PADS = [[-3.2, -1.9, 0x2b2b2b], [-3.5, .35, 0x6d7b8a], [-2.5, 2.2, 0x3f5f4a]], GOAL = new T.Vector3(2.5, 0, -.1);
+const padM = PADS.map(([x, z, c]) => { const m = new T.Mesh(RB(1.35, .32, 1.05, .08), M(c)); m.position.set(x, .16, z); m.castShadow = m.receiveShadow = true; roads.add(m); return m; });
+const pod = new T.Mesh(RB(2.2, .6, 2.2, .1), M(0xD97757)); pod.position.set(GOAL.x, .3, GOAL.z); pod.castShadow = pod.receiveShadow = true; roads.add(pod);
+{ const pole = new T.Mesh(new T.CylinderGeometry(.04, .04, 1.7, 10), M(0x111111)); pole.position.set(GOAL.x + .8, 1.45, GOAL.z - .8); pole.castShadow = true; const fl = new T.Mesh(new T.BoxGeometry(.6, .36, .04), M(0x111111)); fl.position.set(GOAL.x + 1.1, 2.1, GOAL.z - .8); fl.castShadow = true; roads.add(pole, fl); }
+const RPATH = PADS.map(([x, z], k) => new T.CatmullRomCurve3([new T.Vector3(x + .5, 0, z), new T.Vector3((x + GOAL.x) / 2, 0, z * .7 + (k - 1) * .3), new T.Vector3(GOAL.x - 1.3, 0, GOAL.z + (k - 1) * .55)]));
+RPATH.forEach(pth => { for (let k = 1; k <= 12; k++) { const p = pth.getPoint(k / 13); const d = new T.Mesh(new T.CylinderGeometry(.055, .055, .02, 12), M(0x111111)); d.position.set(p.x, .01, p.z); roads.add(d); } });
+const WK = [fig(0, 0, '#F1C9A5', 0x2b2b2b, 0x3b4656, 'cap', 0x2a1a10, true, roads, 'ziper'), fig(0, 0, '#5A3A22', 0x6d7b8a, 0x2d2d2d, 'long', 0x0e0a08, true, roads, 'bolso'), fig(0, 0, '#C68A5E', 0x3f5f4a, 0x4a4036, 'bun', 0x1a1210, true, roads, 'gola')];
+WK.forEach(f => f.g.scale.setScalar(.36));
+const walkPose = (f, ph, on) => { f.legs.forEach((L, k) => L.rotation.x = on ? Math.sin(ph + k * Math.PI) * .55 : 0); f.arms.forEach((a, k) => a.rotation.set(on ? -Math.sin(ph + k * Math.PI) * .5 : 0, 0, (k ? 1 : -1) * .12)); };
+const place = (el, v, o, tr = 'translate(-50%,-100%)') => { const [px, py] = proj(v); el.style.left = px + 'px'; el.style.top = py + 'px'; el.style.opacity = o; el.style.transform = tr; };
+{ let h = ''; FIG.forEach((f, k) => { const hi = k === 2; h += `<div class="a cbub" style="left:0;top:0;background:#fff;border:3px solid #111;border-radius:18px;padding:0 18px;font:800 52px/68px M;color:${hi ? '#D97757' : '#111'}">${hi ? '!' : '?'}</div>`; }); $('crowd').innerHTML = h; }
+const cbub = [...document.querySelectorAll('.cbub')];
+// ---------- legenda
+const chunks = D.words.map(ws => { const out = []; let cur = []; ws.forEach((w, j) => { cur.push(j); if (cur.length >= 3 || /[.,:?!]$/.test(w[0])) { out.push(cur); cur = []; } }); if (cur.length) out.push(cur); return out; });
+let lastKey = '';
+function caption(t) {
+  let i = 0; while (i < D.starts.length - 1 && t >= D.starts[i + 1]) i++; const lt = t - D.starts[i], ws = D.words[i];
+  let c = -1; chunks[i].forEach((g, n) => { if (lt >= ws[g[0]][1] - .06) c = n; });
+  const cap = $('cap'); if (c < 0) { cap.innerHTML = ''; lastKey = ''; return; }
+  const g = chunks[i][c], key = i + ':' + c; if (key !== lastKey) { cap.innerHTML = `<div class="chip">${g.map(j => `<span>${ws[j][0].replace(/[,.:]$/, '')}</span>`).join('')}</div>`; lastKey = key; }
+  let cur = 0; g.forEach((j, m) => { if (lt >= ws[j][1] - .04) cur = m; }); [...cap.firstChild.children].forEach((sp, m) => sp.className = m === cur ? 'cur' : m < cur ? 'on' : '');
+}
+const sty = (el, o, tr = '') => { el.style.opacity = o; el.style.transform = tr; };
+window.render = function (t) {
+  let si = 5; SC.forEach((x, k) => { if (x && t >= x[0] && t < x[1]) si = k; });
+  const lt = t - SC[si][0], tin = SC[si][0] === 0 ? 1 : eo(lt / .3);
+  document.querySelectorAll('.scn').forEach((e, k) => { e.style.opacity = k === si ? tin : 0; e.style.transform = k === si ? `scale(${1.04 - .04 * tin})` : ''; });
+  [...$('tabs').children].forEach((d, k) => d.className = k === TABOF[si] ? 'on' : '');
+  const cine = si === 2 || si === 5 || si === 6; chart.visible = si === 0 || si === 10; iso.visible = si === 4; crowd3.visible = si === 2; office.visible = si === 5 || si === 6; roads.visible = si === 8; ground.visible = cine; sun.position.set(6, 14, 8); rim.intensity = 0;
+  if (si === 0) {
+    const g1 = eo((t - T643 + .1) / .5); st1.forEach((m, k) => { const p = cl((t - (Math.min(T643 - .25, S1 + .45) + k * .05)) / .25); m.visible = p > 0; m.position.y = .045 + k * .092 + (1 - eo(p)) * 1.2; });
+    st2.forEach((m, k) => { const p = cl((t - (TMAIS - .1 + k * .022)) / .22); m.visible = p > 0; m.position.y = .045 + k * .092 + (1 - eo(p)) * 1.6; });
+    const q = eio((t - TMAIS + .2) / 1.4), z0 = eio(lt / (T643 - S1));
+    cam.position.set(-3 + 6 * q, 10 + 2 * q, 21 + 4 * q - 2.5 * z0); cam.lookAt(-.6 + .9 * q, .8 + 1.2 * q, 0); cam.updateMatrixWorld(); cam.fov = 30; cam.updateProjectionMatrix();
+    const top2 = .045 + Math.max(0, st2.filter(m => m.visible).length - 1) * .092 + .3;
+    const [x1, y1] = proj(new T.Vector3(-1.2, .7, 0)), [x2, y2] = proj(new T.Vector3(2.12, Math.max(.75, top2 - .35), 0));
+    $('l1').style.left = x1 + 'px'; $('l1').style.top = y1 + 'px'; sty($('l1'), cl((t - T643) / .3), `translate(-50%,-100%) scale(${.7 + .3 * back((t - T643) / .35)})`);
+    $('l2').style.left = x2 + 'px'; $('l2').style.top = y2 + 'px'; $('l2').querySelector('.v').textContent = '+' + Math.round(643 + 4357 * eo((t - TMAIS) / 1.0)).toLocaleString('pt-BR');
+    sty($('l2'), cl((t - TMAIS) / .3), 'translate(0,-50%)');
+    sty($('hook'), 1 - cl((t - T643 + .4) / .4), `translateY(${-cl((t - T643 + .4) / .4) * 40}px)`);
+  }
+  if (si === 1) {
+    [['e1', 0], ['e2', .2], ['e3', .55]].forEach(([id, o]) => sty($(id), cl((lt - o) / .2), `translateX(${(1 - eo((lt - o) / .3)) * 60}px)`));
+    $('eL').style.transform = `scaleX(${eio((lt - .35) / .25)})`; $('eL').style.opacity = 1;
+    sty($('eN'), cl((lt - .7) / .2), 'rotate(-4deg)'); $('eC').querySelector('path').style.strokeDashoffset = 1 - eio((lt - .6) / .4);
+  }
+  if (si === 2) {
+    { const dr = eio(lt / 2.6), tr = eio((t - TNOME + .4) / .8); cam.fov = 30; cam.position.set(-1.2 + 1.4 * dr - .2 * tr, 3.4, 24.6 - 1.4 * dr - .2 * tr); cam.lookAt(-.15 + .15 * dr, 2.45, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); bok.uniforms.focus.value = cam.position.distanceTo(new T.Vector3(0, 1.5, .5)); }
+    FIG.forEach((f, k) => { const p = cl((lt - k * .08) / .45); f.g.visible = p > 0; f.g.position.y = f.y0 + (1 - back(p)) * 1.3; f.g.scale.setScalar(.6 + .4 * eo(p));
+      const hi = k === 2, w = t - TNOME;
+      f.head.rotation.z = hi ? 0 : Math.sin(t * 2.2 + k) * .14; f.head.rotation.y = hi ? Math.sin(t * 3) * .1 : Math.sin(t * 1.5 + k * 2) * .35;
+      if (hi && w > 0) { const u = eio(w / .35); f.arms[1].rotation.z = .18 + u * 2.5; f.g.position.y += Math.max(0, Math.sin(Math.min(w, .5) / .5 * Math.PI)) * .5; }
+      else { const A = f.arms, br = Math.sin(t * 1.6 + k) * .04; A[0].rotation.set(0, 0, -.12); A[1].rotation.set(0, 0, .12);
+        if (k === 0) { A[1].rotation.set(-2.0 + br, 0, -.32); A[0].rotation.set(-.5, 0, .5); f.head.rotation.z = .12; }                       // mão no queixo, pensando
+        if (k === 1) { A[0].rotation.set(0, 0, -2.5 - Math.sin(t * 9) * .09); f.head.rotation.z = -.1; }                                                              // coçando a cabeça
+        if (k === 2) { A[0].rotation.set(0, 0, -.2 - br); A[1].rotation.set(0, 0, .2 + br); }                                              // quem sabe: tranquila
+        if (k === 3) { const sg = Math.max(0, Math.sin(t * 2.4)) * .35; A[0].rotation.set(-.35, 0, -.75 - sg); A[1].rotation.set(-.35, 0, .75 + sg); }   // dando de ombros
+        if (k === 4) { A[0].rotation.set(-1.25, 0, .95); A[1].rotation.set(-1.1, 0, -.95); }                                                // braços cruzados
+      }
+      const [bx, by] = proj(new T.Vector3(f.g.position.x, f.g.position.y + 3.05, f.g.position.z)); const pb = back((t - (TNOME - .5 + k * .08)) / .3);
+      cbub[k].style.left = bx + 'px'; cbub[k].style.top = by + 'px'; cbub[k].style.transform = `translate(-50%,-100%) scale(${Math.max(0.001, pb)})`; });
+  }
+  if (si === 3) {
+    sty($('w1'), cl(lt / .3), `translateY(${(1 - back(lt / .45)) * -120}px)`);
+    [['n1', TFW], ['n2', TDE], ['n3', TEN]].forEach(([id, t0]) => sty($(id), cl((t - t0 + .05) / .15), `translateY(${(1 - back((t - t0 + .05) / .35)) * 50}px)`));
+    sty($('w2'), cl((t - TPT) / .25), `translateY(${(1 - back((t - TPT) / .45)) * 200}px)`); $('hl').style.setProperty('--h', eio((t - TDEN) / .7));
+  }
+  if (si === 4) {
+    const q = eio(lt / 2.2); cam.fov = 22; cam.position.set(27 - 3 * q, 26 - 2.5 * q, 31 - 3.5 * q); cam.lookAt(0, 3.2, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    const gq = eio((lt - .7) / 1.4), p = path.getPoint(gq); guy.position.set(p.x, Math.abs(Math.sin(gq * Math.PI * 6)) * .06, p.z); guy.scale.setScalar(gq >= 1 ? Math.max(.001, 1 - eo((lt - 2.1) / .3)) : 1);
+    bA.scale.y = back(lt / .5); bB.scale.y = back((lt - .15) / .5);
+    const [a1, a2] = proj(new T.Vector3(-2.6, 3.0, .6)), [b1, b2] = proj(new T.Vector3(2.4, 4.0, -.8));
+    $('i1').style.left = a1 + 'px'; $('i1').style.top = a2 + 'px'; $('i2').style.left = b1 + 'px'; $('i2').style.top = b2 + 'px';
+    sty($('i1'), cl((lt - .35) / .25), 'translate(-50%,-100%)'); sty($('i2'), cl((lt - .5) / .25), 'translate(-50%,-100%)');
+  }
+  if (si === 5 || si === 6) { // escritório do cliente
+    const l5 = si === 5 ? lt + .7 : lt + 8; cam.fov = 30; cam.position.set(-.9 + Math.sin(l5 * .22) * 1.4, 3.9, 24.2 - .1 * l5); cam.lookAt(0, 2.05, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); bok.uniforms.focus.value = cam.position.distanceTo(new T.Vector3(0, 1.6, .5));
+    const dp = back(l5 / .45), ad = eio((t - TADA + .1) / .5), sh = si === 5 && t > TINST && t < TSOZ + .5 ? Math.sin(t * 34) * .035 * (1 - cl((t - TINST) / 1.3)) : 0;
+    iaBox.position.set(0, 1.05 + (1 - dp) * 3.2, 0); iaBox.rotation.z = sh; iaBox.rotation.y = -.18 + ad * .18;
+    const blink = ad >= 1 ? 1 : (Math.sin(t * 9) > 0 ? 1.4 : .25); iaLed.material.color.set(ad >= 1 ? 0x35b46a : 0xd23b2f); iaLed.material.emissive.set(ad >= 1 ? 0x35b46a : 0xd23b2f); iaLed.material.emissiveIntensity = blink;
+    iaBand.visible = ad > 0; iaBand.scale.set(1, Math.max(.001, ad), 1); iaPlug.position.set(.82 + (1 - ad) * 3.5, 1.55, 0); iaPlug.visible = t > TADA - .15;
+    TM.forEach((f, k) => { const p = cl((l5 - .15 - k * .1) / .45); f.g.position.y = (1 - back(p)) * 1.3; f.g.scale.setScalar(.6 + .4 * eo(p)); const joy = eio((t - TADA - .35) / .3);
+      f.head.rotation.z = (k ? -1 : 1) * (.1 + Math.sin(t * 1.8 + k) * .05) * (1 - joy); f.head.rotation.y = Math.sin(t * 1.3 + k * 2) * .2;
+      f.arms[0].rotation.set(0, 0, -.12 - joy * (k ? 2.3 : .1)); f.arms[1].rotation.set(k === 0 && joy < .5 ? -2.0 : 0, 0, k === 0 && joy < .5 ? -.32 : .12 + joy * (k ? .1 : 2.3)); f.g.position.y += Math.abs(Math.sin(t * 7)) * .12 * joy; });
+    const en = eio((t - TSEN + .75) / .9), talk = t > TENT - .1 && t < TADA; ENGO.g.visible = si === 6; ENGO.g.position.set(5.7 - 4.2 * en, 0, 1.5); ENGO.g.rotation.y = en < 1 ? -1.1 : -.5; walkPose(ENGO, t * 13, en > 0 && en < 1);
+    if (en >= 1) { ENGO.arms[1].rotation.set(talk ? -1.3 + Math.sin(t * 7) * .25 : 0, 0, .12 + (t > TADA + .3 ? 2.2 : 0)); ENGO.arms[0].rotation.set(talk ? -1.0 + Math.sin(t * 7 + 2) * .25 : 0, 0, -.12); ENGO.head.rotation.y = Math.sin(t * 2) * .2; }
+    if (si === 5) { sty($('o1'), cl((t - TNAO + .1) / .25), `translateY(${(1 - back((t - TNAO + .1) / .4)) * 30}px)`); place($('o2'), new T.Vector3(0, 2.75, 0), cl((t - TSOZ + .1) / .2), `translate(-50%,-100%) scale(${back((t - TSOZ + .1) / .3)})`); }
+    else { [['p1', TSEN], ['p2', TENT], ['p3', TADA]].forEach(([id, t0], k, arr) => { const e = $(id), nx = arr[k + 1] ? arr[k + 1][1] : 1e9; sty(e, cl((lt - k * .12) / .25) * (t >= t0 - .1 ? 1 : .45), `translateX(${(1 - eo((lt - k * .12) / .35)) * 60}px)`); e.className = 'step' + (t >= t0 - .1 && t < nx - .1 ? ' on' : ''); });
+      place($('o3'), new T.Vector3(0, 3.6, 0), cl((t - TADA - .45) / .2), `translate(-50%,-100%) scale(${back((t - TADA - .45) / .3)})`); }
+  }
+  if (si === 7) { // metade + metade
+    $('h1').style.transform = `translateX(${(1 - back((t - TM1) / .45)) * -340}px)`; $('h1').style.opacity = cl((t - TM1) / .15);
+    $('h2').style.transform = `translateX(${(1 - back((t - TM2) / .45)) * 340}px)`; $('h2').style.opacity = cl((t - TM2) / .15);
+    sty($('t0'), cl(lt / .2), `rotate(-2deg) scale(${.8 + .2 * back(lt / .4)})`); $('h0').style.opacity = cl(lt / .25) * (1 - cl((t - TM2 - .2) / .2)); $('h0').setAttribute('transform', `rotate(${t * 14} 420 340)`);
+    sty($('t1'), cl((t - TM1 - .1) / .2)); sty($('t2'), cl((t - TM2 - .1) / .2));
+    sty($('c1'), cl((t - TPRO + .1) / .2), `translateY(${(1 - back((t - TPRO + .1) / .4)) * 50}px)`); const code = 'def adaptar(ia, caso):\n  ia.aprende(caso)\n  return ia'; const n = Math.floor(cl((t - TPRO) / 1.3) * code.length); $('cd').innerHTML = code.slice(0, n).replace(/\n/g, '<br>').replace(/  /g, '&nbsp;&nbsp;') + (n < code.length ? '▌' : '');
+    sty($('q1'), cl((t - TCONV + .05) / .15), `scale(${back((t - TCONV + .05) / .3)})`); sty($('q2'), cl((t - TCONV - .4) / .15), `scale(${back((t - TCONV - .4) / .3)})`);
+  }
+  if (si === 8) { // três caminhos
+    const q = eio(lt / 2.6); cam.fov = 22; cam.position.set(27 - 3 * q, 26 - 2.5 * q, 31 - 3.5 * q); cam.lookAt(0, 3.0, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    [TSW, TDAD - .15, TCONS - .15].forEach((t0, k) => { const g = eio((t - t0 - .25) / 1.25), p = RPATH[k].getPoint(g), d = RPATH[k].getTangent(Math.min(.999, g)), f = WK[k], up = back((lt - .1 - k * .15) / .4);
+      padM[k].visible = lt > .1 + k * .15; padM[k].scale.y = Math.max(.001, up); padM[k].position.y = .16 * Math.max(.001, up); f.g.visible = t > t0 + .1; f.g.position.set(p.x, g <= 0 ? .32 : (g >= 1 ? .6 : Math.abs(Math.sin(g * 20)) * .04), p.z); if (g >= 1) f.g.position.set(GOAL.x - .55 + k * .12, .6, GOAL.z + (k - 1) * .62);
+      f.g.rotation.y = g >= 1 ? .5 : Math.atan2(d.x, d.z); walkPose(f, g * 26, g > 0 && g < 1); if (g >= 1) f.arms[1].rotation.z = .12 + eio((t - t0 - 1.5) / .3) * 2.2;
+      place($('r' + (k + 1)), new T.Vector3(PADS[k][0] - .2 + (k === 2 ? .9 : 0), .75, PADS[k][1]), cl((t - t0) / .2) * (1 - .0 * g), `translate(-50%,-100%) scale(${back((t - t0) / .3)})`); });
+    pod.scale.y = back(lt / .5); place($('r4'), new T.Vector3(GOAL.x + .2, 3.1, GOAL.z), cl((lt - .3) / .25));
+  }
+  if (si === 9) { sty($('v1'), cl(lt / .25), `translateY(${(1 - back(lt / .45)) * 160}px)`); sty($('k1'), cl((t - TREM + .1) / .15), `scale(${back((t - TREM + .1) / .3)})`); const kb = cl((t - TBRA + .25) / .15); sty($('k2'), cl((t - TREM - .25) / .15), `scale(${back((t - TREM - .25) / .3)})`); $('k2').style.background = kb > 0 ? '#D97757' : '#fff'; }
+  if (si === 10) { // cuidado com o número
+    st1.forEach((m, k) => { m.visible = true; m.position.y = .045 + k * .092; }); st2.forEach((m, k) => { m.visible = true; m.position.y = .045 + k * .092; m.position.z = 0; });
+    const q = eio(lt / 3); cam.fov = 30; cam.position.set(3.2 - 2.2 * q, 11.5, 25.5 - 1.2 * q); cam.lookAt(.2, 2.2, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    sty($('w0'), cl(lt / .2), `scale(${back(lt / .35)}) rotate(-2deg)`); place($('l1b'), new T.Vector3(-1.2, .7, 0), 1); place($('l2b'), new T.Vector3(2.12, 3.9, 0), 1, 'translate(0,-50%)');
+    place($('nA'), new T.Vector3(.9, 5.15, 0), cl((t - TFORA + .15) / .2), `translate(-50%,-100%) scale(${back((t - TFORA + .15) / .3)})`); place($('nB'), new T.Vector3(-1.5, 1.9, 0), cl((t - TPEQ) / .2), `translate(-50%,-100%) scale(${back((t - TPEQ) / .3)})`);
+  }
+  if (si === 11) { // os dois juntos = raro
+    const j = eio((t - TJUN + .15) / .6), ax = 250 + 80 * j, bx2 = 590 - 80 * j, inA = back((t - TPG) / .4), inB = back((t - TCV) / .4);
+    ['vA', 'vA2', 'vA3'].forEach(id => { $(id).setAttribute('cx', ax); $(id).setAttribute('r', 215 * Math.max(.001, inA)); }); ['vB', 'vI', 'vB3'].forEach(id => { $(id).setAttribute('cx', bx2); $(id).setAttribute('r', 215 * Math.max(.001, inB)); });
+    $('vI').setAttribute('opacity', cl((t - TJUN - .2) / .3)); $('g1').style.left = (ax - 150 - 70 * j) + 'px'; $('g2').style.left = (bx2 - 150 + 70 * j) + 'px'; sty($('g1'), cl((t - TPG) / .2)); sty($('g2'), cl((t - TCV) / .2));
+    sty($('g0'), cl(lt / .2), `rotate(-2deg) scale(${.8 + .2 * back(lt / .4)})`); $('d1').style.opacity = cl(lt / .25) * (1 - cl((t - TPG) / .25)); $('d2').style.opacity = cl((lt - .15) / .25) * (1 - cl((t - TCV) / .25)); $('d1').setAttribute('transform', `rotate(${t * 14} 250 420)`); $('d2').setAttribute('transform', `rotate(${-t * 14} 590 420)`);
+    sty($('g3'), cl((t - TRARO + .1) / .15), `scale(${back((t - TRARO + .1) / .35)})`); sty($('g4'), cl((t - TJUN) / .2), 'rotate(-3deg)');
+  }
+  if (si === 12) { sty($('y1'), cl(lt / .2), `scale(${.9 + .1 * back(lt / .35)})`); const w = 'CARREIRA'; $('y1t').textContent = w.slice(0, Math.floor(cl((t - TCAR + .05) / .45) * w.length));
+    sty($('y2'), cl((t - TMAPA + .15) / .2), `translateY(${(1 - back((t - TMAPA + .15) / .45)) * 180}px)`); }
+  { // robozinho atuando dentro de cada cena
+    const hits = [T643, TMIL, TNOME, TEN, TCLI, TINST, TSOZ, TADA + .2, TPRO, TCONV, TREM, TBRA, TPEQ, TRARO, TCAR, TMAPA]; let sq = 0; hits.forEach(h => { const d = t - h; if (d > 0 && d < .6) sq = Math.max(sq, Math.sin(d / .6 * Math.PI)); });
+    const ov = DOMSC.has(si); BW.R.visible = !ov; $('cl').style.opacity = ov ? 1 : 0; guy.visible = false;
+    const S = .42, FOOT = .54;
+    if (si === 0) { BW.R.scale.setScalar(S);
+      const n = st2.filter(m => m.visible).length, top = n ? .045 + (n - 1) * .092 + .045 : 0, cm = eio((t - TMAIS + .05) / .35);
+      const x = 1.2 * cm, y = (n ? top * cm : 0) + Math.sin(cm * Math.PI) * .6;
+      BW.R.position.set(x, y + FOOT * S, .45 * (1 - cm)); BW.R.rotation.y = -.25 + Math.sin(t * 1.3) * .15;
+      poseBot(BW, t, {walk: t < .5 || (cm > 0 && cm < 1), hop: sq * .5, armL: sq * 1.6 + (t > TMIL ? .9 : 0), armR: sq * 1.6 + (t > TMIL ? .9 : 0)});
+      if (t < .5) BW.R.position.x = -2.4 + 2.4 * eo(t / .5);
+    }
+    if (si === 2) { BW.R.scale.setScalar(S * 1.15); const p = cl((lt - .45) / .4);
+      BW.R.position.set(1.0, FOOT * S * .9 + (1 - back(p)) * 4, 1.25); BW.R.rotation.y = -.7;
+      poseBot(BW, t, {hop: sq * .6, armR: t > TNOME ? 2.2 : .2, armL: sq});
+    }
+    if (si === 4) { BW.R.scale.setScalar(.48); const gq = eio((lt - .7) / 1.4), p = path.getPoint(gq), d = path.getTangent(Math.min(.999, gq));
+      BW.R.position.set(p.x, FOOT * .48, p.z); BW.R.rotation.y = Math.atan2(d.x, d.z); BW.R.scale.setScalar(.48 * (gq >= 1 ? Math.max(.001, 1 - eo((lt - 2.1) / .3)) : 1));
+      poseBot(BW, t, {walk: gq > 0 && gq < 1, hop: sq * .4, armL: sq, armR: sq});
+    }
+    if (si === 5 || si === 6) { const l5b = si === 5 ? lt + .7 : lt + 8, ad = eio((t - TADA + .05) / .45), sx = S * 1.2; BW.R.scale.setScalar(sx); const p = cl((l5b - .5) / .4);
+      BW.R.position.set(-1.15 + 1.15 * ad, FOOT * sx + (1 - back(p)) * 4 + ad * 2.32 + Math.sin(ad * Math.PI) * .9, 1.55 - 1.55 * ad); BW.R.rotation.y = .35 - .35 * ad + Math.sin(t * 1.4) * .12;
+      poseBot(BW, t, {walk: ad > 0 && ad < 1, hop: sq * .5, armR: ad >= 1 ? 2.2 : (t > TINST && t < TNAO ? 1.6 + Math.sin(t * 12) * .3 : sq), armL: ad >= 1 ? 2.2 : (t > TSOZ ? .9 : 0)}); }
+    if (si === 8) { BW.R.scale.setScalar(.5); BW.R.position.set(GOAL.x + .45, .6 + FOOT * .5, GOAL.z + .5); BW.R.rotation.y = -.5 + Math.sin(t * 1.5) * .2; poseBot(BW, t, {hop: sq * .4 + Math.max(0, Math.sin(t * 5)) * .08, armL: 1.8 + Math.sin(t * 8) * .4, armR: .3}); }
+    if (si === 10) { BW.R.scale.setScalar(S); BW.R.position.set(-.25, FOOT * S, .8); BW.R.rotation.y = -.5; poseBot(BW, t, {hop: sq * .5, armL: t > TPEQ ? 1.5 + Math.sin(t * 9) * .2 : 0, armR: t > TFORA - .1 && t < TPEQ ? 2.2 : 0}); }
+    let ox = 0, oy = 0, ry = -.35, oo = {};
+    if (si === 7) { const a = eo(lt / .35); ox = (1 - a) * 380; oy = 70; ry = -.5; oo = {walk: lt < .35, hop: sq * .5, armL: t > TPRO && t < TCONV ? 1.2 + Math.sin(t * 16) * .3 : sq, armR: t > TPRO && t < TCONV ? 1.2 + Math.sin(t * 16 + 2) * .3 : (t > TCONV ? 2.1 : sq)}; }
+    if (si === 9) { const a = eo(lt / .35); ox = (1 - a) * 380 - 40; oy = -120; ry = -.6; oo = {walk: lt < .35, hop: sq * .6, armL: t > TREM ? 2.0 : 0, armR: sq}; }
+    if (si === 11) { const a = eo(lt / .35); ox = (1 - a) * 380; oy = 70; ry = -.5; oo = {walk: lt < .35, hop: sq * .7, armL: t > TRARO ? 2.2 : sq, armR: t > TRARO ? 2.2 : sq}; }
+    if (si === 12) { const a = eo(lt / .35); ox = (1 - a) * 380; oy = -60; ry = -.4; oo = {walk: lt < .35, hop: sq * .7 + Math.max(0, Math.sin(t * 6)) * .1, armL: 2.0 + Math.sin(t * 9) * .3, armR: 2.0 + Math.sin(t * 9 + 1) * .3}; }
+    if (si === 1) { const a = eo(lt / .35); ox = -145 + (1 - a) * 420; oy = -165; ry = -.5; oo = {walk: lt < .35, armR: lt > .35 ? 2.3 + Math.sin(t * 10) * .2 : 0}; }
+    if (si === 3) { const ain = eo(lt / .4), p = eio((t - TPT + .05) / .45);
+      ox = -75 + (1 - ain) * 380 + p * 30; oy = -365 + p * 100 - Math.sin(p * Math.PI) * 170; ry = -.4 + p * .2;
+      const hl = cl((t - TDEN) / .8); oo = {walk: lt < .4, hop: 0, armL: hl > 0 && hl < 1 ? 1.4 + Math.sin(t * 14) * .3 : sq, armR: hl > 0 && hl < 1 ? 1.4 + Math.sin(t * 14 + 2) * .3 : (t > TEN - .1 && t < TEN + .6 ? 2.2 : sq)}; }
+    $('cl').style.transform = `translate(${ox}px,${oy}px)`; BOTo.R.rotation.y = ry + Math.sin(t * 1.2) * .1; poseBot(BOTo, t, oo); r2.render(s2, c2);
+    const b = $('clb'); b.textContent = '!'; b.style.transform = `scale(${(si === 3 && t > TEN - .1 && t < TEN + .9) ? back((t - TEN + .1) / .3) : 0})`; }
+  sun.castShadow = !cine; $('gl').style.filter = cine ? 'brightness(1.017)' : ''; rim.intensity = cine ? 2.4 : 0; key2.intensity = cine ? 110 : 0; sun.intensity = cine ? .8 : 2.6; s.environmentIntensity = cine ? .32 : 0; hemi.intensity = cine ? .8 : 1.1; r.toneMapping = cine ? T.NeutralToneMapping : T.ACESFilmicToneMapping; s.background.set(cine ? '#FFFDF8' : '#F4F2ED');
+  if (cine) comp.render(); else r.render(s, cam); caption(t);
+};
+[[T643, 'tap'], [TMAIS, 'tick'], [TMIL, 'stamp'], [TMIL + .5, 'tap'], [TNOME, 'tap'], [TFW, 'tick'], [TDE, 'tick'], [TEN, 'tick'], [TPT, 'tap'], [TCLI + .4, 'flip'], [.05, 'stamp'], [TINST, 'tap'], [TSOZ, 'tap'], [TSEN, 'tick'], [TENT, 'tick'], [TADA, 'tick'], [TADA + .5, 'stamp'], [TM1, 'tap'], [TM2, 'tap'], [TCONV, 'tick'], [TSW + .1, 'tick'], [TDAD - .1, 'tick'], [TCONS - .1, 'tick'], [TREM, 'tap'], [TBRA - .2, 'tick'], [SC[10][0] + .1, 'stamp'], [TFORA, 'tick'], [TPEQ, 'tick'], [TJUN, 'slide'], [TRARO, 'stamp'], [TCAR, 'tick'], [TMAPA, 'tap']].forEach(([t, k]) => SFX.push([t, k, k === 'stamp' ? .9 : .7]));
+SFX.sort((a, b) => a[0] - b[0]);
+await document.fonts.ready; await Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(rr => { im.onload = im.onerror = rr; })));
+render(0); window.ready = true;
+</script></body></html>

@@ -1,0 +1,8 @@
+window.SPEC = {tabs: ['GANCHO', 'O ERRO', 'A RESPOSTA', 'SEM IA', 'O ROTEIRO'], scenes: [
+ {type: 'people', i: 0, tab: 0, kick: 'NA ENTREVISTA · CENA ILUSTRATIVA', title: 'Como você usa IA<br>no trabalho?', titleAdd: {html: 'Pior resposta: "pra tudo".', at: 'pior'},
+  figs: [{x: -1.6, pose: 'talk', hair: 'bun', shirt: 0xD97757, det: 'barra', skin: '#C68A5E', ry: .4, bub: 'uso pra tudo', bubAt: 'uso', bubHi: true}, {x: 1.5, pose: 'cross', hair: 'long', shirt: 0x2b2b2b, det: 'cracha', skin: '#5A3A22', ry: -.4, bub: 'como você usa IA?', bubAt: 'como'}], bot: {x: 0, z: 2.4}},
+ {type: 'paper', i: 1, tab: 1, label: 'O QUE ISSO PASSA', head: 'pra quem está ouvindo', rows: [{t: 'Parece que não confere nada', mark: 'x', at: 'confere'}, {t: 'A resposta boa tem três partes', mark: '3', or: true, at: 'tres'}]},
+ {type: 'people', i: 2, tab: 2, kick: 'A RESPOSTA EM TRÊS PARTES', steps: [{t: 'Uma tarefa específica', at: 'Primeira:'}, {t: 'Como você confere', at: 'Segunda:', ai: 3}, {t: 'O que mudou', at: 'Terceira:', ai: 4}],
+  figs: [{x: -1.9, pose: 'talk', hair: 'bun', shirt: 0xD97757, det: 'barra', skin: '#C68A5E', ry: .4, happy: true}, {x: 1.9, pose: 'think', hair: 'long', shirt: 0x2b2b2b, det: 'cracha', skin: '#5A3A22', ry: -.4}], bot: {x: 0, z: 2.4}},
+ {type: 'card', i: 5, tab: 3, kick: 'E SE A EMPRESA NÃO LIBERA?', title: 'Diga a <span class="or">verdade</span>', cardHead: 'NA ENTREVISTA', cardDate: 'RESPOSTA', cardTitle: 'Lá não é liberado. Nos meus estudos, eu faço assim:', chips: [{t: 'mentir aqui custa caro', or: true, at: 'Mentir'}]},
+ {type: 'cta', i: 6, tab: 4, word: 'CARREIRA', gift: 'O roteiro dessa resposta', giftAt: 'roteiro'}]};
