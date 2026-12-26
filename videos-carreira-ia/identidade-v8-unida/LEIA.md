@@ -106,3 +106,6 @@ Em videos/: EP05-anthropic-g3, EPc01..c05-g3, EPm01..m04-g3, EPp01..p03-g3 (mp4 
 
 ## 24/12 15h10 · PC: série n01-n05 renderizada na GPU
 Em videos/: EPn01..n05 (mp4 + 720p + folha). Specs da nuvem sem mudança. Total pronto no padrão: 24 vídeos. PC aguardando próximas narrações.
+
+## 25/12 23h40 BRT · publicação só em janeiro/2027 (Jorge)
+Todos os vídeos saem só em jan/2027. Conferência de datas nos 24 curtos: só o EP03 precisava de troca na tela. No gráfico do Brasil, os rótulos "1 ANO ANTES" / "HOJE" viraram "2024" / "2025" (specs/03-agentes-g3.js). PC: re-renderizar só o EP03 (mesma narração). EP05 (736 vagas, "consultado em 24/12/2026") fica como está até o Jorge decidir se reconta perto da data.

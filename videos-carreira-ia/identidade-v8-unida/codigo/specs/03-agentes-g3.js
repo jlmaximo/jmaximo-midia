@@ -24,5 +24,5 @@ window.SPEC = {tabs: ['GANCHO', 'O CARGO', 'O TRABALHO', 'O PERFIL', 'O RECADO']
   lines: [{t: 'Vem de engenharia de software', at: 'software'}, {t: 'ou de dados', at: 'dados.'}], chips: [{t: 'paga acima da média das vagas de IA', at: 'acima', or: true}], src: 'Fonte: Lightcast, ago/2026 · mediana anunciada · EUA'},
  {type: 'chart', i: 6, tab: 4, hook: '<i>Cuidado</i><br>com o número', bars: [{v: '86 mil', k: 'VAGAS EM 1 ANO', n: 40, at: 'Cuidado'}],
   notes: [{t: 'É dado de fora', small: 'ATENÇÃO', at: 'fora.', x: 1.9, y: 2.2}], src: SRC_AG},
- {type: 'chart', i: 6, from: 'Mas', tab: 4, hook: 'No Brasil: vagas<br>que pedem <i>IA</i>', bars: [{v: '1,1%', k: '1 ANO ANTES', n: 5, at: 'fatia'}, {v: '3,6%', k: 'HOJE', n: 16, or: true, at: 'triplicou', side: true}], src: SRC_BR},
+ {type: 'chart', i: 6, from: 'Mas', tab: 4, hook: 'No Brasil: vagas<br>que pedem <i>IA</i>', bars: [{v: '1,1%', k: '2024', n: 5, at: 'fatia'}, {v: '3,6%', k: '2025', n: 16, or: true, at: 'triplicou', side: true}], src: SRC_BR},
  {type: 'cta', i: 7, tab: 4, word: 'CARREIRA', gift: 'O mapa do que estudar pra esse cargo', giftAt: 'mapa'}]};
