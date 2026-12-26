@@ -109,3 +109,4 @@ Em videos/: EPn01..n05 (mp4 + 720p + folha). Specs da nuvem sem mudança. Total 
 
 ## 25/12 23h40 BRT · publicação só em janeiro/2027 (Jorge)
 Todos os vídeos saem só em jan/2027. Conferência de datas nos 24 curtos: só o EP03 precisava de troca na tela. No gráfico do Brasil, os rótulos "1 ANO ANTES" / "HOJE" viraram "2024" / "2025" (specs/03-agentes-g3.js). PC: re-renderizar só o EP03 (mesma narração). EP05 (736 vagas, "consultado em 24/12/2026") fica como está até o Jorge decidir se reconta perto da data.
+- 26/12 00h50 BRT: EP03 já refeito na nuvem (só o trecho do gráfico Brasil, quadros 1326-1497, emendado no render da GPU com o mesmo áudio). PC: NÃO precisa re-renderizar o EP03.
