@@ -17,8 +17,8 @@ usando só as APIs oficiais das redes e o GitHub Actions (grátis).
 | Rede | O que o agente faz | Limite |
 |---|---|---|
 | Instagram | Publica Reel, imagem e carrossel de verdade | 100 posts por dia pela API |
-| YouTube | Sobe o Short | Sem auditoria do Google, sobe **privado**; você troca pra público no app do YouTube Studio (1 toque). A auditoria é grátis e tira essa trava. |
-| TikTok | Manda o vídeo como **rascunho** pra caixa de entrada do app | Você abre o TikTok, cola a legenda e publica. Máx 5 rascunhos por dia. Postagem direta sem auditoria só sai privada. |
+| YouTube | Publica o Short, público e no horário | Até a auditoria do Google sair (grátis, pedida por nós), passa pela API oficial do Buffer. Depois, `YT_AUDITADO=1` e vai direto pela nossa API. |
+| TikTok | Publica o vídeo, público e no horário | O TikTok não aprova app de uso pessoal, então passa pela API oficial do Buffer (plano grátis: 3 canais, fila de 10 por canal, sem limite por mês). O agente só manda pro Buffer o que sai nas próximas 48h, então a fila nunca enche com até 3 posts por dia. |
 | LinkedIn | Publica texto (com link) no seu perfil | Grátis pelo produto "Share on LinkedIn". Continua valendo a revisão de conflito com a Salesforce. |
 
 ## Configuração (uma vez por rede)
@@ -43,6 +43,11 @@ As chaves vão em **Settings → Secrets and variables → Actions** do reposit�
 1. Em developers.tiktok.com crie um app, adicione "Content Posting API" (escopo `video.upload`) e "Login Kit"
    com `video.list` para as métricas.
 2. Autorize a sua própria conta e guarde o refresh token (vale 365 dias).
+
+### Buffer, ponte do TikTok e do YouTube (`BUFFER_API_KEY`, `BUFFER_ORG_ID`, `BUFFER_CANAL_TIKTOK`, `BUFFER_CANAL_YOUTUBE`)
+1. Crie conta grátis em buffer.com e conecte o TikTok @jmaximo_ia e o canal do YouTube.
+2. Em publish.buffer.com/settings/api crie uma API key com `posts:write`, `assets:write` e `assets:read`.
+3. Os ids da organização e dos canais saem de `account { organizations { id } }` e `channels(input:{organizationId})`.
 
 ### LinkedIn (`LI_TOKEN`, `LI_PERSON_ID`)
 1. Em linkedin.com/developers crie um app e adicione "Share on LinkedIn" e "Sign In with LinkedIn using OpenID Connect".

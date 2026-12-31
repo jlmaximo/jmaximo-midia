@@ -8,10 +8,11 @@ Lê os posts da pasta fila/ (um .json por post), e publica nas redes os que:
 
 Redes:
   instagram  -> Reels / imagem / carrossel pela API oficial (Graph API). Publica de verdade.
-  youtube    -> Shorts pela YouTube Data API. Sem auditoria do Google o vídeo sobe PRIVADO;
-                o Jorge troca para público no app (ou pedimos a auditoria, que é grátis).
-  tiktok     -> Envia o vídeo como RASCUNHO para a caixa de entrada do TikTok; o Jorge
-                abre o app e toca em publicar. (Postagem direta sem auditoria só sai privada.)
+  youtube    -> Shorts. Até a auditoria do Google sair (grátis), vai pelo Buffer e sai público.
+                Com YT_AUDITADO=1 passa a ir direto pela nossa API (YouTube Data API).
+  tiktok     -> O TikTok não aprova app de uso pessoal, então vai pela API oficial do Buffer
+                (plano grátis), agendado no horário certo e publicado sozinho. Sem Buffer
+                configurado, cai no modo rascunho na caixa de entrada do app.
   linkedin   -> Post com texto (e link) no perfil pessoal pela API "Share on LinkedIn".
 
 Sem as credenciais de uma rede, aquela rede fica em modo simulação (só registra o que faria).
@@ -240,6 +241,81 @@ def linkedin(post, cfg):
     return {"id": r.headers.get("x-restli-id")}
 
 
+# ---------------------------------------------------------------- Ponte Buffer (TikTok e YouTube)
+# O TikTok não aprova app de uso pessoal e o YouTube trava em privado até a auditoria.
+# Enquanto isso, essas redes passam pela API oficial do Buffer (plano grátis: 3 canais,
+# fila de 10 posts por canal, sem limite por mês). O agente só manda para o Buffer o que
+# vai sair nas próximas BUFFER_JANELA_H horas, para a fila nunca passar de 10.
+BUFFER_API = "https://api.buffer.com"
+BUFFER_UP = "https://uploads.buffer.com/uploads/url"
+
+
+def via_buffer(rede, cfg):
+    if rede == "youtube" and cfg.get("YT_AUDITADO") == "1":
+        return False  # auditoria aprovada: YouTube direto pela nossa API
+    return bool(cfg.get("BUFFER_API_KEY") and cfg.get(f"BUFFER_CANAL_{rede.upper()}"))
+
+
+def buffer_gql(cfg, query, variables=None):
+    r = requests.post(BUFFER_API, json={"query": query, "variables": variables or {}},
+                      headers={"Authorization": f"Bearer {cfg['BUFFER_API_KEY']}"}, timeout=60)
+    r.raise_for_status()
+    j = r.json()
+    if j.get("errors"):
+        raise RuntimeError(f"buffer: {j['errors']}")
+    return j["data"]
+
+
+def buffer_video(post, cfg):
+    """Sobe o vídeo no Buffer a partir do link público e devolve o id do asset (reaproveita entre redes)."""
+    if post.get("_buffer_asset"):
+        return post["_buffer_asset"]
+    nome = post["midia"].rsplit("/", 1)[-1] or "video.mp4"
+    r = requests.post(BUFFER_UP, json={"url": post["midia"], "metadata": {
+        "filename": nome, "organizationId": cfg["BUFFER_ORG_ID"]}},
+        headers={"Authorization": f"Bearer {cfg['BUFFER_API_KEY']}", "Prefer": "wait=60"}, timeout=120)
+    r.raise_for_status()
+    asset = r.json()
+    espera = 5
+    while asset.get("status") == "processing":
+        time.sleep(espera)
+        espera = min(espera * 2, 60)
+        d = buffer_gql(cfg, "query($ids:[String!]!){assets(input:{ids:$ids}){edges{node{id status}}}}",
+                       {"ids": [asset["id"]]})
+        asset = d["assets"]["edges"][0]["node"]
+    if asset.get("status") != "ready":
+        raise RuntimeError(f"buffer não aceitou o vídeo: {asset}")
+    post["_buffer_asset"] = asset["id"]
+    return asset["id"]
+
+
+def buffer(rede, post, cfg):
+    dados = post["redes"][rede]
+    asset = buffer_video(post, cfg)
+    entrada = {
+        "channelId": cfg[f"BUFFER_CANAL_{rede.upper()}"],
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": horario(post).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+        "assets": [{"video": {"id": asset}}],
+    }
+    if rede == "youtube":
+        entrada["text"] = dados.get("descricao", "")
+        entrada["metadata"] = {"youtube": {
+            "title": dados["titulo"], "categoryId": dados.get("categoria", "27"),
+            "type": "short", "privacy": "public", "madeForKids": False,
+            "isAiGenerated": bool(dados.get("conteudo_sintetico", True))}}
+    else:
+        entrada["text"] = dados.get("legenda", "")
+    q = """mutation($input: CreatePostInput!){ createPost(input:$input){
+             ... on PostActionSuccess { post { id dueAt } }
+             ... on MutationError { message } } }"""
+    res = buffer_gql(cfg, q, {"input": entrada})["createPost"]
+    if "post" not in res:
+        raise RuntimeError(f"buffer recusou: {res.get('message')}")
+    return {"via": "buffer", "buffer_post": res["post"]["id"], "sai_em": res["post"]["dueAt"]}
+
+
 REDES = {
     "instagram": (instagram, ["IG_TOKEN", "IG_USER_ID"]),
     "youtube": (youtube, ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"]),
@@ -269,8 +345,6 @@ def main():
         nome = arq.stem
         if not post.get("aprovado"):
             continue
-        if horario(post) > agora:
-            continue
         erros = validar(post)
         if erros:
             log(f"[{nome}] NÃO publicado, corrigir:", "; ".join(erros))
@@ -281,6 +355,13 @@ def main():
             if rede in feito and feito[rede].get("ok"):
                 continue
             func, chaves = REDES[rede]
+            if via_buffer(rede, cfg):
+                janela = float(cfg.get("BUFFER_JANELA_H", "48"))
+                if (horario(post) - agora).total_seconds() > janela * 3600:
+                    continue  # ainda longe; não ocupa a fila do Buffer
+                func, chaves = (lambda p, c, r=rede: buffer(r, p, c)), ["BUFFER_API_KEY", "BUFFER_ORG_ID"]
+            elif horario(post) > agora:
+                continue
             if args.simular or not all(cfg.get(k) for k in chaves):
                 log(f"[{nome}] {rede}: SIMULADO (sem credencial ou --simular)")
                 continue
