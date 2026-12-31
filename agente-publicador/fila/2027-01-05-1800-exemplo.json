@@ -1,0 +1,11 @@
+{
+  "_comentario": "Exemplo. Um arquivo por post. Só sai se aprovado=true (o Jorge aprova). horario no fuso de São Paulo.",
+  "aprovado": false,
+  "horario": "2027-01-05T18:00",
+  "midia": "https://raw.githubusercontent.com/jlmaximo/jmaximo-midia/main/er/02.mp4",
+  "redes": {
+    "instagram": {"legenda": "Legenda do Reel aqui. #ia #carreira"},
+    "youtube": {"titulo": "Título do Short #shorts", "descricao": "Descrição sem os sinais de menor e maior.", "tags": ["ia", "carreira"]},
+    "tiktok": {"legenda": "Legenda do TikTok (vai pro rascunho; você cola ao publicar)"}
+  }
+}

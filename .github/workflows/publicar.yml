@@ -1,0 +1,37 @@
+name: Agente publicador
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # a cada 15 min (o GitHub pode atrasar alguns minutos)
+  workflow_dispatch: {}
+concurrency: { group: publicador, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Publicar o que estiver na hora
+        working-directory: agente-publicador
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          LI_TOKEN: ${{ secrets.LI_TOKEN }}
+          LI_PERSON_ID: ${{ secrets.LI_PERSON_ID }}
+        run: python publicar.py
+      - name: Guardar o que já saiu
+        if: always()
+        run: |
+          git config user.name "agente-publicador"
+          git config user.email "agente-publicador@users.noreply.github.com"
+          git add agente-publicador/estado
+          git diff --cached --quiet || (git commit -m "agente: estado da publicação" && git push)
