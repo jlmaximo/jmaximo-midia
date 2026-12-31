@@ -8,8 +8,8 @@ Lê os posts da pasta fila/ (um .json por post), e publica nas redes os que:
 
 Redes:
   instagram  -> Reels / imagem / carrossel pela API oficial (Graph API). Publica de verdade.
-  youtube    -> Shorts. Até a auditoria do Google sair (grátis), vai pelo Buffer e sai público.
-                Com YT_AUDITADO=1 passa a ir direto pela nossa API (YouTube Data API).
+  youtube    -> Shorts direto pela nossa API (YouTube Data API), públicos. Desde 02/11/2026 o
+                Google não trava mais em privado os projetos sem auditoria (revision history).
   tiktok     -> O TikTok não aprova app de uso pessoal, então vai pela API oficial do Buffer
                 (plano grátis), agendado no horário certo e publicado sozinho. Sem Buffer
                 configurado, cai no modo rascunho na caixa de entrada do app.
@@ -167,7 +167,6 @@ def youtube(post, cfg):
             "defaultLanguage": "pt-BR",
         },
         "status": {
-            # Projeto sem auditoria: o YouTube força privado de qualquer jeito.
             "privacyStatus": cfg.get("YT_PRIVACIDADE", "public"),
             "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": bool(dados.get("conteudo_sintetico", True)),  # voz clonada
@@ -242,8 +241,7 @@ def linkedin(post, cfg):
 
 
 # ---------------------------------------------------------------- Ponte Buffer (TikTok e YouTube)
-# O TikTok não aprova app de uso pessoal e o YouTube trava em privado até a auditoria.
-# Enquanto isso, essas redes passam pela API oficial do Buffer (plano grátis: 3 canais,
+# O TikTok não aprova app de uso pessoal. Por isso o TikTok passa pela API oficial do Buffer (plano grátis: 3 canais,
 # fila de 10 posts por canal, sem limite por mês). O agente só manda para o Buffer o que
 # vai sair nas próximas BUFFER_JANELA_H horas, para a fila nunca passar de 10.
 BUFFER_API = "https://api.buffer.com"
@@ -251,8 +249,8 @@ BUFFER_UP = "https://uploads.buffer.com/uploads/url"
 
 
 def via_buffer(rede, cfg):
-    if rede == "youtube" and cfg.get("YT_AUDITADO") == "1":
-        return False  # auditoria aprovada: YouTube direto pela nossa API
+    if rede == "youtube" and cfg.get("YT_VIA_BUFFER") != "1":
+        return False  # desde 02/11/2026 o YouTube aceita público sem auditoria: vai direto
     return bool(cfg.get("BUFFER_API_KEY") and cfg.get(f"BUFFER_CANAL_{rede.upper()}"))
 
 

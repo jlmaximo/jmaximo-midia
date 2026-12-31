@@ -17,7 +17,7 @@ usando só as APIs oficiais das redes e o GitHub Actions (grátis).
 | Rede | O que o agente faz | Limite |
 |---|---|---|
 | Instagram | Publica Reel, imagem e carrossel de verdade | 100 posts por dia pela API |
-| YouTube | Publica o Short, público e no horário | Até a auditoria do Google sair (grátis, pedida por nós), passa pela API oficial do Buffer. Depois, `YT_AUDITADO=1` e vai direto pela nossa API. |
+| YouTube | Publica o Short, público e no horário, direto pela nossa API | 100 vídeos por dia. Desde 02/11/2026 o Google não trava mais em privado os projetos sem auditoria. |
 | TikTok | Publica o vídeo, público e no horário | O TikTok não aprova app de uso pessoal, então passa pela API oficial do Buffer (plano grátis: 3 canais, fila de 10 por canal, sem limite por mês). O agente só manda pro Buffer o que sai nas próximas 48h, então a fila nunca enche com até 3 posts por dia. |
 | LinkedIn | Publica texto (com link) no seu perfil | Grátis pelo produto "Share on LinkedIn". Continua valendo a revisão de conflito com a Salesforce. |
 
@@ -34,18 +34,18 @@ As chaves vão em **Settings → Secrets and variables → Actions** do reposit�
 
 ### YouTube (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`)
 1. Em console.cloud.google.com crie um projeto e ative "YouTube Data API v3" e "YouTube Analytics API".
-2. Tela de consentimento OAuth: tipo externo, publique o app (senão o refresh token expira em 7 dias).
+2. Tela de consentimento OAuth: tipo externo e status **Em produção** (em modo Teste o refresh token expira em 7 dias e o automático quebra). Sem verificação do Google aparece um aviso de "app não verificado" só na hora de autorizar; é normal para uso próprio.
 3. Crie credencial OAuth "App para computador" e gere o refresh token com os escopos
    `youtube.upload`, `youtube.readonly`, `yt-analytics.readonly`.
-4. Opcional: peça a auditoria (formulário "YouTube API Services Audit") para os vídeos já saírem públicos.
+4. Não precisa de auditoria: desde 02/11/2026 o vídeo sai público (YouTube API revision history).
 
 ### TikTok (`TT_CLIENT_KEY`, `TT_CLIENT_SECRET`, `TT_REFRESH_TOKEN`)
 1. Em developers.tiktok.com crie um app, adicione "Content Posting API" (escopo `video.upload`) e "Login Kit"
    com `video.list` para as métricas.
 2. Autorize a sua própria conta e guarde o refresh token (vale 365 dias).
 
-### Buffer, ponte do TikTok e do YouTube (`BUFFER_API_KEY`, `BUFFER_ORG_ID`, `BUFFER_CANAL_TIKTOK`, `BUFFER_CANAL_YOUTUBE`)
-1. Crie conta grátis em buffer.com e conecte o TikTok @jmaximo_ia e o canal do YouTube.
+### Buffer, ponte só do TikTok (`BUFFER_API_KEY`, `BUFFER_ORG_ID`, `BUFFER_CANAL_TIKTOK`)
+1. Crie conta grátis em buffer.com e conecte o TikTok.
 2. Em publish.buffer.com/settings/api crie uma API key com `posts:write`, `assets:write` e `assets:read`.
 3. Os ids da organização e dos canais saem de `account { organizations { id } }` e `channels(input:{organizationId})`.
 
