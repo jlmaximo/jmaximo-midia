@@ -63,3 +63,10 @@ python metricas.py
 ```
 
 Rede sem chave configurada fica em simulação: nada é enviado para ela.
+
+## Mais de um canal
+
+- O jeito recomendado é **um repositório por canal**, cada um com os próprios segredos.
+  Em repositório privado o GitHub dá 2.000 minutos grátis por mês: troque o cron para `*/30 * * * *`.
+- Também dá pra rodar várias contas no mesmo repositório: ponha `"conta": "outra"` no post e crie
+  os segredos com sufixo (`IG_TOKEN_OUTRA`, `BUFFER_API_KEY_OUTRA`...).

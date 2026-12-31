@@ -324,6 +324,15 @@ REDES = {
 }
 
 
+def config_da_conta(base, conta):
+    """Mais de uma conta por rede: "conta": "outra" no post usa os segredos com
+    sufixo _OUTRA (ex.: IG_TOKEN_OUTRA). Sem "conta", usa os segredos normais."""
+    if not conta:
+        return base
+    suf = "_" + conta.upper()
+    return {**base, **{k[: -len(suf)]: v for k, v in base.items() if k.endswith(suf)}}
+
+
 def horario(post):
     h = dt.datetime.fromisoformat(post["horario"])
     return h if h.tzinfo else h.replace(tzinfo=FUSO)
@@ -336,7 +345,7 @@ def main():
     args = ap.parse_args()
 
     agora = dt.datetime.fromisoformat(args.agora).replace(tzinfo=FUSO) if args.agora else dt.datetime.now(FUSO)
-    cfg = dict(os.environ)
+    base = dict(os.environ)
     estado = carregar_estado()
     falhas = 0
 
@@ -345,6 +354,7 @@ def main():
         nome = arq.stem
         if not post.get("aprovado"):
             continue
+        cfg = config_da_conta(base, post.get("conta"))
         erros = validar(post)
         if erros:
             log(f"[{nome}] NÃO publicado, corrigir:", "; ".join(erros))
